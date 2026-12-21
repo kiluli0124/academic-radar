@@ -1252,27 +1252,49 @@
           { id: 'anchors', label: '历史重点核验', count: MANDATORY_ANCHORS.length }
         ];
 
-        const activeSourcePool = state.zhiweiView === 'pending' ? pendingPool : all;
-        const matchViewPool = (p) => {
-          if (state.zhiweiView === 'control') return p.track === 'control';
-          if (state.zhiweiView === 'general') return p.track === 'general' || p.track === 'scirep';
-          return true;
-        };
+        const anchorDoiSet = new Set(MANDATORY_ANCHORS.map(a => a.doi.toLowerCase()));
+        const isSciRepPaper = (p) => p.journal === 'Scientific Reports' || p.track === 'scirep';
+
+        // 第一层「栏目视图」决定当前基础池 viewPool（自上而下严格层级联动）
+        let viewPool = [];
+        if (state.zhiweiView === 'all') {
+          viewPool = all.filter(p => !isSciRepPaper(p));
+        } else if (state.zhiweiView === 'control') {
+          viewPool = all.filter(p => p.track === 'control');
+        } else if (state.zhiweiView === 'general') {
+          viewPool = all.filter(p => p.track === 'general' && !isSciRepPaper(p));
+        } else if (state.zhiweiView === 'pending') {
+          viewPool = pendingPool;
+        } else if (state.zhiweiView === 'anchors') {
+          viewPool = all.filter(p => anchorDoiSet.has((p.doi || '').toLowerCase()));
+        } else {
+          viewPool = [];
+        }
+
         const matchRelationPool = (p, relId) => {
-          if (!relId || relId === 'all' || state.zhiweiView === 'pending') return true;
+          if (!relId || relId === 'all') return true;
           if (relId === '前沿速览') return p.relationTag === '前沿速览' || p.relationTag === '领域轮换';
           return p.relationTag === relId;
         };
+
         const journalGroups = [
           { id: 'all', label: '全部期刊', dot: 'bg-slate-400', match: () => true },
           { id: 'IEEE TAC', label: 'IEEE TAC', dot: 'bg-teal-500', match: p => p.journal === 'IEEE TAC' },
           { id: 'Automatica', label: 'Automatica', dot: 'bg-indigo-500', match: p => p.journal === 'Automatica' },
-          { id: 'Nature 系列', label: 'Nature 系列', dot: 'bg-rose-500', match: p => (p.journal || '').includes('Nature') && p.journal !== 'Scientific Reports' },
+          { id: 'Nature 系列', label: 'Nature 系列', dot: 'bg-rose-500', match: p => (p.journal || '').includes('Nature') && !isSciRepPaper(p) },
           { id: 'Science 系列', label: 'Science 系列', dot: 'bg-amber-500', match: p => (p.journal || '').includes('Science') },
           { id: 'Cell 系列', label: 'Cell 系列', dot: 'bg-sky-500', match: p => isCellFamilyJournal(p.journal) },
-          { id: 'Scientific Reports', label: 'Scientific Reports', dot: 'bg-slate-400', match: p => p.journal === 'Scientific Reports' || p.track === 'scirep' }
+          { id: 'Scientific Reports', label: 'Scientific Reports', dot: 'bg-slate-400', match: p => isSciRepPaper(p) }
         ];
         const selectedJournalObj = journalGroups.find(g => g.id === state.zhiweiJournal) || journalGroups[0];
+
+        // 第二层「刊物来源」筛选后的池子，传给第三层「雷达关联度」计算数量
+        const sciRepAllPool = all.filter(isSciRepPaper);
+        const relationBasePool = (state.zhiweiView === 'pending' || state.zhiweiView === 'diary')
+          ? []
+          : (state.zhiweiView === 'all' && state.zhiweiJournal === 'Scientific Reports')
+            ? sciRepAllPool
+            : viewPool.filter(selectedJournalObj.match);
 
         const relationItems = [
           { id: 'all', label: '全部关联度' },
@@ -1283,7 +1305,7 @@
         ];
 
         const isPaperView = ['all', 'control', 'general', 'pending'].includes(state.zhiweiView);
-        const isDigestView = ['all', 'control', 'general'].includes(state.zhiweiView);
+        const isDigestView = ['all', 'control', 'general', 'anchors'].includes(state.zhiweiView);
 
         container.innerHTML = `
           <div>
@@ -1302,7 +1324,9 @@
             <div class="px-2.5 mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">刊物来源</div>
             <nav class="space-y-0.5">
               ${journalGroups.map(jg => {
-                const cnt = activeSourcePool.filter(p => matchViewPool(p) && matchRelationPool(p, state.zhiweiRelation) && jg.match(p)).length;
+                const cnt = (state.zhiweiView === 'all' && jg.id === 'Scientific Reports')
+                  ? sciRepAllPool.length
+                  : viewPool.filter(jg.match).length;
                 const active = state.zhiweiJournal === jg.id;
                 return `
                   <button onclick="setZhiweiJournal('${jg.id}')" class="w-full px-2.5 py-1.5 rounded-xl text-[13px] flex items-center justify-between transition ${
@@ -1325,7 +1349,7 @@
             <div class="px-2.5 mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">雷达关联度</div>
             <nav class="space-y-0.5">
               ${relationItems.map(r => {
-                const cnt = all.filter(p => matchViewPool(p) && selectedJournalObj.match(p) && matchRelationPool(p, r.id)).length;
+                const cnt = relationBasePool.filter(p => matchRelationPool(p, r.id)).length;
                 return renderNavButton(r.label, cnt, state.zhiweiRelation === r.id, `setZhiweiRelation('${r.id}')`);
               }).join('')}
             </nav>
@@ -1361,26 +1385,18 @@
     function setHinfSubCategory(cat) { state.hinfSubCategory = cat; renderFeed(); }
 
     function setZhiweiView(v) {
-      if (v === 'all' && state.zhiweiView === 'all') {
-        state.zhiweiJournal = 'all';
-        state.zhiweiRelation = 'all';
-      } else if (v === 'control' && ['Nature 系列', 'Science 系列', 'Cell 系列', 'Scientific Reports'].includes(state.zhiweiJournal)) {
-        state.zhiweiJournal = 'all';
-      } else if (v === 'general' && ['IEEE TAC', 'Automatica'].includes(state.zhiweiJournal)) {
-        state.zhiweiJournal = 'all';
-      }
+      // 点击第一层「栏目视图」时，重置下级「刊物来源」与「雷达关联度」，使下方所有数字严格等于当前视图统计
       state.zhiweiView = v;
+      state.zhiweiJournal = 'all';
+      state.zhiweiRelation = 'all';
       closeMobileSidebar();
       renderApp();
     }
     function setZhiweiJournal(j) {
+      // 点击第二层「刊物来源」时，重置第三层「雷达关联度」，使第三层数字严格等于当前视图+当前刊物下的分布
       state.zhiweiJournal = (j !== 'all' && state.zhiweiJournal === j) ? 'all' : j;
+      state.zhiweiRelation = 'all';
       if (!['all', 'control', 'general', 'pending'].includes(state.zhiweiView)) state.zhiweiView = 'all';
-      if (state.zhiweiView === 'control' && ['Nature 系列', 'Science 系列', 'Cell 系列', 'Scientific Reports'].includes(state.zhiweiJournal)) {
-        state.zhiweiView = 'all';
-      } else if (state.zhiweiView === 'general' && ['IEEE TAC', 'Automatica'].includes(state.zhiweiJournal)) {
-        state.zhiweiView = 'all';
-      }
       closeMobileSidebar();
       renderApp();
     }
@@ -1641,7 +1657,7 @@
       const q = state.searchQuery.trim().toLowerCase();
       const matchFilter = (p) => {
         if (state.zhiweiView === 'control' && p.track !== 'control') return false;
-        if (state.zhiweiView === 'general' && p.track !== 'general' && p.track !== 'scirep') return false;
+        if (state.zhiweiView === 'general' && (p.track !== 'general' || p.journal === 'Scientific Reports')) return false;
 
         if (state.zhiweiJournal !== 'all') {
           const j = p.journal || '';
