@@ -1,0 +1,3035 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>双雷达学术工作台｜H∞ 研究雷达 & 知微顶刊雷达</title>
+  <!-- 引入学术刊物级排版字体：Plus Jakarta Sans, Newsreader, Noto Sans SC, Noto Serif SC, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans SC"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            serif: ['"Newsreader"', '"Noto Serif SC"', 'Georgia', 'serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            paper: '#F7F8FA',
+            obsidian: '#090D16',
+            obsidianCard: '#111827',
+          },
+          boxShadow: {
+            editorial: '0 1px 2px rgba(15, 23, 42, 0.03), 0 8px 24px -6px rgba(15, 23, 42, 0.04)',
+            editorialHover: '0 2px 6px rgba(15, 23, 42, 0.05), 0 14px 32px -8px rgba(15, 23, 42, 0.07)',
+            drawer: '-12px 0 40px -10px rgba(15, 23, 42, 0.14)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --accent: #4F46E5;
+      --accent-soft: rgba(79, 70, 229, 0.08);
+      --accent-border: rgba(79, 70, 229, 0.22);
+      --hairline: rgba(15, 23, 42, 0.07);
+    }
+    html.dark {
+      --accent: #818CF8;
+      --accent-soft: rgba(129, 140, 248, 0.12);
+      --accent-border: rgba(129, 140, 248, 0.28);
+      --hairline: rgba(255, 255, 255, 0.08);
+    }
+    body[data-radar="zhiwei"] {
+      --accent: #0D9488;
+      --accent-soft: rgba(13, 148, 136, 0.08);
+      --accent-border: rgba(13, 148, 136, 0.22);
+    }
+    html.dark body[data-radar="zhiwei"] {
+      --accent: #2DD4BF;
+      --accent-soft: rgba(45, 212, 191, 0.12);
+      --accent-border: rgba(45, 212, 191, 0.28);
+    }
+
+    .hairline-border { border-color: var(--hairline); }
+    .accent-text { color: var(--accent); }
+    .accent-bg-soft { background-color: var(--accent-soft); }
+    .accent-border { border-color: var(--accent-border); }
+    .accent-dot { background-color: var(--accent); }
+
+    /* 优雅细滚动条 */
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.3); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.55); }
+
+    /* 论文流卡片呼吸感与微交互 */
+    .feed-card {
+      transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .feed-card:hover {
+      transform: translateY(-1px);
+    }
+
+    /* 抽屉滑入过渡 */
+    .drawer-backdrop {
+      transition: opacity 0.22s ease;
+    }
+    .drawer-panel {
+      transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* ===== 视觉美化层 ===== */
+    body {
+      background-image:
+        radial-gradient(1100px 520px at 88% -12%, var(--accent-soft), transparent 62%),
+        radial-gradient(900px 420px at -8% 6%, rgba(14, 165, 233, 0.05), transparent 60%);
+      background-attachment: fixed;
+    }
+    html.dark body {
+      background-image:
+        radial-gradient(1100px 520px at 88% -12%, var(--accent-soft), transparent 62%),
+        radial-gradient(900px 420px at -8% 6%, rgba(56, 189, 248, 0.06), transparent 60%);
+    }
+
+    /* 卡片：左侧强调色条 + 悬浮描边 */
+    .feed-card { position: relative; overflow: hidden; }
+    .feed-card::before {
+      content: '';
+      position: absolute; left: 0; top: 18px; bottom: 18px; width: 3px;
+      border-radius: 0 3px 3px 0;
+      background: var(--accent);
+      opacity: 0; transform: scaleY(0.4);
+      transition: opacity .2s ease, transform .25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .feed-card:hover { border-color: var(--accent-border); }
+    .feed-card:hover::before { opacity: 1; transform: scaleY(1); }
+
+    /* 侧栏激活项左侧指示条 */
+    #left-rail button.accent-bg-soft { box-shadow: inset 3px 0 0 var(--accent); }
+
+    /* 统计磁贴 */
+    .stat-tile { transition: transform .18s ease, border-color .18s ease; }
+    .stat-tile:hover { transform: translateY(-1px); border-color: var(--accent-border); }
+
+    /* 返回顶部 */
+    #back-to-top { transition: opacity .2s ease, transform .2s ease; }
+    #back-to-top.is-hidden { opacity: 0; transform: translateY(8px); pointer-events: none; }
+    html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after { transition: none !important; }
+  </style>
+</head>
+<body data-radar="hinf" class="bg-paper text-[#0F172A] dark:bg-obsidian dark:text-[#F8FAFC] min-h-screen font-sans antialiased selection:bg-indigo-500/20 selection:text-indigo-900 dark:selection:bg-indigo-400/25 dark:selection:text-white transition-colors duration-200">
+
+  <!-- ========================================== -->
+  <!-- 1. 顶部半透明毛玻璃导航栏 (Height: 60px)      -->
+  <!-- ========================================== -->
+  <header class="sticky top-0 z-30 h-[60px] backdrop-blur-[16px] backdrop-saturate-150 bg-white/70 dark:bg-[#090D16]/70 border-b hairline-border shadow-[0_1px_12px_-6px_rgba(15,23,42,0.08)]">
+    <div class="max-w-[1380px] h-full mx-auto px-4 sm:px-6 flex items-center justify-between gap-3">
+
+      <!-- 左侧：移动端菜单键 + 极简雷达标识 + 双雷达分段切换器 -->
+      <div class="flex items-center gap-3 shrink-0">
+        <button onclick="toggleMobileSidebar()" class="lg:hidden p-1.5 -ml-1.5 rounded-lg text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/70 transition" aria-label="展开导航">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/></svg>
+        </button>
+
+        <!-- 极简雷达徽标 -->
+        <div class="hidden sm:flex items-center gap-2.5 pr-1">
+          <div id="brand-mark" class="w-8 h-8 rounded-xl flex items-center justify-center bg-gradient-to-br from-indigo-500 to-violet-600 text-white font-serif italic font-semibold text-sm shadow-md shadow-indigo-500/25 transition-colors">
+            H∞
+          </div>
+          <div class="hidden lg:flex flex-col leading-tight">
+            <span class="text-[13px] font-bold tracking-tight text-slate-900 dark:text-white">双雷达学术工作台</span>
+            <span class="text-[10px] font-mono text-slate-400 dark:text-slate-500">Dual Academic Radar</span>
+          </div>
+        </div>
+
+        <!-- 分段控制器 (Segmented Control) -->
+        <div class="inline-flex p-0.5 rounded-xl bg-slate-200/65 dark:bg-slate-800/80 border hairline-border">
+          <button id="seg-hinf" onclick="switchSite('hinf')" class="flex items-center gap-2 px-3 py-1.5 rounded-[10px] text-xs sm:text-[13px] font-semibold transition-all">
+            <span>H∞ 研究雷达</span>
+            <span id="seg-count-hinf" class="font-mono text-[11px] px-1.5 py-0.2 rounded-md">0</span>
+          </button>
+          <button id="seg-zhiwei" onclick="switchSite('zhiwei')" class="flex items-center gap-2 px-3 py-1.5 rounded-[10px] text-xs sm:text-[13px] font-semibold transition-all">
+            <span>知微顶刊雷达</span>
+            <span id="seg-count-zhiwei" class="font-mono text-[11px] px-1.5 py-0.2 rounded-md">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 中部：命令式全局检索框 (按 / 聚焦) -->
+      <div class="flex-1 min-w-0 max-w-md hidden md:block">
+        <div class="relative group">
+          <svg class="w-4 h-4 text-slate-400 group-focus-within:text-slate-700 dark:group-focus-within:text-slate-200 absolute left-3.5 top-1/2 -translate-y-1/2 transition-colors" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.2-5.2m1.7-4.3a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/></svg>
+          <input id="global-search" oninput="onSearchInput(this.value)" type="text" placeholder="检索题名、中文解读、DOI、作者、方法或关键词..." class="w-full pl-9 pr-12 py-1.5 text-[13px] rounded-xl bg-slate-100/80 dark:bg-slate-900/90 border hairline-border text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-indigo-500/20 dark:focus:ring-indigo-400/20 transition-all" />
+          <div class="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
+            <button id="clear-search-btn" onclick="clearSearch()" class="hidden text-[11px] text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 px-1">清除</button>
+            <kbd class="px-1.5 py-0.5 text-[10px] font-mono text-slate-400 dark:text-slate-500 bg-white dark:bg-slate-800 rounded border hairline-border">/</kbd>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右侧：GitHub Actions 静默同步胶囊 + 数据迁移与源 + 主题切换 -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- GitHub Actions 同步状态指示器 -->
+        <div class="hidden 2xl:flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100/70 dark:bg-slate-900/80 border hairline-border text-[11px] text-slate-500 dark:text-slate-400" title="由 GitHub Actions 每 3 天北京时间 03:00 增量更新 ./data/*.json">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+          </span>
+          <span id="sync-source-label" class="font-medium text-slate-700 dark:text-slate-300">GitHub Actions</span>
+          <span class="opacity-40">·</span>
+          <span id="checked-through-display" class="font-mono">最近核查 2026-12-13 03:04 BJT</span>
+        </div>
+
+        <!-- 数据迁移 & GitHub 源按钮 -->
+        <button onclick="openDataModal()" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-white dark:bg-slate-900 border hairline-border text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/80 shadow-sm transition flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 accent-text" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/></svg>
+          <span class="hidden xl:inline">数据迁移 &amp; GitHub 源</span>
+        </button>
+
+        <!-- 深浅色主题切换 -->
+        <button onclick="toggleTheme()" class="p-2 rounded-xl bg-white dark:bg-slate-900 border hairline-border text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800 transition shadow-sm" aria-label="切换阅读主题" title="切换暖纸浅色 / 曜石深色模式">
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1.5m0 15V21m9-9h-1.5M4.5 12H3m15.364 6.364l-1.06-1.06M6.697 6.697l-1.06-1.06m12.727 0l-1.06 1.06M6.697 17.303l-1.06 1.06M15.5 12a3.5 3.5 0 11-7 0 3.5 3.5 0 017 0z"/></svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 移动端顶部搜索栏（仅窄屏显示） -->
+  <div class="md:hidden px-4 pt-3 pb-1">
+    <div class="relative">
+      <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.2-5.2m1.7-4.3a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/></svg>
+      <input id="mobile-search" oninput="onSearchInput(this.value)" type="text" placeholder="检索题名、中文解读、DOI 或关键词..." class="w-full pl-9 pr-4 py-2 text-xs rounded-xl bg-white dark:bg-slate-900 border hairline-border focus:outline-none" />
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- 2. 主体双栏架构：左侧导航轨 + 中央刊物阅读流   -->
+  <!-- ========================================== -->
+  <div class="max-w-[1380px] mx-auto px-4 sm:px-6 py-6 flex items-start gap-8 lg:gap-12">
+
+    <!-- 移动端侧栏遮罩 -->
+    <div id="mobile-sidebar-backdrop" onclick="closeMobileSidebar()" class="fixed inset-0 z-40 bg-slate-950/40 backdrop-blur-xs hidden lg:hidden"></div>
+
+    <!-- 左侧轻量导航轨 (248px Sticky Sidebar) -->
+    <aside id="left-rail" class="fixed lg:sticky top-0 lg:top-[84px] left-0 z-40 lg:z-10 h-full lg:h-[calc(100vh-108px)] w-[264px] lg:w-[252px] shrink-0 bg-white lg:bg-white/65 dark:bg-[#0D131F] lg:dark:bg-slate-900/40 lg:backdrop-blur-md p-5 lg:p-3.5 border-r lg:border hairline-border lg:rounded-2xl lg:shadow-editorial overflow-y-auto -translate-x-full lg:translate-x-0 transition-transform duration-200 flex flex-col justify-between">
+      <div id="sidebar-dynamic-content" class="space-y-4"></div>
+
+      <!-- 侧栏底部：极简调度说明与示例数据开关 -->
+      <div class="pt-3 mt-4 border-t hairline-border space-y-1.5 text-[11px] text-slate-400 dark:text-slate-500">
+        <div class="flex items-center justify-between">
+          <span>自动同步周期</span>
+          <span class="font-mono text-slate-600 dark:text-slate-400">每 3 天 03:00 BJT</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span>内置演示样本</span>
+          <button onclick="toggleDemoData()" id="demo-switch-btn" class="font-medium text-slate-600 dark:text-slate-300 hover:underline">显示中</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 中央学术刊物信息流 (Max-Width: 860px) -->
+    <main class="flex-1 min-w-0 max-w-[860px]">
+      <!-- 信息流头部：当前栏目主标题、子类胶囊/排序过滤 -->
+      <div id="feed-header" class="mb-5"></div>
+
+      <!-- 信息流主列表区 -->
+      <div id="feed-body" class="space-y-4"></div>
+    </main>
+  </div>
+
+
+  <!-- ========================================== -->
+  <!-- 3. 右侧沉浸式滑出精读抽屉 (560px Slide-Over)  -->
+  <!-- ========================================== -->
+  <div id="reading-drawer-root" class="fixed inset-0 z-50 pointer-events-none">
+    <!-- 背景模糊暗化层 -->
+    <div id="drawer-backdrop" onclick="closeDrawer()" class="drawer-backdrop absolute inset-0 bg-slate-950/30 dark:bg-black/55 backdrop-blur-[3px] opacity-0"></div>
+
+    <!-- 抽屉主体 -->
+    <aside id="drawer-panel" class="drawer-panel absolute top-0 right-0 h-full w-full sm:w-[560px] bg-white dark:bg-[#0F1623] border-l hairline-border shadow-drawer translate-x-full flex flex-col">
+      <!-- 抽屉顶栏：上一篇 / 下一篇 + 原文直达 + Esc 关闭 -->
+      <div class="h-14 px-5 border-b hairline-border flex items-center justify-between gap-2 shrink-0 bg-white/90 dark:bg-[#0F1623]/90 backdrop-blur-md">
+        <div class="flex items-center gap-1.5">
+          <button id="drawer-prev-btn" onclick="navigateDrawer(-1)" class="px-2.5 py-1 rounded-lg text-xs font-medium border hairline-border text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-35 disabled:pointer-events-none transition flex items-center gap-1" title="上一篇 (↑ / k)">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            <span>上一篇</span>
+          </button>
+          <button id="drawer-next-btn" onclick="navigateDrawer(1)" class="px-2.5 py-1 rounded-lg text-xs font-medium border hairline-border text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-35 disabled:pointer-events-none transition flex items-center gap-1" title="下一篇 (↓ / j)">
+            <span>下一篇</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+          <span id="drawer-position-indicator" class="ml-1.5 text-[11px] font-mono text-slate-400"></span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <div id="drawer-header-actions" class="flex items-center gap-1.5"></div>
+          <button onclick="closeDrawer()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-1 text-xs" title="关闭 (Esc)">
+            <kbd class="hidden sm:inline px-1.5 py-0.5 text-[10px] font-mono bg-slate-100 dark:bg-slate-800 rounded">Esc</kbd>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 抽屉可滚动精读正文 -->
+      <div id="drawer-content" class="flex-1 overflow-y-auto px-6 sm:px-7 py-6 space-y-6"></div>
+    </aside>
+  </div>
+
+
+  <!-- ========================================== -->
+  <!-- 4. 弹窗：数据迁移 & GitHub Pages 静态源管理    -->
+  <!-- ========================================== -->
+  <div id="modal-data" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/50 backdrop-blur-xs p-4">
+    <div class="bg-white dark:bg-[#111827] border hairline-border rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
+      <div class="px-6 py-4 border-b hairline-border flex items-center justify-between">
+        <div>
+          <h3 class="text-[15px] font-semibold text-slate-900 dark:text-white">数据迁移 &amp; GitHub Pages 静态源管理</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">无缝导入旧 ChatGPT 站点备份，并一键生成用于 GitHub 仓库 <code class="font-mono">data/</code> 目录的标准 JSON 数据源</p>
+        </div>
+        <button onclick="closeDataModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-6">
+        <!-- 模块 A：导出 GitHub Pages data/ 标准文件 -->
+        <div class="p-4 rounded-xl bg-slate-50/90 dark:bg-slate-900/70 border hairline-border space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">步骤 2 · 初始化 GitHub 仓库数据</div>
+              <h4 class="text-sm font-semibold text-slate-900 dark:text-white mt-0.5">下载标准 <code class="font-mono text-xs">data/*.json</code> 提交至 GitHub 仓库</h4>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">导入完旧站数据后，点击下方按钮导出文件并放入 GitHub 仓库的 <code class="font-mono">data/</code> 文件夹。部署后网页会自动通过 <code class="font-mono">fetch('./data/...')</code> 读取 GitHub Actions 每 3 天写入的新论文。</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-1">
+            <button onclick="exportGithubDataFile('hinf')" class="px-3 py-2.5 rounded-xl bg-white dark:bg-slate-800 border hairline-border hover:border-indigo-400 text-left transition group shadow-2xs">
+              <div class="font-mono text-xs font-semibold text-indigo-600 dark:text-indigo-400 group-hover:underline">hinf_data.json &darr;</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">H∞ 简报、归档与方向目录</div>
+            </button>
+            <button onclick="exportGithubDataFile('zhiwei')" class="px-3 py-2.5 rounded-xl bg-white dark:bg-slate-800 border hairline-border hover:border-teal-400 text-left transition group shadow-2xs">
+              <div class="font-mono text-xs font-semibold text-teal-600 dark:text-teal-400 group-hover:underline">zhiwei_data.json &darr;</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">知微精选解读与待补证题录</div>
+            </button>
+            <button onclick="exportGithubDataFile('diary')" class="px-3 py-2.5 rounded-xl bg-white dark:bg-slate-800 border hairline-border hover:border-teal-400 text-left transition group shadow-2xs">
+              <div class="font-mono text-xs font-semibold text-teal-600 dark:text-teal-400 group-hover:underline">zhiwei_diary.json &darr;</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">知微运行日记 (生成 Word 源)</div>
+            </button>
+            <button onclick="exportGithubDataFile('state')" class="px-3 py-2.5 rounded-xl bg-white dark:bg-slate-800 border hairline-border hover:border-slate-400 text-left transition group shadow-2xs">
+              <div class="font-mono text-xs font-semibold text-slate-700 dark:text-slate-200 group-hover:underline">radar_user_state.json &darr;</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">星标、已读与隐藏 ID 状态</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- 模块 B：导入旧站 JSON 备份 -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-semibold text-slate-700 dark:text-slate-200">步骤 1 · 导入旧站 JSON 备份（自动识别结构并按原 ID / 小写 DOI 无损合并）</label>
+            <select id="import-type-select" class="px-2.5 py-1 text-xs rounded-lg bg-slate-100 dark:bg-slate-800 border hairline-border focus:outline-none">
+              <option value="auto">自动识别所有格式</option>
+              <option value="hinf_recent">H∞ 最新简报 (daily-digest-v2)</option>
+              <option value="hinf_archive">H∞ 历史归档 (history-archive-v2)</option>
+              <option value="hinf_state">浏览器星标/已读/删除标记备份</option>
+              <option value="zhiwei_editor">知微论文解读 (/api/editor)</option>
+              <option value="zhiwei_diary">知微站内日记 (/api/diary)</option>
+            </select>
+          </div>
+
+          <div id="import-dropzone" onclick="document.getElementById('import-file-input').click()" class="border border-dashed border-slate-300 dark:border-slate-700 rounded-xl p-5 text-center hover:border-indigo-500 dark:hover:border-indigo-400 bg-slate-50/50 dark:bg-slate-900/40 cursor-pointer transition">
+            <input id="import-file-input" type="file" accept=".json,application/json" multiple class="hidden" onchange="onFilesSelected(event)" />
+            <svg class="w-7 h-7 mx-auto text-slate-400 mb-1.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+            <div class="text-xs font-medium text-slate-700 dark:text-slate-200">点击选择或拖入多个 <code class="font-mono text-indigo-600 dark:text-indigo-400">.json</code> 备份文件</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">支持 <code class="font-mono">daily-digest-v2.json</code>、<code class="font-mono">history-archive-v2.json</code>、<code class="font-mono">editor.json</code>、<code class="font-mono">diary.json</code></div>
+            <div id="import-files-preview" class="mt-2.5 text-xs text-indigo-600 dark:text-indigo-400 font-medium space-y-0.5"></div>
+          </div>
+
+          <textarea id="import-raw-textarea" rows="3" placeholder="或者在此直接粘贴 JSON-RPC 返回报文 / JSON 数组..." class="w-full p-3 text-xs font-mono rounded-xl bg-slate-50 dark:bg-slate-900/80 border hairline-border focus:outline-none focus:ring-2 focus:ring-indigo-500/20"></textarea>
+        </div>
+      </div>
+
+      <div class="px-6 py-3.5 bg-slate-50/80 dark:bg-slate-900/70 border-t hairline-border flex items-center justify-between">
+        <span class="text-[11px] text-slate-400">保留原论文稳定 <code class="font-mono">id</code> 与首次上线日期</span>
+        <div class="flex items-center gap-2">
+          <button onclick="closeDataModal()" class="px-3.5 py-1.5 rounded-xl text-xs font-medium border hairline-border hover:bg-slate-100 dark:hover:bg-slate-800">关闭</button>
+          <button onclick="runJsonImport()" class="px-4 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:opacity-90 transition">解析并合并数据</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- 5. 弹窗：新增 H∞ 自定义研究方向              -->
+  <!-- ========================================== -->
+  <div id="modal-topic" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/50 backdrop-blur-xs p-4">
+    <div class="bg-white dark:bg-[#111827] border hairline-border rounded-2xl max-w-md w-full shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b hairline-border flex items-center justify-between">
+        <h3 class="text-sm font-semibold">新增自定义研究方向</h3>
+        <button onclick="closeTopicModal()" class="p-1 rounded-lg text-slate-400 hover:text-slate-600">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-5 space-y-3.5 text-xs">
+        <div>
+          <label class="block font-medium text-slate-600 dark:text-slate-300 mb-1">方向标识 <code class="font-mono">topicId</code>（英文小写）</label>
+          <input id="topic-input-id" type="text" placeholder="如: switched-systems" class="w-full px-3 py-2 font-mono rounded-xl bg-slate-50 dark:bg-slate-900 border hairline-border focus:outline-none" />
+        </div>
+        <div>
+          <label class="block font-medium text-slate-600 dark:text-slate-300 mb-1">方向名称</label>
+          <input id="topic-input-name" type="text" placeholder="如: 切换系统鲁棒控制" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border hairline-border focus:outline-none" />
+        </div>
+        <div>
+          <label class="block font-medium text-slate-600 dark:text-slate-300 mb-1">检索关键词（逗号分隔，将同步至 <code class="font-mono">hinf_data.json</code>）</label>
+          <input id="topic-input-kw" type="text" placeholder="switched systems, dwell time, H-infinity" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border hairline-border focus:outline-none" />
+        </div>
+      </div>
+      <div class="px-5 py-3.5 bg-slate-50/80 dark:bg-slate-900/70 border-t hairline-border flex justify-end gap-2">
+        <button onclick="closeTopicModal()" class="px-3.5 py-1.5 rounded-xl text-xs border hairline-border">取消</button>
+        <button onclick="addCustomTopic()" class="px-4 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700">添加方向</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 返回顶部 -->
+  <button id="back-to-top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="is-hidden fixed bottom-6 right-6 z-40 w-10 h-10 rounded-full bg-white/90 dark:bg-slate-800/90 border hairline-border shadow-lg backdrop-blur flex items-center justify-center text-slate-500 hover:accent-text" aria-label="返回顶部">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+  </button>
+
+  <!-- 轻量 Toast 通知栈 -->
+  <div id="toast-stack" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- ========================================== -->
+  <!-- 核心状态管理、GitHub JSON 自动加载与渲染引擎   -->
+  <!-- ========================================== -->
+  <script>
+    const STORAGE_KEY = 'dual_radar_editorial_v4';
+
+    // 知微 15 刊标准映射表（与 scripts/update_radars.py ZHIWEI_JOURNALS 完全一致）
+    const ZHIWEI_JOURNAL_MAP = {
+      tac: { name: 'IEEE TAC', group: '控制核心', track: 'control' },
+      automatica: { name: 'Automatica', group: '控制核心', track: 'control' },
+      nature: { name: 'Nature', group: 'Nature', track: 'general' },
+      science: { name: 'Science', group: 'Science', track: 'general' },
+      cell: { name: 'Cell', group: 'Cell', track: 'general' },
+      ncomms: { name: 'Nature Communications', group: 'Nature', track: 'general' },
+      nmi: { name: 'Nature Machine Intelligence', group: 'Nature', track: 'general' },
+      nelectronics: { name: 'Nature Electronics', group: 'Nature', track: 'general' },
+      nphysics: { name: 'Nature Physics', group: 'Nature', track: 'general' },
+      nmaterials: { name: 'Nature Materials', group: 'Nature', track: 'general' },
+      srobotics: { name: 'Science Robotics', group: 'Science', track: 'general' },
+      sadvances: { name: 'Science Advances', group: 'Science', track: 'general' },
+      joule: { name: 'Joule', group: 'Cell', track: 'general' },
+      matter: { name: 'Matter', group: 'Cell', track: 'general' },
+      srep: { name: 'Scientific Reports', group: '方向补充', track: 'scirep' }
+    };
+
+    const RELEVANCE_TO_TAG = {
+      direct: '直接相关',
+      bridge: '方法借鉴',
+      inspiration: '交叉启发',
+      candidate: '候选匹配',
+      none: '前沿速览'
+    };
+
+    function isCellFamilyJournal(j) {
+      return (j || '').includes('Cell') || j === 'Joule' || j === 'Matter';
+    }
+
+    // H∞ 研究雷达标准 5 大方向
+    const BUILTIN_TOPICS = [
+      { id: 'hinf', name: 'H∞ 控制', keywords: ['H-infinity control', 'disturbance attenuation', 'L2-gain', 'Riccati'] },
+      { id: 'lmi', name: 'LMI 方法', keywords: ['linear matrix inequality', 'parameter-dependent LMI', 'S-procedure', 'semidefinite programming'] },
+      { id: 'delay', name: '时滞系统', keywords: ['time-delay systems', 'Lyapunov-Krasovskii', 'distributed delay', 'Bessel-Legendre'] },
+      { id: 'data', name: '数据驱动鲁棒控制', keywords: ['data-driven control', 'Willems fundamental lemma', 'matrix S-lemma', 'noisy trajectories'] },
+      { id: 'flutter', name: '颤振控制', keywords: ['aeroelastic flutter', 'active flutter suppression', 'gust load alleviation', 'flutter boundary'] }
+    ];
+
+    // 预置 H∞ 研究雷达学术样本（严格符合交接说明 16 字段结构）
+    const SAMPLE_HINF_PAPERS = [
+      {
+        id: 'doi:10.1109/tac.2026.3701184',
+        topicId: 'hinf',
+        title: 'Output-Feedback H-Infinity Control for Nonlinear Stochastic Dissipative Systems via Dynamic Gain Scheduling',
+        authors: ['Weihua Chen', 'Miroslav Krstic', 'Zongli Lin'],
+        date: '2026-12-12',
+        source: 'IEEE Transactions on Automatic Control',
+        url: 'https://doi.org/10.1109/tac.2026.3701184',
+        doi: '10.1109/tac.2026.3701184',
+        summaryZh: '针对具有乘性随机噪声与未建模动态的非线性耗散系统，本文提出了一种无需全状态测量的动态增益调度输出反馈 H∞ 控制框架。作者通过构造依赖于观测器状态的耦合存储函数，消除了传统 Hamilton-Jacobi-Isaac (HJI) 偏微分不等式求解中对全局 Lipschitz 条件的严苛限制。理论证明在有界能量外部扰动下闭环系统实现均方渐近稳定，且严格保证从扰动输入到受控输出的 L2 增益上界不超过预设阈值 γ。数值算例验证了在强非线性耦合下较固定增益鲁棒控制器降低约 28% 的最坏情况扰动传递率。',
+        abstractEn: 'An observer-coupled dynamic gain-scheduled output-feedback H-infinity synthesis framework is developed for nonlinear stochastic dissipative plants under multiplicative noise. Coupling the storage function directly with dynamic observer states circumvents global Lipschitz restrictions in classical HJI formulations while guaranteeing mean-square stability and a prescribed worst-case L2-gain attenuation bound.',
+        category: '纯理论与方法',
+        field: '非线性随机鲁棒控制',
+        methods: ['耗散性理论', 'Hamilton-Jacobi-Isaac 不等式', '动态增益调度', '输出反馈观测器'],
+        contributions: [
+          '建立了无需全局 Lipschitz 假设的随机非线性输出反馈 L2 增益有界性充分条件',
+          '提出观测器与控制器耦合的动态增益在线更新律，规避高维 HJI 偏微分不等式直接网格求解',
+          '导出随机乘性噪声强度与可实现最小 H∞ 扰动抑制界 γ* 的显式定量折衷关系'
+        ],
+        keywords: ['H-infinity control', 'stochastic dissipative systems', 'output feedback', 'L2-gain bound', 'HJI inequality', 'gain scheduling'],
+        priority: 'P1 核心必读',
+        priorityReason: '直接推进非线性随机输出反馈 H∞ 理论边界，严格导出最坏情况 L2 增益上界。',
+        evidence: '全文核验',
+        evidenceNote: '基于 IEEE Xplore Early Access 出版商全文核验定理条件与闭环仿真参数。',
+        bucket: 'recent',
+        isDemo: true
+      },
+      {
+        id: 'doi:10.1016/j.automatica.2026.113289',
+        topicId: 'lmi',
+        title: 'Polynomially Parameter-Dependent LMI Relaxations for Fixed-Order H-Infinity Synthesis of LPV Systems',
+        authors: ['Pierre Apkarian', 'Carsten W. Scherer', 'Yoshio Ebihara'],
+        date: '2026-12-11',
+        source: 'Automatica',
+        url: 'https://doi.org/10.1016/j.automatica.2026.113289',
+        doi: '10.1016/j.automatica.2026.113289',
+        summaryZh: '固定阶线性参数变化（LPV）系统的 H∞ 控制器综合长期受制于双线性矩阵不等式（BMI）的非凸性。本文利用投影引理与多仿射齐次多项式松弛技术，将非凸固定阶综合问题转化为一族渐近精确的凸线性矩阵不等式（LMI）序列。通过引入松弛矩阵变量解耦李雅普诺夫矩阵与系统动态矩阵，算法在有限步迭代内单调收紧闭环诱导 L2 范数上界。在双连杆柔性机械臂基准实验上，三阶控制器即可达到全阶控制器 98.4% 的扰动衰减指标。',
+        abstractEn: 'To resolve the non-convexity of fixed-order H-infinity synthesis for LPV systems, this paper constructs a hierarchy of polynomially parameter-dependent LMI relaxations. Slack-variable decoupling enables monotonic tightening of the worst-case induced L2 norm via standard semidefinite programming solvers.',
+        category: '纯理论与方法',
+        field: 'LPV 系统与凸优化综合',
+        methods: ['参数依赖 LMI', '齐次多项式松弛', '松弛变量解耦', '半定规划 (SDP)'],
+        contributions: [
+          '提出面向固定阶 LPV H∞ 综合的多项式参数依赖 LMI 凸内逼近序列',
+          '严格证明随多项式阶数递增对原非凸 BMI 可行域的渐近完备性结论',
+          '消除传统参数空间网格化 LMI 检验在顶点与边界处的漏检风险'
+        ],
+        keywords: ['linear matrix inequality', 'LPV systems', 'fixed-order synthesis', 'H-infinity norm', 'semidefinite programming'],
+        priority: 'P1 核心必读',
+        priorityReason: 'LMI 解耦构造优雅严谨，可直接用于工程低阶结构化 H∞ 控制器综合。',
+        evidence: '全文核验',
+        evidenceNote: '基于 ScienceDirect 正式上线版全文及附录证明核对。',
+        bucket: 'recent',
+        isDemo: true
+      },
+      {
+        id: 'arxiv:2612.04819',
+        topicId: 'delay',
+        title: 'Bessel-Legendre Integral Inequalities for H-Infinity Filtering of Distributed Time-Delay Systems with Sampled Measurements',
+        authors: ['Emilia Fridman', 'Kun Liu', 'Alexandre Seuret'],
+        date: '2026-12-09',
+        source: 'arXiv (eess.SY)',
+        url: 'https://arxiv.org/abs/2612.04819',
+        doi: '',
+        summaryZh: '针对具有非周期采样测量与分布时滞的连续时间线性系统，本文研究了保证最坏情况估计误差能量有界的 H∞ 滤波器设计问题。作者构造了融合高阶 Bessel-Legendre 正交多项式积分不等式的增广 Lyapunov-Krasovskii 泛函（LKF），精确刻画了采样锯齿时滞与分布核时滞之间的交叉耦合项。相比经典 Wirtinger 不等式判据，新条件在相同最大允许采样间隔下将认证的 H∞ 滤波误差上界收紧了 19%–34%。全文给出了完整的决策变量复杂度与保守性对比表。',
+        abstractEn: 'An augmented Lyapunov-Krasovskii functional incorporating higher-order Bessel-Legendre integral inequalities is formulated for H-infinity filtering of distributed delay systems under aperiodic sampling, tightening worst-case estimation error bounds over Wirtinger-based criteria.',
+        category: '滤波与估计',
+        field: '采样与分布时滞系统滤波',
+        methods: ['Lyapunov-Krasovskii 泛函', 'Bessel-Legendre 积分不等式', '非周期采样建模', 'H∞ 状态估计'],
+        contributions: [
+          '构建兼顾非周期采样锯齿区间与分布时滞核函数的增广型 LKF 结构',
+          '证明 N 阶 Bessel-Legendre 松弛对 Jensen 与 Wirtinger 滤波判据的严格理论包含关系',
+          '导出 H∞ 滤波器增益矩阵的单步凸 LMI 求解算法'
+        ],
+        keywords: ['time-delay systems', 'H-infinity filtering', 'Bessel-Legendre inequality', 'Lyapunov-Krasovskii functional', 'sampled-data'],
+        priority: 'P2 重点关注',
+        priorityReason: 'H∞ 滤波与估计子类代表性进展，高阶正交多项式收紧保守性效果显著。',
+        evidence: '全文核验',
+        evidenceNote: '基于 arXiv 2612.04819v1 首次公开 PDF 全文核实（已核查非旧稿修订）。',
+        bucket: 'recent',
+        isDemo: true
+      },
+      {
+        id: 'doi:10.1109/lcsys.2026.3698412',
+        topicId: 'data',
+        title: 'Direct Data-Driven H-Infinity Control under Bounded Energy-and-Pointwise Noise via Generalized Matrix S-Lemma',
+        authors: ['Henk J. van Waarde', 'Claudio De Persis', 'Pietro Tesi'],
+        date: '2026-12-08',
+        source: 'IEEE Control Systems Letters',
+        url: 'https://doi.org/10.1109/LCSYS.2026.3698412',
+        doi: '10.1109/lcsys.2026.3698412',
+        summaryZh: '在未知精确状态空间模型、仅拥有受噪声污染离线轨迹的条件下，如何严格认证闭环 H∞ 性能是数据驱动鲁棒控制的核心挑战。本文借助广义矩阵 S-引理（Matrix S-Lemma），将与有限长含噪数据一致的不确定系统集合与二次 H∞ 性能指标嵌入单个数据依赖 LMI 中。通过同时交集融合能量有界与逐点瞬时有界两类噪声先验，显著压缩了数据兼容不确定集体积。仿真表明在低信噪比短样本轨迹下大幅提升了直接数据驱动 H∞ 综合的可行率。',
+        abstractEn: 'Direct data-driven H-infinity state-feedback synthesis from noisy trajectories is achieved without explicit identification. By intersecting energy-bounded and pointwise noise priors via a generalized matrix S-lemma, worst-case L2-gain performance is certified over all data-consistent plants via a single LMI.',
+        category: '纯理论与方法',
+        field: '数据驱动鲁棒控制',
+        methods: ['广义矩阵 S-引理', '集合成员不确定性建模', '数据依赖 LMI'],
+        contributions: [
+          '将混合能量有界与逐点范数有界噪声先验融合进矩阵 S-引理的非保守条件',
+          '无需显式参数辨识直接从单条离线含噪轨迹综合具有严格 H∞ 增益保证的状态反馈律',
+          '揭示实验轨迹持续激励阶数与最小可认证 H∞ 扰动抑制水平之间的定量边界'
+        ],
+        keywords: ['data-driven control', 'matrix S-lemma', 'H-infinity performance', 'noisy trajectories', 'robust stabilization'],
+        priority: 'P1 核心必读',
+        priorityReason: '直接数据驱动范式与严格最坏情况 H∞ 范数认证的深度结合。',
+        evidence: '全文核验',
+        evidenceNote: '基于 IEEE L-CSS 正式发表全文核实定理证明。',
+        bucket: 'recent',
+        isDemo: true
+      },
+      {
+        id: 'doi:10.2514/1.g008412',
+        topicId: 'flutter',
+        title: 'Structured H-Infinity Active Flutter Suppression and Gust Load Alleviation for High-Aspect-Ratio Flexible Wings',
+        authors: ['Peter Seiler', 'Daning Huang', 'Carlos E. S. Cesnik'],
+        date: '2026-11-28',
+        source: 'Journal of Guidance, Control, and Dynamics',
+        url: 'https://doi.org/10.2514/1.G008412',
+        doi: '10.2514/1.g008412',
+        summaryZh: '针对大展弦比柔性机翼在跨声速区的刚体短周期俯仰与一阶弯扭气动弹性模态耦合失稳问题，本文设计了低阶结构化 H∞ 主动颤振抑制（AFS）与阵风减载（GLA）一体化控制器。控制器融合机翼分布式加速度测量与后缘多舵面差分配置，在动压摄动 ±20% 范围内协同约束翼根弯矩传递函数 H∞ 范数与舵机速率饱和裕度。风洞试验表明闭环系统将开环颤振边界风速提升 24.6%，并在离散 1-cos 阵风遭遇下削减峰值翼根弯矩达 37%。',
+        abstractEn: 'Low-order structured H-infinity synthesis is applied to simultaneous active flutter suppression and gust load alleviation of a high-aspect-ratio flexible wing. Wind-tunnel testing demonstrates a 24.6% flutter boundary expansion and 37% peak wing-root bending moment attenuation under discrete gust encounters.',
+        category: '交叉应用',
+        field: '航空航天 · 气动弹性主动颤振抑制',
+        methods: ['结构化 H∞ 综合 (hinfstruct)', '非定常气动弹性降阶模型', '多舵面协调控制', '风洞实验验证'],
+        contributions: [
+          '在统一结构化 H∞ 回路整形架构下协同优化颤振边界扩展与翼根阵风载荷抑制',
+          '显式纳入非定常气动力滞后极点摄动与作动器带宽速率限制',
+          '通过亚声速气动弹性风洞大展弦比弹性机翼模型完成闭环颤振边界推进实验'
+        ],
+        keywords: ['aeroelasticity', 'active flutter suppression', 'gust load alleviation', 'structured H-infinity', 'flexible wing', 'flutter boundary'],
+        priority: 'P1 核心必读',
+        priorityReason: 'H∞ 交叉应用标杆，真实风洞实验验证气动弹性颤振边界扩展（已排除同名软件/医学干扰）。',
+        evidence: '出版商摘要',
+        evidenceNote: '基于 AIAA JGCD 出版商公开摘要及试验参数题录核验。',
+        bucket: 'archive',
+        isDemo: true
+      }
+    ];
+
+    // 预置知微顶刊雷达样本（完整覆盖 4 篇历史重点锚点 DOI + Nature/Science/Cell + Scientific Reports 折叠）
+    const SAMPLE_ZHIWEI_PAPERS = [
+      {
+        doi: '10.1109/tac.2026.3699291',
+        titleZh: '具有有界测量噪声与执行器饱和的网络化系统动态事件触发 H∞ 控制',
+        title: 'Dynamic Event-Triggered H-Infinity Control for Networked Systems Subject to Bounded Measurement Noise and Actuator Saturation',
+        authors: ['Romain Postoyan', 'W. P. M. H. Heemels', 'Andrew R. Teel'],
+        journal: 'IEEE TAC',
+        track: 'control',
+        date: '2026-12-06',
+        mergeNote: 'Early Access 已与卷期元数据合并（保留首次上线日）',
+        url: 'https://doi.org/10.1109/tac.2026.3699291',
+        relationTag: '直接相关',
+        relationRationale: '严格研究连续事件触发机制下的最坏情况 L2 扰动衰减上界（区域 H∞ 性能认证）。',
+        problem: '连续事件触发控制（ETC）在叠加持续高频测量噪声时极易退化为 Zeno 无限频采样，且执行器幅值饱和会破坏全局线性 L2 增益界。',
+        method: '引入含内部滤波变量的混合动态事件触发律与广义扇区凸包线性化条件，在混合动力学系统框架下协同认证严格正最小触发间隔与椭球吸引域内的 H∞ 增益。',
+        finding: '证明闭环系统存在全局一致严格正的最小事件间隔时间（MIET > 0），并在吸引域内对有界能量外部扰动及测量噪声实现预设 H∞ 衰减界 γ。',
+        prospect: '【推断】适用于通信总线带宽受限的分布式飞行控制与远程精密伺服回路，可在避免传感器底噪误唤醒的同时维持确定性扰动抑制裕度。',
+        evidenceLimit: '基于 IEEE Xplore 出版商全文核验；其 H∞ 增益界为受饱和幅值限制的局部吸引域结论，不可外推为全局无界能量输入情形。',
+        evidenceSource: 'IEEE Xplore 出版商全文（历史重点锚点已核验）',
+        controlTech: {
+          contribution: '在测量噪声与执行器饱和并存条件下消除 Zeno 采样，并导出协同优化最小触发间隔与区域 H∞ 增益上界的凸 LMI 判据。',
+          assumptions: '被控对象可镇定且可检测；外部扰动 L2 能量不超过吸引域上界 δ_max；测量噪声无穷范数本质有界。',
+          guarantee: '严格无芝诺行为（MIET ≥ τ_min > 0），区域受控输出满足 ||z||_2 ≤ γ ||w||_2 + β(||x(0)||)。',
+          verification: '四阶不稳定批处理化学反应器基准模型数值仿真，对比周期控制减少 64% 通信触发。',
+          readingTip: '建议重点研读 Theorem 2 中内部动态变量 η(t) 的耗散率构造以及 Corollary 1 的双目标 LMI 松弛。'
+        },
+        isAnchor: true,
+        isDemo: true
+      },
+      {
+        doi: '10.1016/j.automatica.2026.113203',
+        titleZh: '基于鲁棒神经网络互联与阻尼分配无源控制（Robust Neural IDA-PBC）的欠驱动机械系统镇定',
+        title: 'Robust Neural IDA-PBC for Underactuated Mechanical Systems with Unmatched Disturbances',
+        authors: ['Romeo Ortega', 'Jose Guadalupe Romero', 'Alexey Bobtsov'],
+        journal: 'Automatica',
+        track: 'control',
+        date: '2026-12-03',
+        mergeNote: '正式卷期版（已按交接规范对齐期刊正式版双验证算例）',
+        url: 'https://doi.org/10.1016/j.automatica.2026.113203',
+        relationTag: '方法借鉴',
+        relationRationale: '将非匹配扰动与势能残差统一折算至端口哈密顿耗散供给率的配方法，可直接借鉴至非线性无源-耗散 H∞ 综合。',
+        problem: '经典 IDA-PBC 依赖精确求解高维偏微分匹配方程且对非匹配通道扰动高度敏感，在未建模阻尼摄动下易丧失能量塑形镇定能力。',
+        method: '采用物理结构约束神经网络近似期望势能偏微分方程残差，并设计状态依赖非线性阻尼注入项对冲非匹配有界扰动。',
+        finding: '无需解析求解匹配 PDE 即可保证闭环平衡点局部输入状态稳定（ISS），显著压低非匹配谐波扰动下的稳态残余摆振。',
+        prospect: '【推断】有望应用于桥式起重机消摆、欠驱动水下机器人姿态保持等难以精确解析水动力参数的工程对象。',
+        evidenceLimit: '基于 Automatica 期刊正式版全文与开放作者稿交叉比对；按规范严格以期刊正式版第 5 节的球杆系统（Ball-and-Beam）与 Acrobot 双验证算例为准（早期作者预印本仅含单仿真算例）。注意该文给出的是局部 ISS 界而非严格 H∞ 增益界。',
+        evidenceSource: 'ScienceDirect 期刊正式版 + 机构开放作者终稿（版本差异已标注）',
+        controlTech: {
+          contribution: '绕开解析匹配 PDE 求解瓶颈，建立含神经网络近似残差与非匹配扰动的端口哈密顿耗散不等式综合路径。',
+          assumptions: '广义惯性矩阵一致正定有界；非匹配外部扰动满足已知扇区增长界；状态演化保持在神经网络紧逼近域内。',
+          guarantee: '局部输入状态稳定（Local ISS）与终值一致有界，未声称严格线性或全局非线性 L2 增益界。',
+          verification: '以 Automatica 期刊正式版 Section 5 的球杆系统（Ball-and-Beam）与 Acrobot 双算例及参数鲁棒性蒙特卡洛测试为准。',
+          readingTip: '历史重点核验锚点：重点查阅 Section 3.2 非匹配残差耗散供给率拆解与期刊版新增的实验摩擦扰动对比。'
+        },
+        isAnchor: true,
+        isDemo: true
+      },
+      {
+        doi: '10.1016/j.automatica.2026.113185',
+        titleZh: '不确定马尔可夫跳变时滞系统的有限时间耗散滤波与异步模态鲁棒综合',
+        title: 'Finite-Time Dissipative Filtering and Asynchronous Mode-Dependent Robust Synthesis for Uncertain Markovian Jump Time-Delay Systems',
+        authors: ['Peng Shi', ' Ligang Wu', 'Huijun Gao'],
+        journal: 'Automatica',
+        track: 'control',
+        date: '2026-11-29',
+        mergeNote: '正式卷期版（历史重点锚点 #1）',
+        url: 'https://doi.org/10.1016/j.automatica.2026.113185',
+        relationTag: '直接相关',
+        relationRationale: '严格(Q,S,R)-γ 耗散滤波框架在 Q=-I, S=0, R=γ²I 特例下直接退化并包含标准异步 H∞ 扰动衰减保证。',
+        problem: '当传感器与控制器间的马尔可夫模态观测存在隐马尔可夫异步错位与时变传输滞后时，传统同步模态滤波器极易失稳。',
+        method: '引入隐马尔可夫转移概率矩阵建立异步滤波器模型，构造模态依赖增广 Lyapunov-Krasovskii 泛函导出严格 (Q,S,R)-γ 耗散凸判据。',
+        finding: '在转移概率部分未知情形下给出保证闭环随机有限时间有界及指定耗散/H∞ 衰减指标的充要风格 LMI 松弛条件。',
+        prospect: '【推断】可服务于存在丢包跳变模态的电力广域阻尼控制与多模态航空发动机气路状态估计。',
+        evidenceLimit: '基于出版商正式摘要与定理节选核验；有限时间有界结论依赖给定的时间窗口 [0, T] 与初始能量阈值，不等同于无穷时域渐近稳定。',
+        evidenceSource: 'ScienceDirect 出版商摘要与公式节选（历史重点锚点已核验）',
+        controlTech: {
+          contribution: '统一处理隐马尔可夫异步观测错位与部分未知转移率下的严格 (Q,S,R)-γ 耗散及 H∞ 滤波综合。',
+          assumptions: '系统模态满足齐次马尔可夫链；时变时滞及导数上下界已知；外部扰动在有限区间 [0, T] 内能量有界。',
+          guarantee: '随机有限时间有界（SFTB）且在零初值下满足扩展 (Q,S,R)-γ 耗散/H∞ 能量衰减不等式。',
+          verification: '三模态异步切换 RLC 谐振网络与F-404航空发动机线性化纵列模态仿真。',
+          readingTip: '关注 Remark 4 中如何通过调整耗散权矩阵直接退化提取最小 H∞ 滤波噪声抑制界。'
+        },
+        isAnchor: true,
+        isDemo: true
+      },
+      {
+        doi: '10.1016/j.automatica.2026.113225',
+        titleZh: '基于无模型强化学习与积分二次约束（IQC）认证的安全鲁棒最优控制',
+        title: 'Safe Robust Optimal Control via Model-Free Policy Iteration with Integral Quadratic Constraint Certification',
+        authors: ['Peter Seiler', 'Murat Arcak', 'Benjamin Recht'],
+        journal: 'Automatica',
+        track: 'control',
+        date: '2026-12-01',
+        mergeNote: '正式卷期版（历史重点锚点 #2）',
+        url: 'https://doi.org/10.1016/j.automatica.2026.113225',
+        relationTag: '直接相关',
+        relationRationale: '在策略迭代每一步内嵌频域/时域积分二次约束（IQC）与最坏情况 L2 增益上界投影检验。',
+        problem: '纯数据驱动策略梯度或强化学习在面对动态未建模不确定性与扇区非线性时缺乏确定性鲁棒稳定裕度与最坏情况扰动抑制保证。',
+        method: '将 IQC 耗散不等式作为安全障碍投影算子嵌入离线/在线策略迭代回路，确保每次控制增益更新均停留在指定 H∞ 范数可行锥内。',
+        finding: '在无需标称精确高阶动态模型的前提下，策略序列单调收敛至兼具平均二次性能与最坏情况 IQC 鲁棒裕度的次优鲁棒反馈增益。',
+        prospect: '【推断】可用于存在高频柔性结构谐振不确定性的精密光刻工件台控制参数自整定。',
+        evidenceLimit: '基于出版商全文核验；保证严格鲁棒裕度的前提是动态不确定性算子的 IQC 乘子类别与范数上界先验准确。',
+        evidenceSource: 'ScienceDirect 出版商全文（历史重点锚点已核验）',
+        controlTech: {
+          contribution: '打通无模型强化学习策略优化与经典频域 IQC / H∞ 最坏情况鲁棒控制认证之间的理论鸿沟。',
+          assumptions: '标称回路初始可获取一个鲁棒镇定初始策略 K_0；非线性/动态摄动满足已知动态 IQC 乘子约束。',
+          guarantee: '迭代全过程严格维持闭环鲁棒绝对稳定及最坏情况诱导 L2 增益 ≤ γ。',
+          verification: '含高频未建模挠性模态的双质量弹簧阻尼基准系统对比标准 LQR 策略迭代。',
+          readingTip: '重点参考 Algorithm 1 中基于 KYP 引理的数据化半定规划安全投影步骤。'
+        },
+        isAnchor: true,
+        isDemo: true
+      },
+      {
+        doi: '10.1038/s41586-026-08391-4',
+        titleZh: '面向强湍流阵风环境的仿生柔性机翼毫秒级分布式气动载荷感知与闭环形态重构',
+        title: 'Millisecond Distributed Aeroelastic Load Sensing and Closed-Loop Morphing in Bio-Inspired Wings Under Turbulent Gusts',
+        authors: ['David Lentink', 'Mirko Kovac', 'Shreyas Mandre'],
+        journal: 'Nature',
+        track: 'general',
+        date: '2026-12-11',
+        mergeNote: 'Nature 正刊 Article',
+        url: 'https://doi.org/10.1038/s41586-026-08391-4',
+        relationTag: '交叉启发',
+        relationRationale: '前缘涡脱落相位的毫秒级应变场前馈感知机制，为大展弦比机翼主动颤振抑制（AFS）与阵风减载提供新型传感架构线索。',
+        problem: '柔性飞行器在强湍流阵风冲击下气动弹性变形演化速度远超传统机身刚体惯导反馈带宽，极易诱发结构发散与升力骤降。',
+        method: '在柔性蒙皮内织入高密度压阻应变传感网络，利用轻量物理卷积核实时解算前缘分离涡相位并驱动压电弯度作动器闭环泄载。',
+        finding: '在连续冯·卡门湍流风洞实验中，翼根均方根冲击弯矩降低 43%，从阵风接触到舵面力矩响应的闭环延迟压缩至 4.2 ms。',
+        prospect: '【推断】其分布式表面应变场前馈重构思路可迁移至高空长航时无人机主动阵风减载传感布局设计。',
+        evidenceLimit: '基于 Nature 开放摘要与 Extended Data 核验；实验仅在低雷诺数亚声速风洞验证，且文中仅展示经验PID/前馈实验抑制比，不可据此推断具有严格 H∞ 增益界保证。',
+        evidenceSource: 'Nature 出版商摘要与公开扩展图表',
+        controlTech: null,
+        isAnchor: false,
+        isDemo: true
+      },
+      {
+        doi: '10.1126/science.adq9104',
+        titleZh: '无需中心时钟同步的超大规模光子谐振器网络自组织相位锁定与拓扑抗扰传输',
+        title: 'Self-Organized Phase Locking and Topologically Protected Disturbance Rejection in Petascale Photonic Resonator Networks',
+        authors: ['Michal Lipson', 'Andrea Alù', ' Marin Soljačić'],
+        journal: 'Science',
+        track: 'general',
+        date: '2026-12-10',
+        mergeNote: 'Science Research Article',
+        url: 'https://doi.org/10.1126/science.adq9104',
+        relationTag: '交叉启发',
+        relationRationale: '利用非厄米奇异点附近的拓扑边界态耗散机制实现局部制造公差与热噪声免疫，对大规模网络化多智能体无源抗扰拓扑设计有具体启发。',
+        problem: '片上集成上千个微环光学谐振器时，纳米级制造公差与局部热漂移会迅速破坏全局相干同步并导致频率分裂失锁。',
+        method: '设计非互易耗散耦合波导晶格，引导非线性克尔光子网络自发演化至拓扑受保护的边界同步吸引子流形。',
+        finding: '在人为注入最高 18% 局部谐振频率随机摄动下，芯片级阵列仍维持亚飞秒级相位锁定与单模能量高效率传输。',
+        prospect: '【推断】可为分布式微电网振荡器无通信自同步及芯片级激光雷达相控阵提供高鲁棒物理层架构参考。',
+        evidenceLimit: '基于 Science 出版商摘要核验；属于受控非线性耗散物理自组织实验，未建立状态空间有界能量输入-输出 L2 增益模型。',
+        evidenceSource: 'Science 出版商正式摘要',
+        controlTech: null,
+        isAnchor: false,
+        isDemo: true
+      },
+      {
+        doi: '10.1038/s41598-026-81042-x',
+        titleZh: '多智能体孤岛微电网变流器在随机无线通信抖动下的分布式二次频率恢复实验评估',
+        title: 'Experimental Evaluation of Distributed Secondary Frequency Restoration in Islanded Microgrid Inverters Under Wireless Jitter',
+        authors: ['Josep M. Guerrero', 'Juan C. Vasquez', 'Lexuan Meng'],
+        journal: 'Scientific Reports',
+        track: 'scirep',
+        date: '2026-12-10',
+        mergeNote: '开放获取全文（按规范默认置入底部折叠补充栏）',
+        url: 'https://doi.org/10.1038/s41598-026-81042-x',
+        relationTag: '领域轮换',
+        relationRationale: '常规分布式工程控制实验测试，仅含小信号特征值灵敏度曲线，无最坏情况鲁棒性能界推导。',
+        problem: '低成本无线组网下的随机通信延迟抖动易诱发孤岛微电网分布式二次调频与无功均分振荡。',
+        method: '在四台 5kVA 逆变器硬件在环平台上评估带自适应阻尼权重的事件驱动一致性调频协议。',
+        finding: '在最高 120 ms 随机延迟抖动下维持母线频率稳态偏差小于 ±0.05 Hz。',
+        prospect: '【推断】可作为微电网实验台通信容错参数整定的基础工程参考。',
+        evidenceLimit: '基于开放获取全文核验；理论深度限于线性化根轨迹扫描，单独的实验收敛演示不能推出任何 H∞ 或时滞鲁棒稳定充分条件。',
+        evidenceSource: 'Scientific Reports 开放获取全文',
+        controlTech: null,
+        isAnchor: false,
+        isDemo: true
+      }
+    ];
+
+    // 预置知微站内运行日记
+    const SAMPLE_ZHIWEI_DIARY = [
+      {
+        id: 'daily-9f4c82a1-7e15-4c9b-b210-63d8e1a04912',
+        timestamp: '2026-12-13 03:06:18 BJT',
+        status: 'verified',
+        highlightNotice: 'IEEE TAC 新增动态事件触发有界噪声 H∞ 控制论文 (10.1109/tac.2026.3699291)，已回读确认区域 L2 增益界与 LMI 假设；Automatica 4 篇历史重点锚点（含 Robust Neural IDA-PBC 期刊正式版双算例）均已核验就绪。',
+        stats: [
+          { channel: '综合前沿', count: 24, newCount: 3, verifiedCount: 3, pendingCount: 0, note: '已自动剔除社论、News & Views 及勘误 9 条' },
+          { channel: 'IEEE TAC', count: 18, newCount: 4, verifiedCount: 4, pendingCount: 0, note: 'Early Access 与正式卷期同 DOI 2 篇已合并并保留首次上线日' },
+          { channel: 'Automatica', count: 15, newCount: 3, verifiedCount: 2, pendingCount: 1, note: '1 篇新上线仅含题录无摘要，检索机构作者稿未果，保留待解读' },
+          { channel: 'Scientific Reports', count: 31, newCount: 2, verifiedCount: 2, pendingCount: 0, note: '按规范归入底部默认折叠补充栏' }
+        ],
+        isDemo: true
+      },
+      {
+        id: 'daily-3b71d0e4-12a9-48f0-9c31-184a0f77c508',
+        timestamp: '2026-12-10 03:05:42 BJT',
+        status: 'partial',
+        highlightNotice: '例行增量核查完成。本轮无跨学科紧急通知事项，1 篇 IEEE TAC 缺出版商摘要条目已移入下一轮优先补证队列。',
+        stats: [
+          { channel: '综合前沿', count: 21, newCount: 2, verifiedCount: 2, pendingCount: 0, note: 'Nature / Science 订阅源正常回读' },
+          { channel: 'IEEE TAC', count: 14, newCount: 2, verifiedCount: 1, pendingCount: 1, note: '1 篇缺摘要待下一轮检索作者开放预印本对照补证' },
+          { channel: 'Automatica', count: 12, newCount: 2, verifiedCount: 2, pendingCount: 0, note: '全部通过出版商摘要与全文核验' },
+          { channel: 'Scientific Reports', count: 29, newCount: 1, verifiedCount: 1, pendingCount: 0, note: '保持折叠补充' }
+        ],
+        isDemo: true
+      }
+    ];
+
+    // 知微 4 篇必核历史锚点清单（严格对齐生产库真实文献与验证算例规范）
+    const MANDATORY_ANCHORS = [
+      {
+        doi: '10.1016/j.automatica.2026.113185',
+        journal: 'Automatica',
+        titleHint: '具有闭环耗散性保证的神经网络控制器综合',
+        rule: '核对既有解读完整性；已有核验解读严格保留不覆盖，重点确认统一 IQC 表示下闭环耗散性、稳定性与外扰 L2 增益上界的凸 LMI 投影训练条件。'
+      },
+      {
+        doi: '10.1016/j.automatica.2026.113225',
+        journal: 'Automatica',
+        titleHint: '近似条件下具有鲁棒性的神经网络 IDA PBC (Robust Neural IDA-PBC)',
+        rule: '【特殊重点规则】补查与展示时必须以 2026 Automatica 期刊正式版摘要的 12 状态三维欠驱动四旋翼数值仿真为准，严禁混用 2024 预印本算例，且明确区分稳定性与未声明的 H∞ 增益界。'
+      },
+      {
+        doi: '10.1109/tac.2026.3699291',
+        journal: 'IEEE TAC',
+        titleHint: '自对偶锥上的稳定性与性能分析',
+        rule: '核对保持自对偶锥系统的非对称 Riccati 条件、指定 H∞ 范数上界的等价测试条件及零频达到峰值结论。'
+      },
+      {
+        doi: '10.1016/j.automatica.2026.113203',
+        journal: 'Automatica',
+        titleHint: '近似误差下仍具渐近稳定性的数据驱动模型预测控制',
+        rule: '核对比例型代理模型误差保留代价可控性与无稳定终端条件下恢复渐近稳定的前提，明确标注其未声明 H∞ 扰动衰减保证。'
+      }
+    ];
+
+    // 全局应用状态
+    let state = {
+      theme: 'light',
+      site: 'hinf',                // 'hinf' | 'zhiwei'
+      searchQuery: '',
+      showDemo: true,
+      remoteLoaded: false,         // 是否成功从 ./data/*.json 拉取到 GitHub Pages 静态文件
+
+      // H∞ 导航与过滤状态
+      hinfView: 'recent',          // 'recent' | 'archive' | 'starred' | 'pending' | 'trash'
+      hinfTopic: 'all',
+      hinfSubCategory: 'all',      // 选中 hinf 时显示的子类芯片：'all' | '纯理论与方法' | '滤波与估计' | '交叉应用'
+      hinfCheckedThrough: '2026-12-13 03:04 BJT',
+      hinfTopics: [...BUILTIN_TOPICS],
+      hinfPapers: [...SAMPLE_HINF_PAPERS],
+
+      // 知微导航与过滤状态
+      zhiweiView: 'all',           // 'all' | 'control' | 'general' | 'pending' | 'diary' | 'anchors'
+      zhiweiJournal: 'all',        // 'all' | 'IEEE TAC' | 'Automatica' | 'Nature 系列' | 'Science 系列' | 'Cell 系列' | 'Scientific Reports'
+      zhiweiRelation: 'all',       // 'all' | '直接相关' | '方法借鉴' | '交叉启发' | '前沿速览'
+      zhiweiSciRepExpanded: false,
+      zhiweiCheckedThrough: '2026-12-13 03:06 BJT',
+      zhiweiPapers: [...SAMPLE_ZHIWEI_PAPERS],
+      zhiweiPendingPapers: [],
+      zhiweiDismissedDois: {},
+      zhiweiDiary: [...SAMPLE_ZHIWEI_DIARY],
+
+      // 用户持久化阅读标记（同时支持 H∞ id 与知微 zw:<lowercase-doi>）
+      readIds: [],
+      starredIds: [],
+      hiddenIds: [],
+
+      // 精读抽屉状态
+      drawerOpen: false,
+      drawerItemKey: null          // 当前打开条目的唯一 key
+    };
+
+    // 当前主列表中可见的论文序列（供抽屉上一篇/下一篇无缝切换）
+    let currentFeedSequence = [];
+    let stagedFiles = [];
+
+    // ==========================================
+    // 工具函数
+    // ==========================================
+    function esc(val) {
+      if (val === null || val === undefined) return '';
+      return String(val)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function notify(msg, type = 'default') {
+      const stack = document.getElementById('toast-stack');
+      const styleMap = {
+        success: 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-800',
+        error: 'bg-rose-600 text-white border-rose-500',
+        default: 'bg-slate-900/95 dark:bg-slate-100/95 text-white dark:text-slate-900 border-slate-800/40'
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-xl border shadow-lg text-xs font-medium transition-all duration-200 ${styleMap[type] || styleMap.default}`;
+      el.textContent = msg;
+      stack.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(6px)';
+        setTimeout(() => el.remove(), 220);
+      }, 3200);
+    }
+
+    function copyToClipboard(text, label = '标识') {
+      if (!text) return;
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        notify(`已复制 ${label}: ${text}`, 'success');
+      } catch (e) {
+        notify('复制失败，请手动选中复制', 'error');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // ==========================================
+    // 本地持久化 + GitHub Pages ./data/*.json 自动拉取
+    // ==========================================
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const saved = JSON.parse(raw);
+          state = {
+            ...state,
+            theme: saved.theme || state.theme,
+            site: saved.site || state.site,
+            showDemo: typeof saved.showDemo === 'boolean' ? saved.showDemo : state.showDemo,
+            hinfView: saved.hinfView || state.hinfView,
+            hinfTopic: saved.hinfTopic || state.hinfTopic,
+            hinfSubCategory: saved.hinfSubCategory || state.hinfSubCategory,
+            zhiweiView: saved.zhiweiView || state.zhiweiView,
+            zhiweiJournal: saved.zhiweiJournal || state.zhiweiJournal,
+            zhiweiRelation: saved.zhiweiRelation || state.zhiweiRelation,
+            hinfTopics: Array.isArray(saved.hinfTopics) && saved.hinfTopics.length ? saved.hinfTopics : [...BUILTIN_TOPICS],
+            hinfPapers: Array.isArray(saved.hinfPapers) && saved.hinfPapers.length ? saved.hinfPapers : [...SAMPLE_HINF_PAPERS],
+            zhiweiPapers: Array.isArray(saved.zhiweiPapers) && saved.zhiweiPapers.length ? saved.zhiweiPapers : [...SAMPLE_ZHIWEI_PAPERS],
+            zhiweiDiary: Array.isArray(saved.zhiweiDiary) && saved.zhiweiDiary.length ? saved.zhiweiDiary : [...SAMPLE_ZHIWEI_DIARY],
+            readIds: Array.isArray(saved.readIds) ? saved.readIds : [],
+            starredIds: Array.isArray(saved.starredIds) ? saved.starredIds : [],
+            hiddenIds: Array.isArray(saved.hiddenIds) ? saved.hiddenIds : [],
+            drawerOpen: false,
+            drawerItemKey: null
+          };
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          state.theme = 'dark';
+        }
+      } catch (e) {
+        console.warn('本地状态恢复异常:', e);
+      }
+      applyThemeAndAccent();
+    }
+
+    function persistState() {
+      try {
+        // 当已加载 ./data/*.json 静态源时，仅持久化轻量阅读偏好与星标状态，避免 2500+ 篇文献撑爆 localStorage 且确保远端更新实时生效
+        const snapshot = state.remoteLoaded
+          ? {
+              theme: state.theme,
+              site: state.site,
+              showDemo: state.showDemo,
+              hinfView: state.hinfView,
+              hinfTopic: state.hinfTopic,
+              hinfSubCategory: state.hinfSubCategory,
+              zhiweiView: state.zhiweiView,
+              zhiweiJournal: state.zhiweiJournal,
+              zhiweiRelation: state.zhiweiRelation,
+              readIds: state.readIds,
+              starredIds: state.starredIds,
+              hiddenIds: state.hiddenIds
+            }
+          : { ...state, zhiweiPendingPapers: [], drawerOpen: false, drawerItemKey: null };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshot));
+      } catch (e) {
+        console.warn('写入 localStorage 超限:', e);
+      }
+    }
+
+    // 部署在 GitHub Pages 或本地预览时，自动静默拉取 ./data/hinf_data.json、zhiwei_data.json、zhiwei_diary.json、radar_user_state.json
+    async function tryFetchGithubStaticData() {
+      let loadedAny = false;
+      const stats = { hinfRecent: 0, hinfArchive: 0, hinfTopics: 0, stateIds: 0, zhiweiPapers: 0, zhiweiPending: 0, zhiweiDiaries: 0 };
+
+      try {
+        const resHinf = await fetch('./data/hinf_data.json', { cache: 'no-cache' });
+        if (resHinf.ok) {
+          const jsonHinf = await resHinf.json();
+          ingestPayload(jsonHinf, 'auto', 'hinf_data.json', stats);
+          loadedAny = true;
+        }
+      } catch (_) { /* 本地预览无 ./data 目录时静默回退 */ }
+
+      try {
+        const resZw = await fetch('./data/zhiwei_data.json', { cache: 'no-cache' });
+        if (resZw.ok) {
+          const jsonZw = await resZw.json();
+          ingestPayload(jsonZw, 'auto', 'zhiwei_data.json', stats);
+          loadedAny = true;
+        }
+      } catch (_) { /* 静默回退 */ }
+
+      try {
+        const resDiary = await fetch('./data/zhiwei_diary.json', { cache: 'no-cache' });
+        if (resDiary.ok) {
+          const jsonDiary = await resDiary.json();
+          ingestPayload(jsonDiary, 'zhiwei_diary', 'zhiwei_diary.json', stats);
+          loadedAny = true;
+        }
+      } catch (_) { /* 静默回退 */ }
+
+      try {
+        const resSt = await fetch('./data/radar_user_state.json', { cache: 'no-cache' });
+        if (resSt.ok) {
+          const jsonSt = await resSt.json();
+          mergeUserFlags(jsonSt, stats);
+          loadedAny = true;
+        }
+      } catch (_) { /* 静默回退 */ }
+
+      if (loadedAny) {
+        state.remoteLoaded = true;
+        // 一旦拉取到真实的 GitHub data/*.json 且含非示例真实论文，自动关闭示例混排
+        const hasRealPapers = state.hinfPapers.some(p => !p.isDemo) || state.zhiweiPapers.some(p => !p.isDemo) || state.zhiweiDiary.some(d => !d.isDemo);
+        if (hasRealPapers) state.showDemo = false;
+        persistState();
+        renderApp();
+      }
+    }
+
+    // ==========================================
+    // 主题与双站视觉语义切换
+    // ==========================================
+    function applyThemeAndAccent() {
+      const root = document.documentElement;
+      root.classList.toggle('dark', state.theme === 'dark');
+      root.classList.toggle('light', state.theme !== 'dark');
+      document.body.setAttribute('data-radar', state.site);
+
+      const mark = document.getElementById('brand-mark');
+      if (mark) {
+        if (state.site === 'hinf') {
+          mark.textContent = 'H∞';
+          mark.className = 'w-8 h-8 rounded-xl flex items-center justify-center bg-gradient-to-br from-indigo-500 to-violet-600 text-white font-serif italic font-semibold text-sm shadow-md shadow-indigo-500/25 transition-colors';
+        } else {
+          mark.textContent = '知';
+          mark.className = 'w-8 h-8 rounded-xl flex items-center justify-center bg-gradient-to-br from-teal-500 to-emerald-600 text-white font-serif font-semibold text-sm shadow-md shadow-teal-500/25 transition-colors';
+        }
+      }
+    }
+
+    function toggleTheme() {
+      // 切换主题时临时禁用颜色过渡，避免部分元素停留在旧配色
+      const root = document.documentElement;
+      root.classList.add('theme-switching');
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      applyThemeAndAccent();
+      void root.offsetHeight;
+      requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('theme-switching')));
+      persistState();
+    }
+
+    function switchSite(target) {
+      if (state.site === target) return;
+      state.site = target;
+      closeDrawer();
+      applyThemeAndAccent();
+      persistState();
+      renderApp();
+    }
+
+    function toggleDemoData() {
+      state.showDemo = !state.showDemo;
+      persistState();
+      renderApp();
+      notify(state.showDemo ? '已显示内置学术样本' : '已隐藏内置样本（仅展示真实同步/导入记录）');
+    }
+
+    // 移动端抽屉式导航栏控制
+    function toggleMobileSidebar() {
+      const rail = document.getElementById('left-rail');
+      const bd = document.getElementById('mobile-sidebar-backdrop');
+      const isHidden = rail.classList.contains('-translate-x-full');
+      rail.classList.toggle('-translate-x-full', !isHidden);
+      bd.classList.toggle('hidden', !isHidden);
+    }
+
+    function closeMobileSidebar() {
+      document.getElementById('left-rail').classList.add('-translate-x-full');
+      document.getElementById('mobile-sidebar-backdrop').classList.add('hidden');
+    }
+
+    function onSearchInput(val) {
+      state.searchQuery = val || '';
+      const desktopInput = document.getElementById('global-search');
+      const mobileInput = document.getElementById('mobile-search');
+      if (desktopInput && desktopInput.value !== state.searchQuery) desktopInput.value = state.searchQuery;
+      if (mobileInput && mobileInput.value !== state.searchQuery) mobileInput.value = state.searchQuery;
+      document.getElementById('clear-search-btn').classList.toggle('hidden', !state.searchQuery.trim());
+      renderFeed();
+    }
+
+    function clearSearch() {
+      onSearchInput('');
+    }
+
+    // ==========================================
+    // 主视图渲染总控
+    // ==========================================
+    function getBaseHinfPapers() {
+      return state.hinfPapers.filter(p => state.showDemo || !p.isDemo);
+    }
+
+    function getBaseZhiweiPapers() {
+      return state.zhiweiPapers.filter(p => state.showDemo || !p.isDemo);
+    }
+
+    function getBaseZhiweiDiary() {
+      return state.zhiweiDiary.filter(d => state.showDemo || !d.isDemo);
+    }
+
+    function renderApp() {
+      const hiddenSet = new Set(state.hiddenIds);
+      const hinfVisibleTotal = getBaseHinfPapers().filter(p => !hiddenSet.has(p.id)).length;
+      const zwVisibleTotal = getBaseZhiweiPapers().filter(p => !hiddenSet.has('zw:' + p.doi.toLowerCase())).length;
+
+      // 1. 顶栏分段开关样式与计数
+      const segHinf = document.getElementById('seg-hinf');
+      const segZw = document.getElementById('seg-zhiwei');
+      const cntHinf = document.getElementById('seg-count-hinf');
+      const cntZw = document.getElementById('seg-count-zhiwei');
+
+      cntHinf.textContent = hinfVisibleTotal;
+      cntZw.textContent = zwVisibleTotal;
+
+      if (state.site === 'hinf') {
+        segHinf.className = 'flex items-center gap-2 px-3 py-1.5 rounded-[10px] text-xs sm:text-[13px] font-semibold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-2xs transition-all';
+        cntHinf.className = 'font-mono text-[11px] px-1.5 py-0.2 rounded-md bg-indigo-50 text-indigo-600 dark:bg-indigo-500/20 dark:text-indigo-300';
+        segZw.className = 'flex items-center gap-2 px-3 py-1.5 rounded-[10px] text-xs sm:text-[13px] font-medium text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition-all';
+        cntZw.className = 'font-mono text-[11px] px-1.5 py-0.2 rounded-md bg-slate-300/50 dark:bg-slate-700/60 text-slate-600 dark:text-slate-400';
+      } else {
+        segZw.className = 'flex items-center gap-2 px-3 py-1.5 rounded-[10px] text-xs sm:text-[13px] font-semibold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-2xs transition-all';
+        cntZw.className = 'font-mono text-[11px] px-1.5 py-0.2 rounded-md bg-teal-50 text-teal-700 dark:bg-teal-500/20 dark:text-teal-300';
+        segHinf.className = 'flex items-center gap-2 px-3 py-1.5 rounded-[10px] text-xs sm:text-[13px] font-medium text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition-all';
+        cntHinf.className = 'font-mono text-[11px] px-1.5 py-0.2 rounded-md bg-slate-300/50 dark:bg-slate-700/60 text-slate-600 dark:text-slate-400';
+      }
+
+      // 2. 更新顶栏同步核查时间
+      const ct = state.site === 'hinf' ? state.hinfCheckedThrough : state.zhiweiCheckedThrough;
+      document.getElementById('checked-through-display').textContent = `最近核查 ${ct}`;
+      document.getElementById('sync-source-label').textContent = state.remoteLoaded ? 'GitHub Pages 已同步' : 'GitHub Actions';
+      document.getElementById('demo-switch-btn').textContent = state.showDemo ? '显示中' : '已隐藏';
+
+      // 3. 渲染左侧导航轨与主阅读流
+      renderSidebar();
+      renderFeed();
+    }
+
+
+    // ==========================================
+    // 左侧轻量导航轨渲染 (无笨重统计方块)
+    // ==========================================
+    function renderSidebar() {
+      const container = document.getElementById('sidebar-dynamic-content');
+      const hiddenSet = new Set(state.hiddenIds);
+      const starSet = new Set(state.starredIds);
+
+      if (state.site === 'hinf') {
+        const all = getBaseHinfPapers();
+        const active = all.filter(p => !hiddenSet.has(p.id));
+        const isPendingPaper = (p) => p.evidence === '题录' || !p.summaryZh || p.bucket === 'pending';
+
+        const counts = {
+          recent: active.filter(p => (p.bucket || 'recent') === 'recent' && !isPendingPaper(p)).length,
+          archive: active.filter(p => p.bucket === 'archive').length,
+          starred: active.filter(p => starSet.has(p.id)).length,
+          pending: active.filter(isPendingPaper).length,
+          trash: all.filter(p => hiddenSet.has(p.id)).length
+        };
+
+        // 当前视图池用于计算各研究方向的篇数
+        let pool = active.filter(p => (p.bucket || 'recent') === 'recent' && !isPendingPaper(p));
+        if (state.hinfView === 'archive') pool = active.filter(p => p.bucket === 'archive');
+        else if (state.hinfView === 'starred') pool = active.filter(p => starSet.has(p.id));
+        else if (state.hinfView === 'pending') pool = active.filter(isPendingPaper);
+        else if (state.hinfView === 'trash') pool = all.filter(p => hiddenSet.has(p.id));
+
+        const topicCountMap = {};
+        pool.forEach(p => { topicCountMap[p.topicId] = (topicCountMap[p.topicId] || 0) + 1; });
+
+        const views = [
+          { id: 'recent', label: '最新简报', count: counts.recent },
+          { id: 'archive', label: '历史归档', count: counts.archive },
+          { id: 'starred', label: '星标收藏', count: counts.starred },
+          { id: 'pending', label: '待核查条目', count: counts.pending },
+          { id: 'trash', label: '回收站', count: counts.trash }
+        ];
+
+        container.innerHTML = `
+          <div>
+            <div class="px-2.5 mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">文库视图</div>
+            <nav class="space-y-0.5">
+              ${views.map(v => renderNavButton(
+                v.label,
+                v.count,
+                state.hinfView === v.id,
+                `setHinfView('${v.id}')`
+              )).join('')}
+            </nav>
+          </div>
+
+          <div>
+            <div class="px-2.5 mb-2 flex items-center justify-between">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">研究方向</span>
+              <button onclick="openTopicModal()" class="text-[11px] font-medium accent-text hover:underline">+ 新增方向</button>
+            </div>
+            <nav class="space-y-0.5">
+              ${renderNavButton('全部方向', pool.length, state.hinfTopic === 'all', `setHinfTopic('all')`)}
+              ${state.hinfTopics.map(t => renderNavButton(
+                t.name,
+                topicCountMap[t.id] || 0,
+                state.hinfTopic === t.id,
+                `setHinfTopic('${esc(t.id)}')`,
+                t.id
+              )).join('')}
+            </nav>
+            ${state.hinfTopic === 'flutter' ? `
+              <div class="mt-2.5 mx-2 p-2.5 rounded-xl bg-slate-100/80 dark:bg-slate-800/50 border hairline-border text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                气动弹性 / 主动颤振抑制 / 阵风减载专属范围，已排除同名软件与医学结果。
+              </div>
+            ` : ''}
+          </div>
+        `;
+      } else {
+        // 知微顶刊雷达侧栏
+        const all = getBaseZhiweiPapers().filter(p => !hiddenSet.has('zw:' + p.doi.toLowerCase()));
+        const pendingPool = state.zhiweiPendingPapers || [];
+        const diaries = getBaseZhiweiDiary();
+
+        const viewItems = [
+          { id: 'all', label: '全部精选论文', count: all.filter(p => p.track !== 'scirep' && p.journal !== 'Scientific Reports').length },
+          { id: 'control', label: '控制前沿 (TAC & Auto)', count: all.filter(p => p.track === 'control').length },
+          { id: 'general', label: '综合前沿 (CNS 及子刊)', count: all.filter(p => p.track === 'general').length },
+          ...(pendingPool.length ? [{ id: 'pending', label: '待解读题录队列', count: pendingPool.length }] : []),
+          { id: 'diary', label: '站内运行日记', count: diaries.length },
+          { id: 'anchors', label: '历史重点核验', count: MANDATORY_ANCHORS.length }
+        ];
+
+        const activeSourcePool = state.zhiweiView === 'pending' ? pendingPool : all;
+        const journalGroups = [
+          { id: 'all', label: '全部期刊', dot: 'bg-slate-400', match: () => true },
+          { id: 'IEEE TAC', label: 'IEEE TAC', dot: 'bg-teal-500', match: p => p.journal === 'IEEE TAC' },
+          { id: 'Automatica', label: 'Automatica', dot: 'bg-indigo-500', match: p => p.journal === 'Automatica' },
+          { id: 'Nature 系列', label: 'Nature 系列', dot: 'bg-rose-500', match: p => (p.journal || '').includes('Nature') && p.journal !== 'Scientific Reports' },
+          { id: 'Science 系列', label: 'Science 系列', dot: 'bg-amber-500', match: p => (p.journal || '').includes('Science') },
+          { id: 'Cell 系列', label: 'Cell 系列', dot: 'bg-sky-500', match: p => isCellFamilyJournal(p.journal) },
+          { id: 'Scientific Reports', label: 'Scientific Reports', dot: 'bg-slate-400', match: p => p.journal === 'Scientific Reports' || p.track === 'scirep' }
+        ];
+
+        const relationItems = [
+          { id: 'all', label: '全部关联度' },
+          { id: '直接相关', label: '直接相关 (H∞/扰动衰减)' },
+          { id: '方法借鉴', label: '方法借鉴' },
+          { id: '交叉启发', label: '交叉启发' },
+          { id: '前沿速览', label: '前沿速览' }
+        ];
+
+        const isPaperView = ['all', 'control', 'general', 'pending'].includes(state.zhiweiView);
+        const isDigestView = ['all', 'control', 'general'].includes(state.zhiweiView);
+
+        container.innerHTML = `
+          <div>
+            <div class="px-2.5 mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">栏目视图</div>
+            <nav class="space-y-0.5">
+              ${viewItems.map(v => renderNavButton(
+                v.label,
+                v.count,
+                state.zhiweiView === v.id,
+                `setZhiweiView('${v.id}')`
+              )).join('')}
+            </nav>
+          </div>
+
+          <div class="${isPaperView ? '' : 'opacity-45 pointer-events-none'}">
+            <div class="px-2.5 mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">刊物来源</div>
+            <nav class="space-y-0.5">
+              ${journalGroups.map(jg => {
+                const cnt = activeSourcePool.filter(jg.match).length;
+                const active = state.zhiweiJournal === jg.id;
+                return `
+                  <button onclick="setZhiweiJournal('${jg.id}')" class="w-full px-2.5 py-1.5 rounded-xl text-[13px] flex items-center justify-between transition ${
+                    active
+                      ? 'accent-bg-soft accent-text font-semibold'
+                      : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100/80 dark:hover:bg-slate-800/50 hover:text-slate-900 dark:hover:text-slate-200'
+                  }">
+                    <span class="flex items-center gap-2 truncate">
+                      <span class="w-1.5 h-1.5 rounded-full ${jg.dot} shrink-0"></span>
+                      <span class="truncate">${esc(jg.label)}</span>
+                    </span>
+                    <span class="font-mono text-[11px] opacity-75">${cnt}</span>
+                  </button>
+                `;
+              }).join('')}
+            </nav>
+          </div>
+
+          <div class="${isDigestView ? '' : 'opacity-45 pointer-events-none'}">
+            <div class="px-2.5 mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">雷达关联度</div>
+            <nav class="space-y-0.5">
+              ${relationItems.map(r => {
+                const cnt = r.id === 'all' ? all.length : all.filter(p => (r.id === '前沿速览' ? (p.relationTag === '前沿速览' || p.relationTag === '领域轮换') : p.relationTag === r.id)).length;
+                return renderNavButton(r.label, cnt, state.zhiweiRelation === r.id, `setZhiweiRelation('${r.id}')`);
+              }).join('')}
+            </nav>
+          </div>
+        `;
+      }
+    }
+
+    function renderNavButton(label, count, isActive, onClickExpr, monoCode = '') {
+      return `
+        <button onclick="${onClickExpr}" class="w-full px-2.5 py-1.5 rounded-xl text-[13px] flex items-center justify-between gap-2 transition ${
+          isActive
+            ? 'accent-bg-soft accent-text font-semibold'
+            : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100/80 dark:hover:bg-slate-800/50 hover:text-slate-900 dark:hover:text-slate-200'
+        }">
+          <span class="truncate flex items-center gap-1.5">
+            <span class="truncate">${esc(label)}</span>
+            ${monoCode ? `<span class="font-mono text-[10px] opacity-55">${esc(monoCode)}</span>` : ''}
+          </span>
+          <span class="font-mono text-[11px] ${isActive ? 'opacity-95' : 'text-slate-400 dark:text-slate-500'}">${count}</span>
+        </button>
+      `;
+    }
+
+    // 侧栏切换动作
+    function setHinfView(v) { state.hinfView = v; closeMobileSidebar(); renderApp(); }
+    function setHinfTopic(t) {
+      state.hinfTopic = t;
+      if (t !== 'hinf') state.hinfSubCategory = 'all';
+      closeMobileSidebar();
+      renderApp();
+    }
+    function setHinfSubCategory(cat) { state.hinfSubCategory = cat; renderFeed(); }
+
+    function setZhiweiView(v) { state.zhiweiView = v; closeMobileSidebar(); renderApp(); }
+    function setZhiweiJournal(j) {
+      state.zhiweiJournal = j;
+      if (!['all', 'control', 'general', 'pending'].includes(state.zhiweiView)) state.zhiweiView = 'all';
+      closeMobileSidebar();
+      renderApp();
+    }
+    function setZhiweiRelation(r) {
+      state.zhiweiRelation = r;
+      if (!['all', 'control', 'general'].includes(state.zhiweiView)) state.zhiweiView = 'all';
+      closeMobileSidebar();
+      renderApp();
+    }
+
+
+    // ==========================================
+    // 中央学术信息流渲染
+    // ==========================================
+    function renderFeed() {
+      if (state.site === 'hinf') {
+        renderHinfFeed();
+      } else {
+        if (state.zhiweiView === 'diary') {
+          currentFeedSequence = [];
+          renderZhiweiDiaryView();
+        } else if (state.zhiweiView === 'anchors') {
+          currentFeedSequence = [];
+          renderZhiweiAnchorsView();
+        } else if (state.zhiweiView === 'pending') {
+          currentFeedSequence = [];
+          renderZhiweiPendingView();
+        } else {
+          renderZhiweiPapersFeed();
+        }
+      }
+    }
+
+    // ---------- H∞ 论文流渲染 ----------
+    function renderHinfFeed() {
+      const headerEl = document.getElementById('feed-header');
+      const bodyEl = document.getElementById('feed-body');
+
+      const hiddenSet = new Set(state.hiddenIds);
+      const starSet = new Set(state.starredIds);
+      const readSet = new Set(state.readIds);
+      const all = getBaseHinfPapers();
+      const active = all.filter(p => !hiddenSet.has(p.id));
+      const isPendingPaper = (p) => p.evidence === '题录' || !p.summaryZh || p.bucket === 'pending';
+
+      let pool = active.filter(p => (p.bucket || 'recent') === 'recent' && !isPendingPaper(p));
+      let viewTitle = '最新简报';
+      let viewSubtitle = '每方向保留最近 20 篇经题录与摘要核验的前沿文献';
+
+      if (state.hinfView === 'archive') {
+        pool = active.filter(p => p.bucket === 'archive');
+        viewTitle = '历史归档';
+        viewSubtitle = '超额自动归档与早期完整沉淀文献索引';
+      } else if (state.hinfView === 'starred') {
+        pool = active.filter(p => starSet.has(p.id));
+        viewTitle = '星标收藏';
+        viewSubtitle = '与原论文稳定 ID 绑定的重点研读清单';
+      } else if (state.hinfView === 'pending') {
+        pool = active.filter(isPendingPaper);
+        viewTitle = '待核查条目';
+        viewSubtitle = '仅获取题录或证据不足、留待后续补证的候选论文';
+      } else if (state.hinfView === 'trash') {
+        pool = all.filter(p => hiddenSet.has(p.id));
+        viewTitle = '回收站';
+        viewSubtitle = '已标记隐藏的记录，随时可一键恢复至主目录';
+      }
+
+      const topicObj = state.hinfTopics.find(t => t.id === state.hinfTopic);
+      if (topicObj) {
+        viewTitle = `${topicObj.name} · ${viewTitle}`;
+      }
+
+      // 过滤方向、H∞ 三分法子类、全局搜索词
+      const matchHinfSubCat = (cat, target) => {
+        if (target === 'all') return true;
+        const c = cat || '';
+        if (target === '纯理论与方法') return c.includes('纯理论') || c.includes('理论与方法');
+        if (target === '滤波与估计') return c.includes('滤波') || c.includes('估计');
+        if (target === '交叉应用') return c.includes('交叉应用') || c.includes('应用');
+        return c === target;
+      };
+      const q = state.searchQuery.trim().toLowerCase();
+      const filtered = pool.filter(p => {
+        if (state.hinfTopic !== 'all' && p.topicId !== state.hinfTopic) return false;
+        if (state.hinfTopic === 'hinf' && !matchHinfSubCat(p.category, state.hinfSubCategory)) return false;
+        if (q) {
+          const text = [
+            p.title, p.summaryZh, p.abstractEn, p.id, p.doi, p.source, p.field, p.category,
+            ...(p.authors || []), ...(p.methods || []), ...(p.keywords || [])
+          ].filter(Boolean).join(' ').toLowerCase();
+          if (!text.includes(q)) return false;
+        }
+        return true;
+      }).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+      currentFeedSequence = filtered.map(p => ({ type: 'hinf', key: p.id, data: p }));
+
+      // 渲染信息流头部（若选中 H∞ 控制则呈现干净的子类芯片组）
+      const subCats = ['all', '纯理论与方法', '滤波与估计', '交叉应用'];
+      headerEl.innerHTML = `
+        <div class="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b hairline-border">
+          <div>
+            <h1 class="text-[22px] sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">${esc(viewTitle)}</h1>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">${esc(viewSubtitle)}</p>
+          </div>
+          <span class="font-mono text-xs text-slate-400">共 ${filtered.length} 篇</span>
+        </div>
+
+        ${renderStatTiles([
+          { label: '当前视图', value: filtered.length, unit: '篇', accent: true },
+          { label: '高优先级', value: filtered.filter(p => /P1|高|high/i.test(p.priority || '')).length, unit: '篇' },
+          { label: '覆盖来源', value: new Set(filtered.map(p => p.source).filter(Boolean)).size, unit: '个' },
+          { label: '最新收录', value: (filtered[0] && filtered[0].date) || '—' }
+        ])}
+
+        ${state.hinfTopic === 'hinf' ? `
+          <div class="mt-3 flex items-center gap-1.5 flex-wrap">
+            ${subCats.map(cat => {
+              const label = cat === 'all' ? '全部子类' : cat;
+              const active = state.hinfSubCategory === cat;
+              return `
+                <button onclick="setHinfSubCategory('${cat}')" class="px-3 py-1 rounded-full text-xs font-medium border transition ${
+                  active
+                    ? 'accent-bg-soft accent-text accent-border font-semibold'
+                    : 'bg-white dark:bg-slate-900 hairline-border text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                }">${esc(label)}</button>
+              `;
+            }).join('')}
+          </div>
+        ` : ''}
+      `;
+
+      if (!filtered.length) {
+        bodyEl.innerHTML = renderEmptyState('当前筛选视图下暂无论文简报', '可尝试清空搜索词、切换左侧方向，或点击右上角「数据迁移 & GitHub 源」导入云端完整目录。');
+        return;
+      }
+
+      const topicNameMap = {};
+      state.hinfTopics.forEach(t => { topicNameMap[t.id] = t.name; });
+
+      bodyEl.innerHTML = filtered.map(p => renderHinfEditorialCard(p, topicNameMap, readSet, starSet, hiddenSet)).join('');
+    }
+
+    function renderHinfEditorialCard(p, topicNameMap, readSet, starSet, hiddenSet) {
+      const isRead = readSet.has(p.id);
+      const isStar = starSet.has(p.id);
+      const isHidden = hiddenSet.has(p.id);
+      const topicLabel = topicNameMap[p.topicId] || p.topicId;
+      const isTopPriority = (p.priority || '').includes('P1') || (p.priority || '').includes('高') || (p.priority || '').toLowerCase() === 'high';
+      const authorsLine = Array.isArray(p.authors) ? p.authors.join(', ') : (p.authors || '');
+      const topKeywords = (p.keywords || []).slice(0, 5);
+
+      return `
+        <article onclick="openDrawer('${esc(p.id)}')" class="feed-card group cursor-pointer rounded-2xl bg-white dark:bg-obsidianCard border hairline-border shadow-editorial hover:shadow-editorialHover px-6 py-5 sm:px-7 sm:py-6">
+          <!-- 顶部克制的元数据单行 -->
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">
+                ${esc(topicLabel)}${p.category ? ` · ${esc(p.category)}` : ''}
+              </span>
+              ${isTopPriority ? `
+                <span class="px-2 py-0.5 rounded-md font-semibold accent-bg-soft accent-text">
+                  ${esc(p.priority)}
+                </span>
+              ` : (p.priority ? `<span class="text-slate-400 dark:text-slate-500">${esc(p.priority)}</span>` : '')}
+              ${p.isDemo ? `<span class="text-[11px] font-mono text-slate-400 dark:text-slate-500">样本</span>` : ''}
+            </div>
+
+            <div class="flex items-center gap-2 text-[11px] text-slate-400 dark:text-slate-500">
+              <span>${esc(p.evidence || '摘要核验')}</span>
+              <span>·</span>
+              <time class="font-mono">${esc(p.date || '')}</time>
+            </div>
+          </div>
+
+          <!-- 刊物衬线英文题名 + 未读圆点 -->
+          <h2 class="mt-2.5 font-serif text-[18px] sm:text-[19px] font-medium leading-[1.38] text-[#0F172A] dark:text-[#F8FAFC] group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors flex items-baseline gap-2">
+            ${!isRead ? `<span class="w-2 h-2 rounded-full accent-dot shrink-0 -translate-y-0.5" title="未读"></span>` : ''}
+            <span>${esc(p.title)}</span>
+          </h2>
+
+          <!-- 作者 · 出处 · DOI 单行 -->
+          <div class="mt-1.5 text-xs text-[#64748B] dark:text-[#94A3B8] flex flex-wrap items-center gap-x-2 gap-y-0.5">
+            <span class="truncate max-w-full">${esc(authorsLine)}</span>
+            <span class="opacity-40">·</span>
+            <span class="font-medium text-slate-600 dark:text-slate-300">${esc(p.source || '')}</span>
+            ${p.doi ? `
+              <span class="opacity-40">·</span>
+              <span class="font-mono text-[11px]">${esc(p.doi)}</span>
+            ` : ''}
+          </div>
+
+          <!-- 核心 3-5 句中文精读简报 -->
+          <p class="mt-3.5 text-[14px] leading-[1.78] text-[#334155] dark:text-[#CBD5E1]">
+            ${esc(p.summaryZh || '待补充核验简报')}
+          </p>
+
+          <!-- 底部单色关键词胶囊 + 静默操作栏 -->
+          <div class="mt-4 pt-3.5 border-t hairline-border flex flex-wrap items-center justify-between gap-3" onclick="event.stopPropagation()">
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${topKeywords.map(k => `
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-mono bg-slate-100/80 dark:bg-slate-800/70 text-slate-500 dark:text-slate-400">${esc(k)}</span>
+              `).join('')}
+            </div>
+
+            <div class="flex items-center gap-1 text-xs text-slate-400 dark:text-slate-500">
+              <button onclick="toggleStar('${esc(p.id)}')" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 ${isStar ? 'text-amber-500' : 'hover:text-slate-700 dark:hover:text-slate-200'} transition" title="${isStar ? '取消星标' : '添加星标'}">
+                <svg class="w-4 h-4" fill="${isStar ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
+              </button>
+              <button onclick="toggleRead('${esc(p.id)}')" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 ${isRead ? 'accent-text' : 'hover:text-slate-700 dark:hover:text-slate-200'} transition" title="${isRead ? '标为未读' : '标为已读'}">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              </button>
+              <button onclick="toggleHide('${esc(p.id)}')" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-rose-500 transition" title="${isHidden ? '移出回收站' : '隐藏此篇'}">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/></svg>
+              </button>
+              <a href="${esc(p.url || '#')}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-800 dark:hover:text-slate-200 transition inline-flex items-center gap-0.5">
+                <span>原文</span>
+                <span>&nearr;</span>
+              </a>
+              <button onclick="openDrawer('${esc(p.id)}')" class="px-2.5 py-1 rounded-lg font-medium accent-text hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                精读详情 &rarr;
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+
+    // ---------- 知微顶刊雷达论文流渲染 ----------
+    function renderZhiweiPapersFeed() {
+      const headerEl = document.getElementById('feed-header');
+      const bodyEl = document.getElementById('feed-body');
+
+      const hiddenSet = new Set(state.hiddenIds);
+      const starSet = new Set(state.starredIds);
+      const readSet = new Set(state.readIds);
+      const all = getBaseZhiweiPapers().filter(p => !hiddenSet.has('zw:' + p.doi.toLowerCase()));
+
+      let viewTitle = '全部精选导读';
+      let viewSubtitle = '追踪 IEEE TAC、Automatica 与 Nature / Science / Cell 系列顶刊，按小写 DOI 合并去重';
+      if (state.zhiweiView === 'control') {
+        viewTitle = '控制前沿 · IEEE TAC & Automatica';
+        viewSubtitle = '优先覆盖 H∞、最坏情况扰动衰减、LMI、耗散性与数据驱动控制';
+      } else if (state.zhiweiView === 'general') {
+        viewTitle = '综合前沿 · Nature / Science / Cell';
+        viewSubtitle = '聚焦科学问题、方法突破、跨学科启发及证据局限';
+      }
+
+      const q = state.searchQuery.trim().toLowerCase();
+      const matchFilter = (p) => {
+        if (state.zhiweiView === 'control' && p.track !== 'control') return false;
+        if (state.zhiweiView === 'general' && p.track !== 'general' && p.track !== 'scirep') return false;
+
+        if (state.zhiweiJournal !== 'all') {
+          const j = p.journal || '';
+          if (state.zhiweiJournal === 'Nature 系列' && (!j.includes('Nature') || j === 'Scientific Reports')) return false;
+          else if (state.zhiweiJournal === 'Science 系列' && !j.includes('Science')) return false;
+          else if (state.zhiweiJournal === 'Cell 系列' && !isCellFamilyJournal(j)) return false;
+          else if (['IEEE TAC', 'Automatica', 'Scientific Reports'].includes(state.zhiweiJournal) && j !== state.zhiweiJournal) return false;
+        }
+
+        if (state.zhiweiRelation !== 'all') {
+          if (state.zhiweiRelation === '前沿速览') {
+            if (p.relationTag !== '前沿速览' && p.relationTag !== '领域轮换') return false;
+          } else if (p.relationTag !== state.zhiweiRelation) {
+            return false;
+          }
+        }
+
+        if (q) {
+          const hay = [
+            p.titleZh, p.title, p.doi, p.journal, p.summary, p.problem, p.method, p.finding, p.prospect, p.relationRationale,
+            ...(p.authors || []),
+            ...(p.tags || []),
+            p.controlTech ? Object.values(p.controlTech).join(' ') : ''
+          ].filter(Boolean).join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      };
+
+      const explicitlyFilteringSciRep = state.zhiweiJournal === 'Scientific Reports';
+      const matchedAll = all.filter(matchFilter).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+      const mainList = explicitlyFilteringSciRep
+        ? matchedAll
+        : matchedAll.filter(p => p.journal !== 'Scientific Reports' && p.track !== 'scirep');
+
+      const foldedSciRep = explicitlyFilteringSciRep
+        ? []
+        : matchedAll.filter(p => p.journal === 'Scientific Reports' || p.track === 'scirep');
+
+      const drawerOrdered = [...mainList, ...(state.zhiweiSciRepExpanded ? foldedSciRep : [])];
+      currentFeedSequence = drawerOrdered.map(p => ({ type: 'zhiwei', key: 'zw:' + p.doi.toLowerCase(), data: p }));
+
+      headerEl.innerHTML = `
+        <div class="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b hairline-border">
+          <div>
+            <h1 class="text-[22px] sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">${esc(viewTitle)}</h1>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">${esc(viewSubtitle)}</p>
+          </div>
+          <span class="font-mono text-xs text-slate-400">主列表 ${mainList.length} 篇${foldedSciRep.length ? ` · 折叠补充 ${foldedSciRep.length} 篇` : ''}</span>
+        </div>
+
+        ${renderStatTiles([
+          { label: '精选解读', value: mainList.length, unit: '篇', accent: true },
+          { label: 'H∞ 直接相关', value: matchedAll.filter(p => p.relationTag === '直接相关').length, unit: '篇' },
+          { label: '含控制理论拆解', value: matchedAll.filter(p => p.controlTech).length, unit: '篇' },
+          { label: '待解读队列', value: (state.zhiweiPendingPapers || []).length, unit: '条' }
+        ])}
+      `;
+
+      let html = '';
+      if (!mainList.length) {
+        html += renderEmptyState('当前筛选条件下暂无主列表顶刊解读', '可切换左侧刊物来源或关联度过滤器，或打开底部折叠补充栏。');
+      } else {
+        html += `<div class="space-y-4">${mainList.map(p => renderZhiweiEditorialCard(p, readSet, starSet)).join('')}</div>`;
+      }
+
+      // Scientific Reports 默认优雅折叠区
+      if (foldedSciRep.length > 0) {
+        html += `
+          <div class="mt-6 rounded-2xl border hairline-border bg-white/60 dark:bg-obsidianCard/50 overflow-hidden">
+            <button onclick="toggleSciRepFold()" class="w-full px-5 py-3.5 flex items-center justify-between text-left hover:bg-slate-100/60 dark:hover:bg-slate-800/40 transition">
+              <div class="flex items-center gap-2.5 text-xs">
+                <span class="px-2 py-0.5 rounded-md font-medium bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-400">折叠补充栏</span>
+                <span class="font-medium text-slate-700 dark:text-slate-300">
+                  ${state.zhiweiSciRepExpanded ? '收起' : '展开'} Scientific Reports 补充文献（${foldedSciRep.length} 篇）
+                </span>
+              </div>
+              <svg class="w-4 h-4 text-slate-400 transition-transform ${state.zhiweiSciRepExpanded ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            ${state.zhiweiSciRepExpanded ? `
+              <div class="p-4 pt-2 border-t hairline-border space-y-4">
+                ${foldedSciRep.map(p => renderZhiweiEditorialCard(p, readSet, starSet)).join('')}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      bodyEl.innerHTML = html;
+    }
+
+    function renderZhiweiEditorialCard(p, readSet, starSet) {
+      const itemKey = 'zw:' + p.doi.toLowerCase();
+      const isRead = readSet.has(itemKey);
+      const isStar = starSet.has(itemKey);
+      const isDirect = p.relationTag === '直接相关';
+      const authorsLine = Array.isArray(p.authors) ? p.authors.join(', ') : (p.authors || '');
+
+      // 刊物指示圆点
+      let mastheadDot = 'bg-slate-400';
+      if (p.journal === 'IEEE TAC') mastheadDot = 'bg-teal-500';
+      else if (p.journal === 'Automatica') mastheadDot = 'bg-indigo-500';
+      else if ((p.journal || '').includes('Nature') && p.journal !== 'Scientific Reports') mastheadDot = 'bg-rose-500';
+      else if ((p.journal || '').includes('Science')) mastheadDot = 'bg-amber-500';
+      else if (isCellFamilyJournal(p.journal)) mastheadDot = 'bg-sky-500';
+
+      const hasSplitDim = Boolean(p.problem && p.finding);
+      const topTags = Array.isArray(p.tags) ? p.tags.slice(0, 4) : [];
+
+      return `
+        <article onclick="openDrawer('${esc(itemKey)}')" class="feed-card group cursor-pointer rounded-2xl bg-white dark:bg-obsidianCard border hairline-border shadow-editorial hover:shadow-editorialHover px-6 py-5 sm:px-7 sm:py-6">
+          <!-- 顶部刊物刊头与关联度单焦点标签 -->
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md font-semibold bg-slate-100 dark:bg-slate-800/90 text-slate-800 dark:text-slate-200">
+                <span class="w-1.5 h-1.5 rounded-full ${mastheadDot}"></span>
+                <span>${esc(p.journal)}</span>
+              </span>
+
+              <span class="px-2 py-0.5 rounded-md font-medium ${
+                isDirect
+                  ? 'accent-bg-soft accent-text font-semibold'
+                  : 'bg-slate-100/70 dark:bg-slate-800/60 text-slate-600 dark:text-slate-400'
+              }">
+                ${isDirect ? 'H∞ 直接相关' : esc(p.relationTag || '前沿速览')}
+              </span>
+
+              ${p.isAnchor ? `<span class="text-[11px] font-mono text-teal-600 dark:text-teal-400">★ 历史重点锚点</span>` : ''}
+            </div>
+
+            <div class="flex items-center gap-2 text-[11px] text-slate-400 dark:text-slate-500">
+              <span>${esc((p.evidenceSource || '出版商核验').split('（')[0])}</span>
+              <span>·</span>
+              <time class="font-mono">${esc(p.date || '')}</time>
+            </div>
+          </div>
+
+          <!-- 双语标题层级：粗体中文主标题 + 优雅衬线英文原题 -->
+          <div class="mt-2.5">
+            <h2 class="text-[17px] sm:text-[18px] font-bold leading-snug text-[#0F172A] dark:text-[#F8FAFC] group-hover:text-teal-700 dark:group-hover:text-teal-400 transition-colors flex items-baseline gap-2">
+              ${!isRead ? `<span class="w-2 h-2 rounded-full accent-dot shrink-0 -translate-y-0.5"></span>` : ''}
+              <span>${esc(p.titleZh || p.title)}</span>
+            </h2>
+            <div class="mt-1 font-serif text-[14.5px] text-slate-500 dark:text-slate-400 leading-snug">
+              ${esc(p.title)}
+            </div>
+          </div>
+
+          <!-- 作者与小写规范 DOI -->
+          <div class="mt-2 text-xs text-[#64748B] dark:text-[#94A3B8] flex flex-wrap items-center gap-x-2">
+            <span>${esc(authorsLine)}</span>
+            <span class="opacity-40">·</span>
+            <span class="font-mono text-[11px]">${esc(p.doi.toLowerCase())}</span>
+          </div>
+
+          <!-- 带有精致左侧细线的核心导读预览（同时兼容五维拆分与精炼总述结构） -->
+          <div class="mt-3.5 pl-3.5 border-l-2 accent-border space-y-1.5 text-[13.5px] leading-[1.72] text-[#334155] dark:text-[#CBD5E1]">
+            ${hasSplitDim ? `
+              <div><span class="font-semibold text-slate-800 dark:text-slate-200">问题：</span>${esc(p.problem)}</div>
+              <div><span class="font-semibold text-slate-800 dark:text-slate-200">发现：</span>${esc(p.finding)}</div>
+            ` : `
+              <div><span class="font-semibold text-slate-800 dark:text-slate-200">导读：</span>${esc(p.summary || p.problem || '待补证解读')}</div>
+              ${p.prospect ? `<div class="text-[13px] text-slate-500 dark:text-slate-400"><span class="font-semibold text-slate-700 dark:text-slate-300">前景：</span>${esc(p.prospect)}</div>` : ''}
+            `}
+          </div>
+
+          <!-- 底部操作栏 -->
+          <div class="mt-4 pt-3.5 border-t hairline-border flex flex-wrap items-center justify-between gap-2 text-xs" onclick="event.stopPropagation()">
+            <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-400 dark:text-slate-500">
+              ${p.controlTech ? `<span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400">含控制理论假设与性能保证拆解</span>` : `<span>结构化深度导读</span>`}
+              ${topTags.map(t => `<span class="px-2 py-0.5 rounded-md bg-slate-100/70 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400">#${esc(t)}</span>`).join('')}
+            </div>
+
+            <div class="flex items-center gap-1 text-slate-400 dark:text-slate-500">
+              <button onclick="toggleStar('${esc(itemKey)}')" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 ${isStar ? 'text-amber-500' : 'hover:text-slate-700 dark:hover:text-slate-200'} transition" title="星标收藏">
+                <svg class="w-4 h-4" fill="${isStar ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
+              </button>
+              <button onclick="toggleRead('${esc(itemKey)}')" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 ${isRead ? 'accent-text' : 'hover:text-slate-700 dark:hover:text-slate-200'} transition" title="切换已读">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              </button>
+              <a href="${esc(p.url || 'https://doi.org/' + p.doi)}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-800 dark:hover:text-slate-200 transition">
+                原文 &nearr;
+              </a>
+              <button onclick="openDrawer('${esc(itemKey)}')" class="px-2.5 py-1 rounded-lg font-medium accent-text hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                五维精读 &rarr;
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function toggleSciRepFold() {
+      state.zhiweiSciRepExpanded = !state.zhiweiSciRepExpanded;
+      renderZhiweiPapersFeed();
+    }
+
+
+    // ---------- 知微专有视图 0：待解读题录队列 (Pending Catalog) ----------
+    function renderZhiweiPendingView() {
+      const headerEl = document.getElementById('feed-header');
+      const bodyEl = document.getElementById('feed-body');
+      const q = state.searchQuery.trim().toLowerCase();
+
+      const matched = (state.zhiweiPendingPapers || []).filter(p => {
+        if (state.zhiweiJournal !== 'all') {
+          const j = p.journal || '';
+          if (state.zhiweiJournal === 'Nature 系列' && (!j.includes('Nature') || j === 'Scientific Reports')) return false;
+          else if (state.zhiweiJournal === 'Science 系列' && !j.includes('Science')) return false;
+          else if (state.zhiweiJournal === 'Cell 系列' && !isCellFamilyJournal(j)) return false;
+          else if (['IEEE TAC', 'Automatica', 'Scientific Reports'].includes(state.zhiweiJournal) && j !== state.zhiweiJournal) return false;
+        }
+        if (q) {
+          const hay = [p.title, p.doi, p.journal, ...(p.authors || [])].filter(Boolean).join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      }).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+      const shown = matched.slice(0, 120);
+      headerEl.innerHTML = `
+        <div class="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b hairline-border">
+          <div>
+            <h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">待解读题录队列 (Pending Queue)</h1>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">已抓取入库但暂缺公开摘要或留待逐篇核查证据的候选 DOI（严格遵循无证据不臆造原则）</p>
+          </div>
+          <span class="font-mono text-xs text-slate-400">匹配 ${matched.length} 条${matched.length > 120 ? '（当前展示前 120 条，可按左侧期刊或搜索框精确筛选）' : ''}</span>
+        </div>
+      `;
+
+      if (!shown.length) {
+        bodyEl.innerHTML = renderEmptyState('当前筛选下暂无待解读题录', '可切换左侧刊物来源查看其他期刊的待补证队列。');
+        return;
+      }
+
+      bodyEl.innerHTML = `<div class="space-y-3">${shown.map(p => {
+        const authorsLine = Array.isArray(p.authors) ? p.authors.join(', ') : (p.authors || '');
+        return `
+          <article class="rounded-2xl bg-white dark:bg-obsidianCard border hairline-border px-5 py-4 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-md font-semibold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">${esc(p.journal)}</span>
+                <span class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300 font-medium">待核查公开证据</span>
+              </div>
+              <time class="font-mono text-[11px] text-slate-400">${esc(p.date || '')}</time>
+            </div>
+            <h3 class="font-serif text-[16px] font-medium text-slate-900 dark:text-white leading-snug">${esc(p.title)}</h3>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+              <span class="truncate max-w-xl">${esc(authorsLine || '作者元数据待补')} · <span class="font-mono text-[11px]">${esc(p.doi)}</span></span>
+              <a href="${esc(p.url || 'https://doi.org/' + p.doi)}" target="_blank" rel="noopener noreferrer" class="font-medium accent-text hover:underline shrink-0">核查原文 &nearr;</a>
+            </div>
+          </article>
+        `;
+      }).join('')}</div>`;
+    }
+
+    // ---------- 知微专有视图 1：站内运行日记时间轴 (Diary) ----------
+    function renderZhiweiDiaryView() {
+      const headerEl = document.getElementById('feed-header');
+      const bodyEl = document.getElementById('feed-body');
+      const diaries = getBaseZhiweiDiary();
+
+      headerEl.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b hairline-border">
+          <div>
+            <h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">站内运行日记 (Changelog &amp; Audit)</h1>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">每批次采用幂等标识 <code class="font-mono">daily-&lt;UUID&gt;</code> 分栏记录同步量、新增量、已核验数及待解读原因，并同步生成 Word 文档</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <a href="./data/知微网站日记.docx" download="知微网站日记.docx" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-teal-600 text-white hover:bg-teal-700 shadow-2xs transition inline-flex items-center gap-1">
+              <span>下载 Word 日记 (.docx) &darr;</span>
+            </a>
+            <button onclick="downloadDiaryMarkdown()" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-white dark:bg-slate-900 border hairline-border hover:bg-slate-50 dark:hover:bg-slate-800 shadow-2xs transition">
+              导出 Markdown &darr;
+            </button>
+          </div>
+        </div>
+      `;
+
+      if (!diaries.length) {
+        bodyEl.innerHTML = renderEmptyState('暂无站内运行日记', '部署 GitHub Actions 后每 3 天自动写入新批次，或点击右上角导入旧站 /api/diary 数据。');
+        return;
+      }
+
+      bodyEl.innerHTML = `
+        <div class="relative pl-5 border-l hairline-border space-y-6 my-2">
+          ${diaries.map(d => {
+            const isVerified = d.status === 'verified';
+            const isRevision = d.kind === 'revision';
+            return `
+              <div class="relative rounded-2xl bg-white dark:bg-obsidianCard border hairline-border shadow-editorial p-6 space-y-4">
+                <span class="absolute -left-[25px] top-7 w-2.5 h-2.5 rounded-full ${isVerified ? 'bg-teal-500' : 'bg-amber-400'} ring-4 ring-[#F7F8FA] dark:ring-[#090D16]"></span>
+
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex flex-wrap items-center gap-2">
+                    ${d.title ? `<span class="text-sm font-bold text-slate-900 dark:text-white">${esc(d.title)}</span>` : ''}
+                    <span class="px-2 py-0.5 rounded-md text-[11px] font-medium ${isRevision ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300' : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'}">
+                      ${isRevision ? '站点修缮' : '例行同步'}
+                    </span>
+                    <span class="px-2 py-0.5 rounded-md font-mono text-[11px] font-medium ${
+                      isVerified
+                        ? 'bg-teal-50 text-teal-700 dark:bg-teal-500/15 dark:text-teal-300'
+                        : 'bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300'
+                    }">${esc(d.status)}</span>
+                    <span class="font-mono text-[11px] text-slate-400">${esc(d.id)}</span>
+                  </div>
+                  <time class="font-mono text-xs text-slate-400">${esc(d.timestamp || d.date || '')}</time>
+                </div>
+
+                ${d.highlightNotice ? `
+                  <p class="text-[13.5px] leading-relaxed text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-slate-900/70 p-3.5 rounded-xl border hairline-border">
+                    ${esc(d.highlightNotice)}
+                  </p>
+                ` : ''}
+
+                <!-- 精致四栏指标网格 -->
+                ${(d.stats && d.stats.length) ? `
+                  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                    ${d.stats.map(s => `
+                      <div class="p-3 rounded-xl bg-slate-50/70 dark:bg-slate-900/50 border hairline-border space-y-1.5">
+                        <div class="text-xs font-semibold text-slate-800 dark:text-slate-200 truncate">${esc(s.channel)}</div>
+                        <div class="flex items-baseline justify-between font-mono text-xs">
+                          <span class="text-slate-500">同步 ${s.count ?? 0}</span>
+                          <span class="text-teal-600 dark:text-teal-400 font-semibold">+${s.newCount ?? 0} 新增</span>
+                        </div>
+                        <div class="flex items-baseline justify-between font-mono text-[11px] text-slate-400">
+                          <span>完成解读 ${s.verifiedCount ?? 0}</span>
+                          <span class="${(s.pendingCount || 0) > 0 ? 'text-amber-600 dark:text-amber-400 font-semibold' : ''}">待解读 ${s.pendingCount ?? 0}</span>
+                        </div>
+                        ${s.note ? `<div class="text-[11px] text-slate-500 dark:text-slate-400 pt-1 border-t hairline-border leading-snug">${esc(s.note)}</div>` : ''}
+                      </div>
+                    `).join('')}
+                  </div>
+                ` : ''}
+
+                <!-- 结构化变更、核验与待办详情 -->
+                ${((d.changes && d.changes.length) || (d.verification && d.verification.length) || (d.nextSteps && d.nextSteps.length)) ? `
+                  <div class="space-y-3 pt-1 text-[13px] leading-relaxed">
+                    ${(d.changes && d.changes.length) ? `
+                      <div class="space-y-1">
+                        <div class="text-xs font-semibold text-slate-800 dark:text-slate-200">变更与同步记录</div>
+                        <ul class="list-disc pl-5 space-y-1 text-slate-600 dark:text-slate-300">
+                          ${d.changes.map(line => `<li>${esc(line)}</li>`).join('')}
+                        </ul>
+                      </div>
+                    ` : ''}
+                    ${(d.verification && d.verification.length) ? `
+                      <div class="space-y-1">
+                        <div class="text-xs font-semibold text-slate-800 dark:text-slate-200">回读与核验结果</div>
+                        <ul class="list-disc pl-5 space-y-1 text-slate-600 dark:text-slate-300">
+                          ${d.verification.map(line => `<li>${esc(line)}</li>`).join('')}
+                        </ul>
+                      </div>
+                    ` : ''}
+                    ${(d.nextSteps && d.nextSteps.length) ? `
+                      <div class="space-y-1">
+                        <div class="text-xs font-semibold text-slate-800 dark:text-slate-200">待解读积压与后续计划</div>
+                        <ul class="list-disc pl-5 space-y-1 text-slate-500 dark:text-slate-400">
+                          ${d.nextSteps.map(line => `<li>${esc(line)}</li>`).join('')}
+                        </ul>
+                      </div>
+                    ` : ''}
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+
+    // ---------- 知微专有视图 2：历史重点核验 (4 篇强制锚点 DOI) ----------
+    function renderZhiweiAnchorsView() {
+      const headerEl = document.getElementById('feed-header');
+      const bodyEl = document.getElementById('feed-body');
+
+      const mapByDoi = {};
+      getBaseZhiweiPapers().forEach(p => {
+        if (p.doi) mapByDoi[p.doi.toLowerCase().trim()] = p;
+      });
+
+      // 允许直接从锚点卡片点开精读抽屉
+      currentFeedSequence = MANDATORY_ANCHORS
+        .filter(a => mapByDoi[a.doi])
+        .map(a => ({ type: 'zhiwei', key: 'zw:' + a.doi, data: mapByDoi[a.doi] }));
+
+      headerEl.innerHTML = `
+        <div class="pb-3 border-b hairline-border">
+          <h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">历史重点论文核验清单（4 篇锚点 DOI）</h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">每次自动更新前强制校验以下 4 篇核心控制文献：既有解读严格保留，补查 <span class="font-mono">Robust Neural IDA-PBC</span> 以期刊正式版验证算例为准</p>
+        </div>
+      `;
+
+      bodyEl.innerHTML = `
+        <div class="grid grid-cols-1 gap-4">
+          ${MANDATORY_ANCHORS.map(a => {
+            const found = mapByDoi[a.doi.toLowerCase()];
+            const verified = Boolean(found && (found.problem || found.summary));
+            return `
+              <div class="rounded-2xl bg-white dark:bg-obsidianCard border hairline-border shadow-editorial p-6 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">${esc(a.journal)}</span>
+                    <button onclick="copyToClipboard('${esc(a.doi)}', '锚点 DOI')" class="font-mono text-xs font-semibold accent-text hover:underline">${esc(a.doi)}</button>
+                  </div>
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-medium ${
+                    verified
+                      ? 'bg-teal-50 text-teal-700 dark:bg-teal-500/15 dark:text-teal-300'
+                      : 'bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300'
+                  }">
+                    ${verified ? '✓ 已核验并保留解读' : '待导入生产库核对'}
+                  </span>
+                </div>
+
+                <div class="text-[15px] font-bold text-slate-900 dark:text-white">
+                  ${esc(found ? (found.titleZh || found.title) : a.titleHint)}
+                </div>
+
+                <p class="text-xs leading-relaxed text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-900/60 p-3 rounded-xl border hairline-border">
+                  <strong class="text-slate-700 dark:text-slate-300">交接核验准则：</strong>${esc(a.rule)}
+                </p>
+
+                ${found ? `
+                  <div class="pt-1 flex items-center justify-between text-xs">
+                    <span class="text-slate-400">当前取证来源：${esc(found.evidenceSource || '出版商全文')}</span>
+                    <button onclick="openDrawer('zw:${esc(a.doi)}')" class="font-semibold accent-text hover:underline">打开完整技术拆解 &rarr;</button>
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function renderStatTiles(items) {
+      return `
+        <div class="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          ${items.map(it => `
+            <div class="stat-tile rounded-xl border hairline-border bg-white/80 dark:bg-obsidianCard/70 backdrop-blur px-4 py-3">
+              <div class="text-[11px] font-medium text-slate-400 dark:text-slate-500">${esc(it.label)}</div>
+              <div class="mt-1 flex items-baseline gap-1.5">
+                <span class="font-mono text-[19px] font-semibold ${it.accent ? 'accent-text' : 'text-slate-900 dark:text-white'}">${esc(it.value)}</span>
+                ${it.unit ? `<span class="text-[11px] text-slate-400">${esc(it.unit)}</span>` : ''}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderEmptyState(title, subtitle) {
+      return `
+        <div class="rounded-2xl bg-white dark:bg-obsidianCard border hairline-border p-12 text-center space-y-2">
+          <div class="text-sm font-semibold text-slate-800 dark:text-slate-200">${esc(title)}</div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto leading-relaxed">${esc(subtitle)}</p>
+        </div>
+      `;
+    }
+
+
+    // ==========================================
+    // 右侧沉浸式滑出精读抽屉 (Slide-Over Drawer)
+    // ==========================================
+    function openDrawer(itemKey) {
+      state.drawerOpen = true;
+      state.drawerItemKey = itemKey;
+
+      // 打开精读即自动标为已读
+      if (!state.readIds.includes(itemKey)) {
+        state.readIds.push(itemKey);
+        persistState();
+        renderFeed();
+      }
+
+      const root = document.getElementById('reading-drawer-root');
+      const backdrop = document.getElementById('drawer-backdrop');
+      const panel = document.getElementById('drawer-panel');
+
+      root.classList.remove('pointer-events-none');
+      backdrop.classList.remove('opacity-0');
+      backdrop.classList.add('opacity-100');
+      panel.classList.remove('translate-x-full');
+      panel.classList.add('translate-x-0');
+
+      renderDrawerBody();
+    }
+
+    function closeDrawer() {
+      if (!state.drawerOpen) return;
+      state.drawerOpen = false;
+
+      const root = document.getElementById('reading-drawer-root');
+      const backdrop = document.getElementById('drawer-backdrop');
+      const panel = document.getElementById('drawer-panel');
+
+      backdrop.classList.add('opacity-0');
+      backdrop.classList.remove('opacity-100');
+      panel.classList.add('translate-x-full');
+      panel.classList.remove('translate-x-0');
+      setTimeout(() => {
+        if (!state.drawerOpen) root.classList.add('pointer-events-none');
+      }, 260);
+    }
+
+    function navigateDrawer(delta) {
+      if (!currentFeedSequence.length) return;
+      const idx = currentFeedSequence.findIndex(x => x.key === state.drawerItemKey);
+      const nextIdx = idx + delta;
+      if (nextIdx >= 0 && nextIdx < currentFeedSequence.length) {
+        openDrawer(currentFeedSequence[nextIdx].key);
+      }
+    }
+
+    function renderDrawerBody() {
+      const idx = currentFeedSequence.findIndex(x => x.key === state.drawerItemKey);
+      let entry = idx >= 0 ? currentFeedSequence[idx] : null;
+
+      // 兜底查找
+      if (!entry) {
+        if (String(state.drawerItemKey).startsWith('zw:')) {
+          const doi = state.drawerItemKey.slice(3);
+          const found = state.zhiweiPapers.find(p => p.doi.toLowerCase() === doi);
+          if (found) entry = { type: 'zhiwei', key: state.drawerItemKey, data: found };
+        } else {
+          const found = state.hinfPapers.find(p => p.id === state.drawerItemKey);
+          if (found) entry = { type: 'hinf', key: state.drawerItemKey, data: found };
+        }
+      }
+      if (!entry) return;
+
+      document.getElementById('drawer-prev-btn').disabled = idx <= 0;
+      document.getElementById('drawer-next-btn').disabled = idx < 0 || idx >= currentFeedSequence.length - 1;
+      document.getElementById('drawer-position-indicator').textContent = idx >= 0 ? `${idx + 1} / ${currentFeedSequence.length}` : '';
+
+      const isStar = state.starredIds.includes(entry.key);
+      const url = entry.data.url || (entry.data.doi ? `https://doi.org/${entry.data.doi}` : '#');
+
+      document.getElementById('drawer-header-actions').innerHTML = `
+        <button onclick="toggleStar('${esc(entry.key)}'); renderDrawerBody();" class="px-2.5 py-1 rounded-lg text-xs font-medium border hairline-border ${isStar ? 'text-amber-500 border-amber-300/60 bg-amber-50/50 dark:bg-amber-500/10' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'} transition">
+          ${isStar ? '★ 已星标' : '☆ 星标'}
+        </button>
+        <a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-lg text-xs font-semibold bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:opacity-90 transition">
+          打开原文 &nearr;
+        </a>
+      `;
+
+      const contentEl = document.getElementById('drawer-content');
+      contentEl.scrollTop = 0;
+
+      if (entry.type === 'hinf') {
+        contentEl.innerHTML = buildHinfDrawerHtml(entry.data);
+      } else {
+        contentEl.innerHTML = buildZhiweiDrawerHtml(entry.data);
+      }
+    }
+
+    function buildHinfDrawerHtml(p) {
+      const topicObj = state.hinfTopics.find(t => t.id === p.topicId);
+      const topicLabel = topicObj ? `${topicObj.name} (${p.topicId})` : p.topicId;
+      const authors = Array.isArray(p.authors) ? p.authors.join(', ') : (p.authors || '');
+      const contributions = Array.isArray(p.contributions) ? p.contributions : [];
+      const methods = Array.isArray(p.methods) ? p.methods : [];
+      const keywords = Array.isArray(p.keywords) ? p.keywords : [];
+
+      return `
+        <!-- 题录区 -->
+        <div class="space-y-3 pb-5 border-b hairline-border">
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="px-2.5 py-0.5 rounded-md font-semibold accent-bg-soft accent-text">${esc(topicLabel)}</span>
+            ${p.priority ? `<span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">${esc(p.priority)}</span>` : ''}
+            <span class="font-mono text-slate-400">${esc(p.date)}</span>
+          </div>
+
+          <h2 class="font-serif text-[21px] font-medium leading-[1.36] text-slate-900 dark:text-white">
+            ${esc(p.title)}
+          </h2>
+
+          <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+            <div><strong class="text-slate-700 dark:text-slate-300">作者：</strong>${esc(authors)}</div>
+            <div class="mt-0.5"><strong class="text-slate-700 dark:text-slate-300">来源：</strong>${esc(p.source)}</div>
+          </div>
+        </div>
+
+        <!-- 双语简报栈 -->
+        <section class="space-y-3">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400">中文精读简报 (summaryZh)</h3>
+          <p class="text-[14.5px] leading-[1.82] text-slate-700 dark:text-slate-200">
+            ${esc(p.summaryZh)}
+          </p>
+
+          ${p.abstractEn ? `
+            <div class="mt-3 p-4 rounded-xl bg-slate-50 dark:bg-slate-900/70 border hairline-border space-y-1.5">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">English Paraphrased Digest (abstractEn)</div>
+              <p class="font-serif text-[14.5px] italic leading-relaxed text-slate-600 dark:text-slate-300">
+                ${esc(p.abstractEn)}
+              </p>
+            </div>
+          ` : ''}
+        </section>
+
+        <!-- 核心贡献编号列表 -->
+        ${contributions.length ? `
+          <section class="space-y-3">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400">核心学术贡献 (Contributions)</h3>
+            <div class="space-y-2.5">
+              ${contributions.map((c, i) => `
+                <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50/70 dark:bg-slate-900/50 border hairline-border">
+                  <span class="font-mono text-xs font-semibold accent-text pt-0.5">0${i + 1}</span>
+                  <p class="text-[13.5px] leading-relaxed text-slate-700 dark:text-slate-200">${esc(c)}</p>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        ` : ''}
+
+        <!-- 分类与方法体系 -->
+        <section class="space-y-3">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400">分类与方法体系</h3>
+          <div class="grid grid-cols-2 gap-2.5 text-xs">
+            <div class="p-3 rounded-xl bg-slate-50/70 dark:bg-slate-900/50 border hairline-border">
+              <div class="text-slate-400 mb-0.5">子类 (category)</div>
+              <div class="font-semibold text-slate-800 dark:text-slate-200">${esc(p.category || '-')}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50/70 dark:bg-slate-900/50 border hairline-border">
+              <div class="text-slate-400 mb-0.5">具体领域 (field)</div>
+              <div class="font-semibold text-slate-800 dark:text-slate-200">${esc(p.field || '-')}</div>
+            </div>
+          </div>
+
+          ${methods.length ? `
+            <div>
+              <div class="text-[11px] text-slate-400 mb-1.5">技术方法 (methods)</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${methods.map(m => `<span class="px-2.5 py-1 rounded-lg text-xs bg-white dark:bg-slate-800 border hairline-border text-slate-700 dark:text-slate-300">${esc(m)}</span>`).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          ${keywords.length ? `
+            <div>
+              <div class="text-[11px] text-slate-400 mb-1.5">论文专属关键词 (keywords)</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${keywords.map(k => `<span class="px-2 py-0.5 rounded-md font-mono text-[11px] bg-slate-100 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400">#${esc(k)}</span>`).join('')}
+              </div>
+            </div>
+          ` : ''}
+        </section>
+
+        <!-- 优先级与取证核验 -->
+        <section class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/70 border hairline-border space-y-2 text-xs">
+          <div class="font-semibold text-slate-800 dark:text-slate-200">优先级与取证核验</div>
+          <div><span class="text-slate-400">推荐理由：</span><span class="text-slate-700 dark:text-slate-300">${esc(p.priorityReason || '-')}</span></div>
+          <div><span class="text-slate-400">证据等级：</span><span class="font-medium text-slate-800 dark:text-slate-200">${esc(p.evidence || '-')}</span> · <span class="text-slate-600 dark:text-slate-400">${esc(p.evidenceNote || '')}</span></div>
+        </section>
+
+        <!-- 唯一标识与溯源 -->
+        <section class="pt-3 border-t hairline-border space-y-2 text-xs text-slate-500">
+          <div class="flex items-center justify-between">
+            <span>稳定标识 <code class="font-mono">id</code></span>
+            <button onclick="copyToClipboard('${esc(p.id)}', '论文 ID')" class="font-mono text-[11px] text-slate-700 dark:text-slate-300 hover:underline">${esc(p.id)} ⧉</button>
+          </div>
+          ${p.doi ? `
+            <div class="flex items-center justify-between">
+              <span>规范化 DOI</span>
+              <button onclick="copyToClipboard('${esc(p.doi)}', 'DOI')" class="font-mono text-[11px] accent-text hover:underline">${esc(p.doi)} ⧉</button>
+            </div>
+          ` : ''}
+        </section>
+      `;
+    }
+
+    function buildZhiweiDrawerHtml(p) {
+      const lowerDoi = (p.doi || '').toLowerCase();
+      const authors = Array.isArray(p.authors) ? p.authors.join(', ') : (p.authors || '');
+      const hasSplitDim = Boolean(p.problem && (p.method || p.finding));
+      const tags = Array.isArray(p.tags) ? p.tags : [];
+      const sources = Array.isArray(p.sources) ? p.sources : [];
+
+      return `
+        <!-- 题录区 -->
+        <div class="space-y-3 pb-5 border-b hairline-border">
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="px-2.5 py-0.5 rounded-md font-semibold bg-slate-900 text-white dark:bg-teal-500 dark:text-slate-950">${esc(p.journal)}</span>
+            <span class="px-2.5 py-0.5 rounded-md font-semibold accent-bg-soft accent-text">${esc(p.relationTag)}</span>
+            <span class="font-mono text-slate-400">首次上线 ${esc(p.date)}</span>
+          </div>
+
+          <h2 class="text-[19px] font-bold leading-snug text-slate-900 dark:text-white">
+            ${esc(p.titleZh || p.title)}
+          </h2>
+          <div class="font-serif text-[15px] text-slate-500 dark:text-slate-400 leading-snug">
+            ${esc(p.title)}
+          </div>
+
+          <div class="text-xs text-slate-500 dark:text-slate-400 space-y-0.5">
+            <div><strong class="text-slate-700 dark:text-slate-300">作者：</strong>${esc(authors)}</div>
+            ${p.mergeNote ? `<div><strong class="text-slate-700 dark:text-slate-300">版本状态：</strong>${esc(p.mergeNote)}</div>` : ''}
+          </div>
+
+          ${tags.length ? `
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              ${tags.map(t => `<span class="px-2 py-0.5 rounded-md text-[11px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">#${esc(t)}</span>`).join('')}
+            </div>
+          ` : ''}
+        </div>
+
+        <!-- 雷达关联度判定依据 -->
+        ${p.relationRationale ? `
+          <div class="p-3.5 rounded-xl accent-bg-soft border accent-border text-xs leading-relaxed">
+            <span class="font-semibold accent-text">关联度判定说明（${esc(p.relationTag)}）：</span>
+            <span class="text-slate-700 dark:text-slate-200">${esc(p.relationRationale)}</span>
+          </div>
+        ` : ''}
+
+        <!-- 结构化深度解读 -->
+        <section class="space-y-3">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400">结构化深度解读</h3>
+
+          <div class="space-y-2.5 text-[13.5px] leading-[1.76]">
+            ${hasSplitDim ? `
+              ${p.summary ? `
+                <div class="p-4 rounded-xl bg-slate-50/80 dark:bg-slate-900/60 border hairline-border">
+                  <div class="text-xs font-semibold text-slate-900 dark:text-white mb-1">00 · 核心导读总述</div>
+                  <p class="text-slate-700 dark:text-slate-300">${esc(p.summary)}</p>
+                </div>
+              ` : ''}
+              <div class="p-4 rounded-xl bg-slate-50/80 dark:bg-slate-900/60 border hairline-border">
+                <div class="text-xs font-semibold text-slate-900 dark:text-white mb-1">01 · 研究问题</div>
+                <p class="text-slate-700 dark:text-slate-300">${esc(p.problem || '-')}</p>
+              </div>
+
+              <div class="p-4 rounded-xl bg-slate-50/80 dark:bg-slate-900/60 border hairline-border">
+                <div class="text-xs font-semibold text-slate-900 dark:text-white mb-1">02 · 核心方法</div>
+                <p class="text-slate-700 dark:text-slate-300">${esc(p.method || '-')}</p>
+              </div>
+
+              <div class="p-4 rounded-xl bg-slate-50/80 dark:bg-slate-900/60 border hairline-border">
+                <div class="text-xs font-semibold text-slate-900 dark:text-white mb-1">03 · 关键发现</div>
+                <p class="text-slate-700 dark:text-slate-300">${esc(p.finding || '-')}</p>
+              </div>
+            ` : `
+              <div class="p-4 rounded-xl bg-slate-50/80 dark:bg-slate-900/60 border hairline-border">
+                <div class="text-xs font-semibold text-slate-900 dark:text-white mb-1">01 · 核心学术导读（问题 · 方法 · 发现）</div>
+                <p class="text-slate-700 dark:text-slate-300">${esc(p.summary || p.problem || '-')}</p>
+              </div>
+            `}
+
+            <div class="p-4 rounded-xl bg-slate-50/80 dark:bg-slate-900/60 border hairline-border">
+              <div class="text-xs font-semibold text-slate-900 dark:text-white mb-1 flex items-center gap-2">
+                <span>${hasSplitDim ? '04' : '02'} · 应用前景与借鉴推断</span>
+                <span class="px-1.5 py-0.2 rounded text-[10px] font-medium bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300">审慎推断</span>
+              </div>
+              <p class="text-slate-700 dark:text-slate-300">${esc(p.prospect || '-')}</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50/80 dark:bg-slate-900/60 border hairline-border">
+              <div class="text-xs font-semibold text-slate-900 dark:text-white mb-1">${hasSplitDim ? '05' : '03'} · 证据局限与来源版本</div>
+              <p class="text-slate-700 dark:text-slate-300">${esc(p.evidenceLimit || '-')}</p>
+              <div class="mt-2 text-xs font-medium accent-text">取证出处：${esc(p.evidenceSource || '出版商公开摘要')}</div>
+              ${sources.length ? `
+                <div class="mt-1.5 flex flex-wrap gap-2 text-[11px]">
+                  ${sources.map((src, i) => `<a href="${esc(src)}" target="_blank" rel="noopener noreferrer" class="font-mono text-slate-500 hover:text-teal-600 dark:hover:text-teal-400 underline">官方链接 #${i + 1} &nearr;</a>`).join('')}
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        </section>
+
+        <!-- 控制理论专属技术拆解（IEEE TAC & Automatica） -->
+        ${p.controlTech ? `
+          <section class="p-5 rounded-2xl bg-slate-900 text-slate-100 dark:bg-slate-950 border border-slate-800 space-y-3.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-teal-400">控制理论专属技术拆解</h3>
+              <span class="font-mono text-[10px] text-slate-400">严辨 H∞ 增益界 vs 单独稳定性</span>
+            </div>
+            <div class="space-y-2.5 text-xs leading-relaxed">
+              <div><span class="text-slate-400 font-medium">方法贡献：</span><span>${esc(p.controlTech.contribution || '-')}</span></div>
+              <div><span class="text-slate-400 font-medium">核心假设：</span><span>${esc(p.controlTech.assumptions || '-')}</span></div>
+              <div><span class="text-teal-300 font-semibold">性能保证：</span><span>${esc(p.controlTech.guarantee || '-')}</span></div>
+              <div><span class="text-slate-400 font-medium">验证算例：</span><span>${esc(p.controlTech.verification || '-')}</span></div>
+              ${p.controlTech.readingTip ? `<div class="pt-2 border-t border-slate-800 text-slate-300"><span class="text-teal-400 font-semibold">阅读提示：</span>${esc(p.controlTech.readingTip)}</div>` : ''}
+            </div>
+          </section>
+        ` : ''}
+
+        ${p.abstract ? `
+          <section class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/70 border hairline-border space-y-1.5">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Original Publisher Abstract</div>
+            <p class="font-serif text-[14px] leading-relaxed text-slate-600 dark:text-slate-300">${esc(p.abstract)}</p>
+          </section>
+        ` : ''}
+
+        <!-- 小写 DOI 溯源 -->
+        <section class="pt-3 border-t hairline-border flex items-center justify-between text-xs text-slate-500">
+          <span>小写规范化 DOI</span>
+          <button onclick="copyToClipboard('${esc(lowerDoi)}', '小写 DOI')" class="font-mono text-[11px] accent-text hover:underline">${esc(lowerDoi)} ⧉</button>
+        </section>
+      `;
+    }
+
+
+    // ==========================================
+    // 星标 / 已读 / 隐藏标记交互
+    // ==========================================
+    function toggleStar(key) {
+      const i = state.starredIds.indexOf(key);
+      if (i >= 0) state.starredIds.splice(i, 1);
+      else state.starredIds.push(key);
+      persistState();
+      renderApp();
+    }
+
+    function toggleRead(key) {
+      const i = state.readIds.indexOf(key);
+      if (i >= 0) state.readIds.splice(i, 1);
+      else state.readIds.push(key);
+      persistState();
+      renderFeed();
+    }
+
+    function toggleHide(key) {
+      const i = state.hiddenIds.indexOf(key);
+      if (i >= 0) {
+        state.hiddenIds.splice(i, 1);
+        notify('已恢复至主目录');
+      } else {
+        state.hiddenIds.push(key);
+        notify('已移入回收站（状态已与原论文 ID 绑定）');
+      }
+      persistState();
+      renderApp();
+    }
+
+
+    // ==========================================
+    // 自定义方向管理
+    // ==========================================
+    function openTopicModal() {
+      document.getElementById('modal-topic').classList.remove('hidden');
+      document.getElementById('modal-topic').classList.add('flex');
+    }
+
+    function closeTopicModal() {
+      document.getElementById('modal-topic').classList.add('hidden');
+      document.getElementById('modal-topic').classList.remove('flex');
+    }
+
+    function addCustomTopic() {
+      const id = (document.getElementById('topic-input-id').value || '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
+      const name = (document.getElementById('topic-input-name').value || '').trim();
+      const kwStr = (document.getElementById('topic-input-kw').value || '').trim();
+
+      if (!id || !name) {
+        notify('请填写英文方向 ID 与中文名称', 'error');
+        return;
+      }
+      if (state.hinfTopics.some(t => t.id === id)) {
+        notify(`方向 ID "${id}" 已存在`, 'error');
+        return;
+      }
+      const keywords = kwStr ? kwStr.split(/[,，]/).map(s => s.trim()).filter(Boolean) : [];
+      state.hinfTopics.push({ id, name, keywords });
+      persistState();
+      closeTopicModal();
+      document.getElementById('topic-input-id').value = '';
+      document.getElementById('topic-input-name').value = '';
+      document.getElementById('topic-input-kw').value = '';
+      renderApp();
+      notify(`已新增研究方向：${name} (${id})`, 'success');
+    }
+
+
+    // ==========================================
+    // 数据迁移导入 & GitHub data/*.json 导出引擎
+    // ==========================================
+    function openDataModal() {
+      stagedFiles = [];
+      document.getElementById('import-files-preview').innerHTML = '';
+      document.getElementById('import-file-input').value = '';
+      const m = document.getElementById('modal-data');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeDataModal() {
+      const m = document.getElementById('modal-data');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function onFilesSelected(e) {
+      stagedFiles = Array.from(e.target.files || []);
+      renderStagedFiles();
+    }
+
+    function renderStagedFiles() {
+      const el = document.getElementById('import-files-preview');
+      el.innerHTML = stagedFiles.map(f => `<div>已选择: ${esc(f.name)} (${(f.size / 1024).toFixed(1)} KB)</div>`).join('');
+    }
+
+    async function runJsonImport() {
+      const mode = document.getElementById('import-type-select').value;
+      const rawText = (document.getElementById('import-raw-textarea').value || '').trim();
+      const batches = [];
+
+      for (const f of stagedFiles) {
+        try {
+          batches.push({ name: f.name, json: JSON.parse(await f.text()) });
+        } catch (err) {
+          notify(`文件 ${f.name} 不是有效 JSON`, 'error');
+          return;
+        }
+      }
+
+      if (rawText) {
+        try {
+          batches.push({ name: 'pasted.json', json: JSON.parse(rawText) });
+        } catch (err) {
+          notify('粘贴的 JSON 格式有误，请检查括号', 'error');
+          return;
+        }
+      }
+
+      if (!batches.length) {
+        notify('请先拖入 .json 文件或粘贴 JSON 内容', 'error');
+        return;
+      }
+
+      const stats = { hinfRecent: 0, hinfArchive: 0, hinfTopics: 0, stateIds: 0, zhiweiPapers: 0, zhiweiDiaries: 0 };
+      batches.forEach(b => ingestPayload(b.json, mode, b.name, stats));
+
+      persistState();
+      document.getElementById('import-raw-textarea').value = '';
+      closeDataModal();
+      renderApp();
+
+      const msg = [];
+      if (stats.hinfRecent) msg.push(`H∞简报 ${stats.hinfRecent} 篇`);
+      if (stats.hinfArchive) msg.push(`H∞归档 ${stats.hinfArchive} 篇`);
+      if (stats.hinfTopics) msg.push(`方向 ${stats.hinfTopics} 个`);
+      if (stats.zhiweiPapers) msg.push(`知微解读 ${stats.zhiweiPapers} 篇`);
+      if (stats.zhiweiDiaries) msg.push(`知微日记 ${stats.zhiweiDiaries} 条`);
+      if (stats.stateIds) msg.push(`状态标记 ${stats.stateIds} 项`);
+      notify(msg.length ? `合并完成：${msg.join(' · ')}` : '已读取 JSON，无新增不重复记录', 'success');
+    }
+
+    function ingestPayload(raw, mode, filename, stats) {
+      if (!raw) return;
+      if (stats.zhiweiPending === undefined) stats.zhiweiPending = 0;
+
+      // 1) 支持 H∞ 旧站整包导出结构 (research-radar-full-export)
+      if (raw.exportFormat === 'research-radar-full-export' && raw.cloud) {
+        const c = raw.cloud;
+        if (c.checkedThrough) state.hinfCheckedThrough = c.checkedThrough;
+        if (Array.isArray(c.topics)) mergeTopics(c.topics, stats);
+        ((c.dailyDigest && c.dailyDigest.papers) || []).forEach(p => upsertHinf(p, 'recent', stats));
+        ((c.historyArchive && c.historyArchive.papers) || []).forEach(p => upsertHinf(p, 'archive', stats));
+        if (raw.browserBackup) mergeUserFlags(raw.browserBackup, stats);
+        return;
+      }
+
+      // 2) 支持知微旧站整包导出结构 (zhiwei-paper-radar-export)
+      if (raw.editor && Array.isArray(raw.editor.papers)) {
+        if (raw.exportedAt) state.zhiweiCheckedThrough = raw.exportedAt;
+        raw.editor.papers.forEach(p => {
+          if (p.curated || p.summary || p.titleZh || p.problem) upsertZhiweiPaper(p, stats);
+          else upsertZhiweiPending(p, stats);
+        });
+        if (raw.diary && Array.isArray(raw.diary.entries)) {
+          [...raw.diary.entries].reverse().forEach(d => upsertZhiweiDiary(d, stats));
+        }
+        return;
+      }
+
+      // 3) 支持 GitHub 标准包：data/hinf_data.json
+      if (raw.schemaVersion && (Array.isArray(raw.recentPapers) || Array.isArray(raw.archivePapers))) {
+        if (raw.checkedThrough) state.hinfCheckedThrough = raw.checkedThrough;
+        if (Array.isArray(raw.topics)) mergeTopics(raw.topics, stats);
+        (raw.recentPapers || []).forEach(p => upsertHinf(p, 'recent', stats));
+        (raw.archivePapers || []).forEach(p => upsertHinf(p, 'archive', stats));
+        return;
+      }
+
+      // 4) 支持 GitHub 标准包：data/zhiwei_diary.json
+      if (raw.zhiweiDiaryBundle || (Array.isArray(raw.entries) && (mode === 'zhiwei_diary' || (filename || '').includes('diary')))) {
+        // 按时间正序倒灌以便 unshift 后保持最新批次在最顶部
+        [...(raw.entries || [])].reverse().forEach(d => upsertZhiweiDiary(d, stats));
+        return;
+      }
+
+      // 5) 支持 GitHub 标准包：data/zhiwei_data.json
+      if (raw.zhiweiStaticBundle || Array.isArray(raw.digests)) {
+        if (raw.checkedThrough) state.zhiweiCheckedThrough = raw.checkedThrough;
+        if (raw.dismissedDois && typeof raw.dismissedDois === 'object') {
+          state.zhiweiDismissedDois = { ...(state.zhiweiDismissedDois || {}), ...raw.dismissedDois };
+        }
+        (raw.digests || []).forEach(p => upsertZhiweiPaper(p, stats));
+        (raw.pendingPapers || []).forEach(p => upsertZhiweiPending(p, stats));
+        if (Array.isArray(raw.diary) && raw.diary.length) {
+          [...raw.diary].reverse().forEach(d => upsertZhiweiDiary(d, stats));
+        }
+        return;
+      }
+
+      // 解包 JSON-RPC structuredContent
+      let root = raw;
+      if (raw.result && raw.result.structuredContent) root = raw.result.structuredContent;
+      else if (raw.structuredContent) root = raw.structuredContent;
+
+      mergeUserFlags(root, stats);
+      if (mode === 'hinf_state') return;
+
+      if (typeof root.checkedThrough === 'string' && root.checkedThrough.trim()) {
+        state.hinfCheckedThrough = root.checkedThrough.trim();
+      }
+      if (Array.isArray(root.topics)) mergeTopics(root.topics, stats);
+
+      let target = mode;
+      const lowerFile = (filename || '').toLowerCase();
+      const arr = extractArray(root);
+      const sample = arr[0] || {};
+
+      if (target === 'auto') {
+        if (lowerFile.includes('history-archive')) target = 'hinf_archive';
+        else if (lowerFile.includes('daily-digest') || root.recentCount !== undefined) target = 'hinf_recent';
+        else if (lowerFile.includes('diary') || String(sample.id || '').startsWith('daily-') || sample.kind === 'daily') target = 'zhiwei_diary';
+        else if (lowerFile.includes('editor') || sample.titleZh !== undefined || sample.problem !== undefined || sample.journalId !== undefined) target = 'zhiwei_editor';
+        else if (sample.summaryZh !== undefined || sample.topicId !== undefined) target = 'hinf_recent';
+        else target = 'zhiwei_editor';
+      }
+
+      if (target === 'hinf_recent' || target === 'hinf_archive') {
+        const bkt = target === 'hinf_archive' ? 'archive' : 'recent';
+        arr.forEach(item => upsertHinf(item, item.bucket || bkt, stats));
+      } else if (target === 'zhiwei_diary') {
+        [...arr].reverse().forEach(item => upsertZhiweiDiary(item, stats));
+      } else if (target === 'zhiwei_editor') {
+        arr.forEach(item => {
+          if (item.curated || item.summary || item.titleZh || item.problem) upsertZhiweiPaper(item, stats);
+          else upsertZhiweiPending(item, stats);
+        });
+      }
+    }
+
+    function extractArray(obj) {
+      if (Array.isArray(obj)) return obj;
+      if (!obj || typeof obj !== 'object') return [];
+      for (const k of ['papers', 'briefs', 'digests', 'items', 'entries', 'diary', 'records', 'data']) {
+        if (Array.isArray(obj[k])) return obj[k];
+      }
+      return [];
+    }
+
+    function mergeTopics(arr, stats) {
+      arr.forEach(t => {
+        const id = String(t?.id || t?.topicId || '').trim();
+        if (!id) return;
+        const idx = state.hinfTopics.findIndex(x => x.id === id);
+        const normalized = {
+          id,
+          name: String(t.name || t.label || id).trim(),
+          keywords: Array.isArray(t.keywords) ? t.keywords : [],
+          excludes: Array.isArray(t.excludes) ? t.excludes : []
+        };
+        if (idx >= 0) {
+          state.hinfTopics[idx] = { ...state.hinfTopics[idx], ...normalized };
+        } else {
+          state.hinfTopics.push(normalized);
+          stats.hinfTopics++;
+        }
+      });
+    }
+
+    function mergeUserFlags(obj, stats) {
+      if (!obj || typeof obj !== 'object') return;
+      const hidden = [...(obj.deletedIds || []), ...(obj.hiddenIds || []), ...(obj.hinfHiddenIds || [])];
+      hidden.forEach(id => {
+        if (id && !state.hiddenIds.includes(String(id))) { state.hiddenIds.push(String(id)); stats.stateIds++; }
+      });
+      const stars = [...(obj.starredIds || []), ...(obj.bookmarks || []), ...(obj.hinfStarredIds || [])];
+      stars.forEach(id => {
+        if (id && !state.starredIds.includes(String(id))) { state.starredIds.push(String(id)); stats.stateIds++; }
+      });
+      const reads = [...(obj.readIds || []), ...(obj.hinfReadIds || [])];
+      reads.forEach(id => {
+        if (id && !state.readIds.includes(String(id))) { state.readIds.push(String(id)); stats.stateIds++; }
+      });
+    }
+
+    function upsertHinf(raw, defaultBucket, stats) {
+      if (!raw || typeof raw !== 'object') return;
+      const doi = raw.doi ? String(raw.doi).trim().toLowerCase() : '';
+      const id = String(raw.id || (doi ? `doi:${doi}` : raw.url || `hinf-${Date.now()}`)).trim();
+      const topicId = String(raw.topicId || raw.topic || 'hinf').trim();
+
+      if (topicId && !state.hinfTopics.some(t => t.id === topicId)) {
+        state.hinfTopics.push({ id: topicId, name: topicId, keywords: [], excludes: [] });
+        stats.hinfTopics++;
+      }
+
+      let priority = raw.priority || 'P2 重点关注';
+      if (String(priority).toLowerCase() === 'high') priority = '高';
+      else if (String(priority).toLowerCase() === 'medium') priority = '中';
+
+      const item = {
+        id,
+        topicId,
+        title: raw.title || 'Untitled Paper',
+        authors: Array.isArray(raw.authors) ? raw.authors : (raw.authors ? String(raw.authors).split(/,\s*/).filter(Boolean) : []),
+        date: raw.date || raw.publishedAt || '',
+        source: raw.source || raw.journal || 'Academic Venue',
+        url: raw.url || (doi ? `https://doi.org/${doi}` : '#'),
+        doi,
+        summaryZh: raw.summaryZh || raw.summary || '',
+        abstractEn: raw.abstractEn || raw.abstract || '',
+        category: raw.category || '',
+        field: raw.field || '',
+        methods: Array.isArray(raw.methods) ? raw.methods : [],
+        contributions: Array.isArray(raw.contributions) ? raw.contributions.slice(0, 3) : [],
+        keywords: Array.isArray(raw.keywords) ? raw.keywords : [],
+        priority,
+        priorityReason: raw.priorityReason || '',
+        evidence: raw.evidence || '摘要核验',
+        evidenceNote: raw.evidenceNote || '',
+        bucket: (raw.bucket || defaultBucket) === 'archive' ? 'archive' : 'recent',
+        isDemo: Boolean(raw.isDemo)
+      };
+
+      const idx = state.hinfPapers.findIndex(p => p.id === item.id || (doi && p.doi && p.doi.toLowerCase() === doi));
+      if (idx >= 0) {
+        const prev = state.hinfPapers[idx];
+        state.hinfPapers[idx] = prev.isDemo && !item.isDemo
+          ? item
+          : { ...prev, ...item, id: prev.isDemo ? item.id : prev.id, isDemo: prev.isDemo && item.isDemo };
+      } else {
+        state.hinfPapers.push(item);
+      }
+
+      if (item.bucket === 'archive') stats.hinfArchive++;
+      else stats.hinfRecent++;
+    }
+
+    function resolveZhiweiJournalAndTrack(raw) {
+      const jId = String(raw.journalId || '').trim().toLowerCase();
+      if (jId && ZHIWEI_JOURNAL_MAP[jId]) {
+        return { journalId: jId, journal: ZHIWEI_JOURNAL_MAP[jId].name, track: raw.track || ZHIWEI_JOURNAL_MAP[jId].track };
+      }
+      const rawJournal = String(raw.journal || raw.source || 'Academic Journal').trim();
+      const journal = rawJournal.includes('Automatic Control') ? 'IEEE TAC' : rawJournal;
+      let track = raw.track;
+      if (!track) {
+        if (journal.toLowerCase().includes('scientific reports')) track = 'scirep';
+        else if (journal === 'IEEE TAC' || journal.includes('Automatica')) track = 'control';
+        else track = 'general';
+      }
+      return { journalId: jId, journal, track };
+    }
+
+    function upsertZhiweiPending(raw, stats) {
+      if (!raw || typeof raw !== 'object') return;
+      const doi = String(raw.doi || raw.id || '').trim().toLowerCase();
+      if (!doi) return;
+      if (state.zhiweiPapers.some(p => !p.isDemo && p.doi.toLowerCase() === doi)) return;
+
+      const { journalId, journal, track } = resolveZhiweiJournalAndTrack(raw);
+      const item = {
+        doi,
+        journalId,
+        journal,
+        track,
+        title: raw.title || 'Untitled',
+        authors: Array.isArray(raw.authors) ? raw.authors : (raw.authors ? String(raw.authors).split(/,\s*/).filter(Boolean) : []),
+        date: raw.date || '',
+        url: raw.url || `https://doi.org/${doi}`,
+        abstract: raw.abstract || '',
+        sources: Array.isArray(raw.sources) ? raw.sources : [],
+        fetchedAt: raw.fetchedAt || ''
+      };
+      const idx = state.zhiweiPendingPapers.findIndex(p => p.doi === doi);
+      if (idx >= 0) state.zhiweiPendingPapers[idx] = { ...state.zhiweiPendingPapers[idx], ...item };
+      else state.zhiweiPendingPapers.push(item);
+      stats.zhiweiPending = (stats.zhiweiPending || 0) + 1;
+    }
+
+    function upsertZhiweiPaper(raw, stats) {
+      if (!raw || typeof raw !== 'object') return;
+      const doi = String(raw.doi || raw.id || '').trim().toLowerCase();
+      if (!doi && !raw.title) return;
+
+      const { journalId, journal, track } = resolveZhiweiJournalAndTrack(raw);
+      const anchorMatch = MANDATORY_ANCHORS.some(a => a.doi === doi);
+      const mappedRelTag = raw.relationTag || RELEVANCE_TO_TAG[raw.relevance] || raw.tag || '前沿速览';
+
+      const hasTopLevelCtrl = Boolean(raw.contribution || raw.methodContribution || raw.guarantee || raw.performanceGuarantee || raw.assumptions);
+      const controlTech = raw.controlTech || (hasTopLevelCtrl ? {
+        contribution: raw.contribution || raw.methodContribution || '',
+        assumptions: raw.assumptions || '',
+        guarantee: raw.guarantee || raw.performanceGuarantee || '',
+        verification: raw.verification || raw.validation || '',
+        readingTip: raw.readingTip || raw.readingHint || ''
+      } : null);
+
+      const item = {
+        doi: doi || `zw-${Date.now()}`,
+        journalId,
+        titleZh: raw.titleZh || raw.chineseTitle || raw.title || '',
+        title: raw.title || raw.titleEn || raw.titleZh || '',
+        authors: Array.isArray(raw.authors) ? raw.authors : (raw.authors ? String(raw.authors).split(/,\s*/).filter(Boolean) : []),
+        journal,
+        track,
+        date: raw.date || raw.firstOnlineDate || '',
+        datePrecision: raw.datePrecision || '',
+        mergeNote: raw.mergeNote || '',
+        url: raw.url || (doi ? `https://doi.org/${doi}` : '#'),
+        sources: Array.isArray(raw.sources) ? raw.sources : (doi ? [`https://doi.org/${doi}`] : []),
+        abstract: raw.abstract || '',
+        relationTag: mappedRelTag,
+        relevance: raw.relevance || '',
+        relationRationale: raw.relationRationale || raw.matchReason || '',
+        tags: Array.isArray(raw.tags) ? raw.tags : [],
+        summary: raw.summary || '',
+        problem: raw.problem || raw.researchQuestion || '',
+        method: raw.method || raw.methodology || '',
+        finding: raw.finding || raw.findings || '',
+        prospect: raw.prospect || raw.application || raw.applicationProspect || '',
+        evidenceLimit: raw.evidenceLimit || raw.limitation || '',
+        evidenceSource: raw.evidenceSource || raw.basis || '出版商公开摘要',
+        controlTech,
+        isAnchor: anchorMatch || Boolean(raw.isAnchor),
+        curated: true,
+        isDemo: Boolean(raw.isDemo)
+      };
+
+      const idx = state.zhiweiPapers.findIndex(p => p.doi.toLowerCase() === item.doi);
+      if (idx >= 0) {
+        const prev = state.zhiweiPapers[idx];
+        if (prev.isDemo && !item.isDemo) {
+          state.zhiweiPapers[idx] = item;
+        } else {
+          const firstDate = (prev.date && item.date) ? (prev.date < item.date ? prev.date : item.date) : (item.date || prev.date);
+          state.zhiweiPapers[idx] = {
+            ...prev,
+            ...item,
+            date: firstDate,
+            summary: item.summary || prev.summary,
+            problem: item.problem || prev.problem,
+            method: item.method || prev.method,
+            finding: item.finding || prev.finding,
+            controlTech: item.controlTech || prev.controlTech,
+            isDemo: prev.isDemo && item.isDemo
+          };
+        }
+      } else {
+        state.zhiweiPapers.push(item);
+      }
+
+      // 若该 DOI 已完成解读，从待解读队列移除
+      state.zhiweiPendingPapers = state.zhiweiPendingPapers.filter(p => p.doi !== item.doi);
+      stats.zhiweiPapers++;
+    }
+
+    function upsertZhiweiDiary(raw, stats) {
+      if (!raw || typeof raw !== 'object') return;
+      const id = String(raw.id || raw.batchId || `daily-${Date.now()}`).trim();
+      const item = {
+        id,
+        date: raw.date || '',
+        timestamp: raw.timestamp || raw.date || '',
+        kind: raw.kind || 'daily',
+        title: raw.title || '综合与控制论文更新',
+        status: ['verified', 'partial', 'failed'].includes(raw.status) ? raw.status : 'verified',
+        highlightNotice: raw.highlightNotice || raw.notice || '',
+        changes: Array.isArray(raw.changes) ? raw.changes : [],
+        verification: Array.isArray(raw.verification) ? raw.verification : [],
+        nextSteps: Array.isArray(raw.nextSteps) ? raw.nextSteps : [],
+        stats: Array.isArray(raw.stats) ? raw.stats : [],
+        isDemo: Boolean(raw.isDemo)
+      };
+      const idx = state.zhiweiDiary.findIndex(d => d.id === id);
+      if (idx >= 0) state.zhiweiDiary[idx] = { ...state.zhiweiDiary[idx], ...item, isDemo: false };
+      else state.zhiweiDiary.unshift(item);
+      stats.zhiweiDiaries++;
+    }
+
+    // 导出适用于 GitHub Pages 仓库 data/ 目录的 4 个标准静态文件（与 scripts/update_radars.py 输出 Schema 完全一致）
+    function exportGithubDataFile(kind) {
+      if (kind === 'hinf') {
+        const nonDemo = state.hinfPapers.filter(p => !p.isDemo);
+        const sourcePool = nonDemo.length ? nonDemo : state.hinfPapers.map(p => ({ ...p, isDemo: false }));
+        const payload = {
+          schemaVersion: 2,
+          checkedThrough: state.hinfCheckedThrough,
+          topics: state.hinfTopics,
+          recentPapers: sourcePool.filter(p => (p.bucket || 'recent') !== 'archive'),
+          archivePapers: sourcePool.filter(p => p.bucket === 'archive')
+        };
+        downloadFile(JSON.stringify(payload, null, 2), 'hinf_data.json', 'application/json');
+        notify('已下载 hinf_data.json，请放入 GitHub 仓库 data/ 目录', 'success');
+      } else if (kind === 'zhiwei') {
+        const nonDemoPapers = state.zhiweiPapers.filter(p => !p.isDemo);
+        const payload = {
+          zhiweiStaticBundle: true,
+          schemaVersion: 2,
+          checkedThrough: state.zhiweiCheckedThrough,
+          digests: nonDemoPapers.length ? nonDemoPapers : state.zhiweiPapers.map(p => ({ ...p, isDemo: false })),
+          pendingPapers: state.zhiweiPendingPapers || [],
+          dismissedDois: state.zhiweiDismissedDois || {}
+        };
+        downloadFile(JSON.stringify(payload, null, 2), 'zhiwei_data.json', 'application/json');
+        notify('已下载 zhiwei_data.json，请放入 GitHub 仓库 data/ 目录', 'success');
+      } else if (kind === 'diary') {
+        const nonDemoDiary = state.zhiweiDiary.filter(d => !d.isDemo);
+        const payload = {
+          zhiweiDiaryBundle: true,
+          schemaVersion: 2,
+          updatedAt: state.zhiweiCheckedThrough,
+          document: { name: '知微网站日记.docx', path: './data/知微网站日记.docx' },
+          entries: nonDemoDiary.length ? nonDemoDiary : state.zhiweiDiary.map(d => ({ ...d, isDemo: false }))
+        };
+        downloadFile(JSON.stringify(payload, null, 2), 'zhiwei_diary.json', 'application/json');
+        notify('已下载 zhiwei_diary.json，请放入 GitHub 仓库 data/ 目录', 'success');
+      } else {
+        const payload = {
+          schemaVersion: 2,
+          exportedAt: new Date().toISOString(),
+          starredIds: state.starredIds,
+          readIds: state.readIds,
+          hiddenIds: state.hiddenIds
+        };
+        downloadFile(JSON.stringify(payload, null, 2), 'radar_user_state.json', 'application/json');
+        notify('已下载 radar_user_state.json 阅读状态备份', 'success');
+      }
+    }
+
+    function downloadDiaryMarkdown() {
+      const diaries = getBaseZhiweiDiary();
+      let md = `# 知微网站日记\n\n> 自动更新节奏：每 3 天 · 北京时间 03:00\n\n`;
+      diaries.forEach(d => {
+        md += `## [${d.timestamp || d.date || ''}] ${d.title || '综合与控制论文更新'} (${d.status})\n- 批次标识：\`${d.id}\`\n`;
+        if (d.highlightNotice) md += `- 摘要：${d.highlightNotice}\n`;
+        if (d.stats && d.stats.length) {
+          md += `\n| 栏位 | 同步数 | 新增数 | 完成解读 | 待解读 | 备注 |\n| --- | :---: | :---: | :---: | :---: | --- |\n`;
+          d.stats.forEach(s => {
+            md += `| ${s.channel} | ${s.count ?? 0} | +${s.newCount ?? 0} | ${s.verifiedCount ?? 0} | ${s.pendingCount ?? 0} | ${s.note || '-'} |\n`;
+          });
+        }
+        if (d.changes && d.changes.length) {
+          md += `\n### 变更与同步记录\n` + d.changes.map(x => `- ${x}`).join('\n') + `\n`;
+        }
+        if (d.verification && d.verification.length) {
+          md += `\n### 回读与核验结果\n` + d.verification.map(x => `- ${x}`).join('\n') + `\n`;
+        }
+        if (d.nextSteps && d.nextSteps.length) {
+          md += `\n### 待解读积压与后续计划\n` + d.nextSteps.map(x => `- ${x}`).join('\n') + `\n`;
+        }
+        md += `\n`;
+      });
+      downloadFile(md, `知微网站日记-${new Date().toISOString().slice(0, 10)}.md`, 'text/markdown;charset=utf-8');
+      notify('已导出知微网站日记 Markdown', 'success');
+    }
+
+    function downloadFile(content, filename, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // 键盘快捷键：`/` 聚焦搜索框，`Esc` 关闭抽屉/弹窗，`ArrowUp/ArrowDown` 在抽屉内切换论文
+    window.addEventListener('keydown', (e) => {
+      const tag = (document.activeElement?.tagName || '').toLowerCase();
+      const isTyping = tag === 'input' || tag === 'textarea' || tag === 'select';
+
+      if (e.key === '/' && !isTyping) {
+        e.preventDefault();
+        document.getElementById('global-search')?.focus();
+      } else if (e.key === 'Escape') {
+        if (state.drawerOpen) closeDrawer();
+        closeDataModal();
+        closeTopicModal();
+      } else if (state.drawerOpen && !isTyping) {
+        if (e.key === 'ArrowUp' || e.key === 'k') { e.preventDefault(); navigateDrawer(-1); }
+        else if (e.key === 'ArrowDown' || e.key === 'j') { e.preventDefault(); navigateDrawer(1); }
+      }
+    });
+
+    // 拖拽文件绑定与启动初始化
+    window.addEventListener('DOMContentLoaded', () => {
+      const dz = document.getElementById('import-dropzone');
+      if (dz) {
+        ['dragenter', 'dragover'].forEach(ev => dz.addEventListener(ev, e => {
+          e.preventDefault();
+          dz.classList.add('border-indigo-500');
+        }));
+        ['dragleave', 'drop'].forEach(ev => dz.addEventListener(ev, e => {
+          e.preventDefault();
+          dz.classList.remove('border-indigo-500');
+        }));
+        dz.addEventListener('drop', e => {
+          const files = Array.from(e.dataTransfer.files || []).filter(f => f.name.endsWith('.json') || f.type.includes('json') || !f.type);
+          if (files.length) {
+            stagedFiles = files;
+            renderStagedFiles();
+          }
+        });
+      }
+
+      const backTop = document.getElementById('back-to-top');
+      window.addEventListener('scroll', () => {
+        backTop.classList.toggle('is-hidden', window.scrollY < 600);
+      }, { passive: true });
+
+      loadLocalState();
+      renderApp();
+      tryFetchGithubStaticData();
+    });
+  </script>
+</body>
+</html>

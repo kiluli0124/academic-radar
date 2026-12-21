@@ -1,0 +1,1176 @@
+{
+  "zhiweiDiaryBundle": true,
+  "schemaVersion": 2,
+  "updatedAt": "2026-12-20 22:28 BJT",
+  "document": {
+    "name": "知微网站日记.docx",
+    "path": "./data/知微网站日记.docx",
+    "libraryFileId": "libfile_ab2c1a07de6481919ee4e447fb2845bd"
+  },
+  "entries": [
+    {
+      "id": "revision-49d18c5c-0acf-554e-b1be-8746ba9156e8",
+      "date": "2026-12-20",
+      "timestamp": "2026-12-20 22:28 BJT",
+      "kind": "revision",
+      "title": "待解读队列瘦身与非控制历史积压自动淘汰机制",
+      "status": "verified",
+      "highlightNotice": "按研究追踪策略调整待解读队列边界：综合前沿与方向补充栏仅聚焦每轮最新进展，一次性清理 2,199 条与控制无关的历史泛学科积压（数据体积由 3.72 MB 降至 1.11 MB）；pendingPapers 仅保留 60 条控制核心待补证论文（IEEE TAC 48 条、Automatica 12 条），并升级同步脚本引入 21 天滚动去重机制防止非控制旧条目回流积压。",
+      "changes": [
+        "清理 data/zhiwei_data.json 中 2,199 条非控制历史待解读条目（原综合前沿 2,129 条、Scientific Reports 70 条），仅保留控制核心期刊（IEEE TAC 48 条、Automatica 12 条）在 pendingPapers 中持续追踪开放预印本补证。",
+        "升级 scripts/update_radars.py、scripts/fetch_candidates.py 与 index.html：新增 21 天自动过期的轻量滚动去重表 dismissedDois（当前缓存近期 886 个已跳过非控制 DOI），后续综合期刊仅处理当轮新发展，未入选或无控制关联的泛学科条目不再长期堆积至 pendingPapers。"
+      ],
+      "verification": [
+        "回读核验 data/zhiwei_data.json：精选解读 356 篇与 4 篇强制锚点 DOI（4/4）完好无损；pendingPapers 精准收敛至 60 条控制核心题录，文件体积缩减约 70%（3,717,672 -> 1,114,304 字节）。"
+      ],
+      "nextSteps": [
+        "当前待解读队列：综合前沿 0 条，IEEE TAC 48 条，Automatica 12 条，Scientific Reports 0 条。后续每 3 天同步将只聚焦综合顶刊当期最新进展并持续补证 60 篇控制核心论文。"
+      ],
+      "stats": [
+        {
+          "channel": "综合前沿",
+          "count": 0,
+          "newCount": 0,
+          "verifiedCount": 0,
+          "pendingCount": 0,
+          "note": "已清理 2,129 条非控制历史积压，仅追踪当轮新进展"
+        },
+        {
+          "channel": "IEEE TAC",
+          "count": 0,
+          "newCount": 0,
+          "verifiedCount": 0,
+          "pendingCount": 48,
+          "note": "全量保留控制核心待补证题录"
+        },
+        {
+          "channel": "Automatica",
+          "count": 0,
+          "newCount": 0,
+          "verifiedCount": 0,
+          "pendingCount": 12,
+          "note": "全量保留控制核心待补证题录，4 篇历史锚点完好"
+        },
+        {
+          "channel": "Scientific Reports",
+          "count": 0,
+          "newCount": 0,
+          "verifiedCount": 0,
+          "pendingCount": 0,
+          "note": "已清理 70 条非控制历史积压"
+        }
+      ]
+    },
+    {
+      "id": "daily-833be2b7-bfa8-5c25-8d2c-d4e067ce3cc0",
+      "date": "2026-12-19",
+      "timestamp": "2026-12-19 10:13 BJT",
+      "kind": "daily",
+      "title": "双雷达每 3 天增量同步与联网补证更新",
+      "status": "verified",
+      "highlightNotice": "本轮完成双雷达每 3 天增量同步与联网补证：知微顶刊雷达同步 53 条（新增唯一研究 DOI 34 个，已过滤 7 条新闻/社论/评述及全部 10.1038/d41586-*），联网补查 arXiv 开放预印本、HKUST 机构库及高校官网完成 14 篇结构化深度解读（含 IEEE TAC 1 篇、Automatica 4 篇、Nature Electronics 2 篇、Science Robotics 1 篇、Science 2 篇、Nature Communications 1 篇、Science Advances 1 篇、Scientific Reports 2 篇）；H∞ 研究雷达严格剔除 11 条跨领域假阳性与纯射频 TTD 条目，并通过 search_web 检索 arXiv 补齐 6 篇高相关 2026-12 新论文中文学术简报。",
+      "changes": [
+        "知微顶刊雷达：总同步 53 条（综合前沿 32、IEEE TAC 0、Automatica 15、Scientific Reports 6），跳过 7 条新闻/致信/评述及 d41586-* 条目后新增唯一研究 DOI 34 个；完成结构化深度解读 14 篇，其中 IEEE TAC 消化积压 1 篇（10.1109/tac.2026.3706001，基于 HKUST 机构库公开摘要），Automatica 新增与补证 4 篇（10.1016/j.automatica.2026.113430 / arXiv:2412.06662、10.1016/j.automatica.2026.113397 / arXiv:2507.11703、10.1016/j.automatica.2026.113331 / arXiv:2004.01041、10.1016/j.automatica.2026.113377 / arXiv:2609.15662），综合前沿 7 篇，Scientific Reports 2 篇。",
+        "H∞ 研究雷达：对脚本初步拉取的 11 条候选逐一甄别，严格剔除生态/医学/管理等假阳性与纯射频通信 TTD（arXiv:2611.07911）后，针对沙盒内 arXiv API 限流（429/超时）改由 search_web 核验补全 6 篇 2026 年 12 月新预印本（H∞ 控制 1 篇 arXiv:2612.26312、时滞系统 2 篇 arXiv:2612.25689 与 arXiv:2612.06236、数据驱动鲁棒控制 2 篇 arXiv:2612.25567 与 arXiv:2612.00945、颤振控制 1 篇 arXiv:2612.22948）；超额旧条目 5 篇已自动迁入 archivePapers，当前 recentPapers 共 90 篇（每方向至多 20 篇）、archivePapers 共 94 篇。"
+      ],
+      "verification": [
+        "按小写 DOI 回读核得知微精选解读 356 篇、待补证题录 2259 条；4 篇强制锚点 DOI 既有解读全部完好保留（4/4）。",
+        "严格执行性能保证分级边界：Automatica 有限步扰动预览随机 LQR（LQR 二次最优与非因果极限）、单调博弈纳什均衡（几何收敛）、确定性 MPC 逼近随机最优（O(ε⁴) 近优）及 IEEE TAC 冲突图远程估计（均方稳定充要条件）均按实际数学保证登记为「方法借鉴」，未与 H∞ L2 增益混标；缺公开摘要的 Automatica（如 10.1016/j.automatica.2026.113373 与 10.1016/j.automatica.2026.113410）及 IEEE TAC 题录继续保留在 pendingPapers 待后续补证。"
+      ],
+      "nextSteps": [
+        "当前待解读队列：综合前沿 2129 条，IEEE TAC 48 条，Automatica 12 条，Scientific Reports 70 条。下次 3 日周期（2026-12-22）继续优先检索 Automatica 与 IEEE TAC 开放预印本及机构知识库补齐摘要证据。"
+      ],
+      "stats": [
+        {
+          "channel": "综合前沿",
+          "count": 32,
+          "newCount": 25,
+          "verifiedCount": 7,
+          "pendingCount": 2129,
+          "note": "已过滤 7 条新闻/致信/评述并核验高校官网与出版商摘要"
+        },
+        {
+          "channel": "IEEE TAC",
+          "count": 0,
+          "newCount": 0,
+          "verifiedCount": 1,
+          "pendingCount": 48,
+          "note": "核验 HKUST 机构库公开摘要消化积压 1 篇"
+        },
+        {
+          "channel": "Automatica",
+          "count": 15,
+          "newCount": 3,
+          "verifiedCount": 4,
+          "pendingCount": 12,
+          "note": "补齐 4 篇 arXiv 预印本解读，4 篇历史锚点完好"
+        },
+        {
+          "channel": "Scientific Reports",
+          "count": 6,
+          "newCount": 6,
+          "verifiedCount": 2,
+          "pendingCount": 70,
+          "note": "默认归入底部折叠补充栏"
+        }
+      ]
+    },
+    {
+      "id": "daily-0d6db1c5-09e8-5924-8785-a63c6844c973",
+      "date": "2026-12-16",
+      "timestamp": "2026-12-16 10:08 BJT",
+      "kind": "daily",
+      "title": "双雷达每 3 天增量同步与联网补证更新",
+      "status": "verified",
+      "highlightNotice": "本轮完成双雷达全量增量核验：知微顶刊雷达同步 62 条（新增唯一 DOI 34 个），联网补查 arXiv 开放预印本、DiVA 机构库及出版商摘要完成 11 篇结构化深度解读（含 IEEE TAC 1 篇、Automatica 4 篇、Nature Communications 2 篇、Nature Electronics 1 篇、Science 1 篇、Science Robotics 1 篇、Scientific Reports 1 篇）；H∞ 研究雷达严格剔除 16 条跨领域假阳性后新增 13 篇 arXiv 核验简报。",
+      "changes": [
+        "知微顶刊雷达：总同步 62 条（综合前沿 41、IEEE TAC 0、Automatica 15、Scientific Reports 6），新增唯一研究 DOI 34 个（已自动跳过 7 条新闻/社论/编辑导读及全部 10.1038/d41586-* 条目）；完成深度解读 11 篇，其中 IEEE TAC 消化积压 1 篇（arXiv:2608.05021），Automatica 补证新增 4 篇（arXiv:2506.18634、arXiv:2610.13411、arXiv:2512.13229 与 KTH DiVA 2038909），综合前沿与方向补充共完成 6 篇。",
+        "H∞ 研究雷达：从 29 条候选中严格剔除软件/医学/营销/纯射频 TTD 等 16 条假阳性及非控制条目，新增 13 篇高相关中文学术简报（H∞ 控制 2 篇、LMI 方法 4 篇、时滞系统 2 篇、数据驱动鲁棒控制 5 篇）；超额旧条目 13 篇已自动迁入 archivePapers，当前 recentPapers 共 89 篇、archivePapers 共 89 篇。"
+      ],
+      "verification": [
+        "按小写 DOI 回读核得知微精选解读 342 篇、待补证题录 2239 条；4 篇强制锚点 DOI 既有解读全部完好保留（4/4）。",
+        "严格执行性能保证分级边界：Automatica 离散 DTISSf-CBF、拟线性 PDE 边界三次镇定与攻击韧性 PEC 可达集优化均按实际数学保证登记为「方法借鉴」，未与 H∞ L2 增益混标；尚缺公开摘要的 11 篇 Automatica 新题录继续保留在 pendingPapers 待后续补证。"
+      ],
+      "nextSteps": [
+        "当前待解读队列：综合前沿 2111 条，IEEE TAC 49 条，Automatica 13 条，Scientific Reports 66 条。下次 3 日周期（2026-12-19）继续优先追踪 Automatica 与 IEEE TAC 公开预印本补证。"
+      ],
+      "stats": [
+        {
+          "channel": "综合前沿",
+          "count": 41,
+          "newCount": 13,
+          "verifiedCount": 5,
+          "pendingCount": 2111,
+          "note": "已剔除新闻社论并补查 arXiv/出版商摘要"
+        },
+        {
+          "channel": "IEEE TAC",
+          "count": 0,
+          "newCount": 0,
+          "verifiedCount": 1,
+          "pendingCount": 49,
+          "note": "联网核实 arXiv:2608.05021 消化积压 1 篇"
+        },
+        {
+          "channel": "Automatica",
+          "count": 15,
+          "newCount": 15,
+          "verifiedCount": 4,
+          "pendingCount": 13,
+          "note": "4 篇完成公开证据核验，4 篇历史锚点完好"
+        },
+        {
+          "channel": "Scientific Reports",
+          "count": 6,
+          "newCount": 6,
+          "verifiedCount": 1,
+          "pendingCount": 66,
+          "note": "默认归入底部折叠补充栏"
+        }
+      ]
+    },
+    {
+      "id": "daily-60830965-c838-5c9d-acc3-ab6b9d03e421",
+      "date": "2026-12-15",
+      "timestamp": "2026-12-15 16:33 BJT",
+      "kind": "daily",
+      "title": "Antigravity 智能自动化试跑与联网补证更新",
+      "status": "verified",
+      "highlightNotice": "Antigravity 定时自动化首次实测通过：主动联网补查开放预印本 (arXiv:2508.16296) 完成 IEEE TAC 弹性量化切换控制解读 (10.1109/tac.2026.3709214)，新增 Nature Machine Intelligence 加速器偏好贝叶斯调优等 5 篇顶刊深度解读；H∞ 雷达同步新增 3 篇 arXiv 预印本简报。",
+      "changes": [
+        "知微顶刊雷达检索研究记录 33 条（已自动剔除 Nature 新闻动态 6 条），新增唯一研究 DOI 11 个；完成中文结构化深度解读 5 篇（IEEE TAC 1 篇、Nature Machine Intelligence 1 篇、Nature Materials 1 篇、Nature Physics 1 篇、Nature Communications 1 篇）。",
+        "H∞ 研究雷达修复 arXiv 复合查询编码并新增 3 篇简报（时滞系统 1 篇 arXiv:2612.07199，H∞ 控制 2 篇 arXiv:2609.25759、arXiv:2609.21270；超额旧记录已自动归档）。"
+      ],
+      "verification": [
+        "按小写 DOI 回读核得精选解读 331 篇、待解读题录 2216 条；4 篇指定历史重点锚点全部保留完好（4/4）。",
+        "IEEE TAC 无 ACK 网络化切换系统弹性量化控制论文严格按渐近稳定保证登记为「方法借鉴」，并明确标注开放预印本核验范围。"
+      ],
+      "nextSteps": [
+        "当前待解读队列：综合前沿 2103 条，IEEE TAC 50 条，Automatica 2 条，Scientific Reports 61 条。后续每 3 天上午 10:00 将由 Antigravity 定时自动化持续增量抓取并联网补证。"
+      ],
+      "stats": [
+        {
+          "channel": "综合前沿",
+          "count": 33,
+          "newCount": 11,
+          "verifiedCount": 4,
+          "pendingCount": 2103,
+          "note": "已自动过滤 d41586 新闻条目"
+        },
+        {
+          "channel": "IEEE TAC",
+          "count": 0,
+          "newCount": 0,
+          "verifiedCount": 1,
+          "pendingCount": 50,
+          "note": "联网补查 arXiv 预印本消化积压 1 篇"
+        },
+        {
+          "channel": "Automatica",
+          "count": 0,
+          "newCount": 0,
+          "verifiedCount": 0,
+          "pendingCount": 2,
+          "note": "4 篇历史锚点核保无误"
+        },
+        {
+          "channel": "Scientific Reports",
+          "count": 0,
+          "newCount": 0,
+          "verifiedCount": 0,
+          "pendingCount": 61,
+          "note": "默认折叠方向补充栏"
+        }
+      ]
+    },
+    {
+      "id": "daily-39b9fc4e-fb22-4ad9-86c3-7206f8feaabc",
+      "date": "2026-12-14",
+      "timestamp": "2026-12-14 02:59 BJT",
+      "kind": "daily",
+      "title": "综合与控制论文更新",
+      "status": "partial",
+      "highlightNotice": "",
+      "changes": [
+        "同步 492 条，新增 196 个 DOI。综合前沿同步 484 条、新增 195。IEEE TAC 同步 0 条、新增 0。Automatica 同步 0 条、新增 0。Scientific Reports 同步 8 条、新增 1。",
+        "完成中文解读 12 篇。综合前沿 5 篇、IEEE TAC 6 篇、Automatica 0 篇、Scientific Reports 1 篇。IEEE TAC 的 6 篇来自既有积压。"
+      ],
+      "verification": [
+        "按小写 DOI 回读核得 2,536 条唯一记录，逐篇核对本轮解读、依据、标签、来源和性能字段。四篇指定优先论文均已有解读。",
+        "15 个订阅源均返回成功。Cell、Joule、Matter、IEEE TAC、Automatica 查询返回零条。",
+        "IEEE TAC 的极小极大数据驱动预测控制与含噪数据非线性降阶按方法借鉴登记，分别注明有界加性噪声假设和作者稿证据范围。Science 新增解读涵盖机械辅助极化、几何相位谐振和钙钛矿光伏等。"
+      ],
+      "nextSteps": [
+        "综合前沿仍有 2,096 条缺少解读，其中 190 条为本轮新增。须逐篇核对文章类型和公开证据。",
+        "IEEE TAC 有 49 篇研究条目待解读。部分候选仅取得书目或未核对到期刊版本的开放稿，其余仍需逐篇寻找和核验公开证据。另有两条学会信息排除出研究解读。",
+        "Automatica 仍有 2 篇待解读。水下遥操作编队仅核实到书目，双目标追逃微分博弈继续保持待解读。",
+        "Scientific Reports 本轮 1 篇新增已解读，另有 61 条历史记录缺少解读，须判断是否适合作为控制方向补充。"
+      ],
+      "stats": [
+        {
+          "channel": "综合前沿",
+          "count": 484,
+          "newCount": 195,
+          "verifiedCount": 5,
+          "pendingCount": 2096,
+          "note": ""
+        },
+        {
+          "channel": "IEEE TAC",
+          "count": 0,
+          "newCount": 0,
+          "verifiedCount": 6,
+          "pendingCount": 0,
+          "note": ""
+        },
+        {
+          "channel": "Automatica",
+          "count": 0,
+          "newCount": 0,
+          "verifiedCount": 0,
+          "pendingCount": 0,
+          "note": ""
+        },
+        {
+          "channel": "Scientific Reports",
+          "count": 8,
+          "newCount": 1,
+          "verifiedCount": 1,
+          "pendingCount": 0,
+          "note": "默认折叠方向补充栏"
+        }
+      ]
+    },
+    {
+      "id": "daily-76992074-37f8-4fda-b7aa-4e4669977612",
+      "date": "2026-12-11",
+      "timestamp": "2026-12-11 02:56 BJT",
+      "kind": "daily",
+      "title": "综合与控制论文更新",
+      "status": "partial",
+      "highlightNotice": "",
+      "changes": [
+        "同步 511 条，新增 197 个 DOI。综合前沿同步 503 条、新增 195。IEEE TAC 同步 0 条、新增 0。Automatica 同步 0 条、新增 0。Scientific Reports 同步 8 条、新增 2。",
+        "完成 11 篇中文解读。综合前沿 4 篇、IEEE TAC 3 篇、Automatica 2 篇、Scientific Reports 2 篇。5 篇核心控制期刊解读来自既有积压。"
+      ],
+      "verification": [
+        "按小写 DOI 回读确认 2,340 条唯一记录，逐篇核对本轮解读、来源、标签和性能字段。四篇指定优先论文已有解读。",
+        "15 个订阅源均返回成功。IEEE TAC、Automatica、Cell、Joule 和 Matter 的查询本轮返回零条。",
+        "控制解读涵盖稳定模型辨识、安全学习、高阶自适应、随机协方差稳定化和依状态变化的时滞补偿，均依文中范围标为方法借鉴。综合前沿核实了微型 LED 并行集成和自由电子与光子的纠缠实验。"
+      ],
+      "nextSteps": [
+        "综合前沿仍有 1,906 条缺少解读，其中 191 条为本轮新增。须逐篇核对文章类型和公开证据。",
+        "IEEE TAC 仍有 55 篇研究条目待解读。已主动查找应用于鲁棒数据驱动预测、非线性降阶等候选的出版商与作者机构来源，部分只取得书目或未核对到期刊版本的作者稿，其余仍需逐篇核查。两条学会信息不计入待解读研究。",
+        "Automatica 仍有 2 篇待解读。水下遥操作编队仅核实到书目，双目标追逃微分博弈继续保持待解读。",
+        "Scientific Reports 本轮 2 篇新增均已解读，另有 61 条历史记录缺少解读，仍需判断是否适合作为控制方向补充。"
+      ],
+      "stats": [
+        {
+          "channel": "综合前沿",
+          "count": 503,
+          "newCount": 195,
+          "verifiedCount": 4,
+          "pendingCount": 1906,
+          "note": ""
+        },
+        {
+          "channel": "IEEE TAC",
+          "count": 0,
+          "newCount": 0,
+          "verifiedCount": 3,
+          "pendingCount": 0,
+          "note": ""
+        },
+        {
+          "channel": "Automatica",
+          "count": 0,
+          "newCount": 0,
+          "verifiedCount": 2,
+          "pendingCount": 0,
+          "note": ""
+        },
+        {
+          "channel": "Scientific Reports",
+          "count": 8,
+          "newCount": 2,
+          "verifiedCount": 2,
+          "pendingCount": 0,
+          "note": "默认折叠方向补充栏"
+        }
+      ]
+    },
+    {
+      "id": "daily-b7f99754-686a-4c69-b140-8414d89f1dfe",
+      "date": "2026-12-08",
+      "timestamp": "2026-12-08 03:00 BJT",
+      "kind": "daily",
+      "title": "综合与控制论文更新",
+      "status": "partial",
+      "highlightNotice": "",
+      "changes": [
+        "同步 556 条记录，新增 230 个 DOI。综合前沿同步 464 条、增 164。IEEE TAC 同步 61 条、增 61。Automatica 同步 24 条、增 0。Scientific Reports 同步 7 条、增 5。",
+        "完成 17 篇中文解读，其中综合前沿 4 篇、IEEE TAC 5 篇、Automatica 7 篇、Scientific Reports 1 篇。Automatica 的 7 篇均来自既有积压。"
+      ],
+      "verification": [
+        "15 个订阅源均返回成功。按小写 DOI 回读核得 2,143 条唯一记录，逐篇核对本轮 17 篇解读、证据来源、标签和性能字段。四篇指定优先论文已有解读。",
+        "IEEE TAC 新入库的扰动抑制障碍函数论文于 2026 年 7 月 24 日首次上线，给出有界扰动下的安全保证。研究用同一 DOI 记录为方法借鉴。Nature Physics 的机械振子实验于 2026 年 12 月 7 日发布，达到接近零点涨落的经典条件压缩。"
+      ],
+      "nextSteps": [
+        "综合前沿有 1,715 条未解读，其中 160 条为本轮新增。其余为历史积压，仍需逐篇确认研究类型和公开证据。",
+        "IEEE TAC 有 58 篇研究条目待解读，其中 55 篇是本轮新增。3 篇旧条目已按题名、作者和 DOI 查找，公开资料不足以核对完整论证。另有 2 条学会信息已排除出研究解读。其余新条目仍需逐篇核对正式摘要和首次上线日期。",
+        "Automatica 有 4 篇待解读。协方差传播与时滞预测反馈只取得机构页面、部分摘要或待比对的预印本；水下遥操作编队仅核实到书目；双目标追逃微分博弈留待复核。",
+        "Scientific Reports 有 61 条缺少解读，其中 4 条为本轮新增，仍需核对公开证据及是否适合作为控制方向补充。"
+      ],
+      "stats": [
+        {
+          "channel": "综合前沿",
+          "count": 464,
+          "newCount": 164,
+          "verifiedCount": 4,
+          "pendingCount": 1715,
+          "note": ""
+        },
+        {
+          "channel": "IEEE TAC",
+          "count": 61,
+          "newCount": 61,
+          "verifiedCount": 5,
+          "pendingCount": 0,
+          "note": ""
+        },
+        {
+          "channel": "Automatica",
+          "count": 24,
+          "newCount": 0,
+          "verifiedCount": 7,
+          "pendingCount": 0,
+          "note": ""
+        },
+        {
+          "channel": "Scientific Reports",
+          "count": 7,
+          "newCount": 5,
+          "verifiedCount": 1,
+          "pendingCount": 0,
+          "note": "默认折叠方向补充栏"
+        }
+      ]
+    },
+    {
+      "id": "daily-6e39477e-1877-419d-931c-78dfd9fabd22",
+      "date": "2026-12-05",
+      "timestamp": "2026-12-05 03:00 BJT",
+      "kind": "daily",
+      "title": "综合与控制论文更新",
+      "status": "partial",
+      "highlightNotice": "",
+      "changes": [
+        "同步 461 条，新增 237 个 DOI，回读确认站内 1,913 个 DOI 唯一。综合前沿同步 428 条、增 236；IEEE TAC 同步 0 条、增 0；Automatica 同步 24 条、增 0；Scientific Reports 同步 9 条、增 1。"
+      ],
+      "verification": [
+        "综合前沿完成 4 篇，IEEE TAC 完成 0 篇，Automatica 完成 9 篇，Scientific Reports 完成 1 篇；共 14 篇分批保存并回读，核对解读、依据、标签和来源。",
+        "15 个订阅源均返回成功；TAC 本次查询返回零条。4 个指定的高优先级 DOI 均有已保存解读。",
+        "本轮核验的控制论文涉及输出反馈、预设性能、串稳定性、随机安全验证和数据驱动控制等；新增解读未确认直接 H∞ 性能。"
+      ],
+      "nextSteps": [
+        "综合前沿有 1,555 条缺少解读，其中 232 条为本轮新增；尚需逐篇确认研究类型与公开证据，其余为历史积压。",
+        "IEEE TAC 仍有 3 篇研究论文待解读。已按题名、作者和 DOI 检索，尚未获得足够可核验的出版商摘要或同版开放稿。另有 1 条学会信息，排除出研究解读。",
+        "Automatica 仍有 11 条待解读，部分候选仅核对到书目或不完整摘要，其余仍需逐篇取证。",
+        "Scientific Reports 仍有 57 条历史记录缺少解读，待逐篇核对是否适合作为控制方向补充。"
+      ],
+      "stats": [
+        {
+          "channel": "综合前沿",
+          "count": 428,
+          "newCount": 236,
+          "verifiedCount": 0,
+          "pendingCount": 1555,
+          "note": ""
+        },
+        {
+          "channel": "IEEE TAC",
+          "count": 0,
+          "newCount": 0,
+          "verifiedCount": 0,
+          "pendingCount": 0,
+          "note": ""
+        },
+        {
+          "channel": "Automatica",
+          "count": 24,
+          "newCount": 0,
+          "verifiedCount": 0,
+          "pendingCount": 0,
+          "note": ""
+        },
+        {
+          "channel": "Scientific Reports",
+          "count": 9,
+          "newCount": 1,
+          "verifiedCount": 0,
+          "pendingCount": 0,
+          "note": "默认折叠方向补充栏"
+        }
+      ]
+    },
+    {
+      "id": "daily-2b204ada-41e1-405a-9acd-e43572c432c7",
+      "date": "2026-12-02",
+      "timestamp": "2026-12-02 03:00 BJT",
+      "kind": "daily",
+      "title": "综合与控制论文更新",
+      "status": "partial",
+      "highlightNotice": "",
+      "changes": [
+        "本轮同步 373 条记录，新增 94 个 DOI。按小写 DOI 核对，同一 DOI 的在线版与卷期版合并。",
+        "综合前沿新增 67 条、完成 4 篇解读，涵盖析氧电极、高山水汽再循环、激光材料加工和板内火山。",
+        "IEEE TAC 新增 0 条、完成 0 篇。已复查三篇既有研究正文或一手摘要的检索线索。",
+        "Automatica 新增 24 条、完成 6 篇解读，其中 1 篇为历史积压。内容涵盖离散事件保护、鲁棒自适应 MPC、时滞滑模输入到状态稳定性、奇异摄动系统稳定性、单比特递推辨识和非线性滤波再校准。",
+        "Scientific Reports 新增 3 条，完成 1 篇既有永磁同步电机抗扰控制研究的折叠解读。"
+      ],
+      "verification": [
+        "11 篇已通过编辑器按 DOI 回读核对。四个指定的优先 DOI 均已有解读。本轮高相关候选的理论结论涉及概率约束、输入到状态稳定性及误差最终一致有界等，相关性据此标为方法借鉴。",
+        "同步量及新增量依次为 Nature 24/1、Science 38/0、Cell 2/2、Nature Communications 161/54、Nature Machine Intelligence 7/1、Nature Electronics 2/2、Nature Physics 6/1、Nature Materials 7/3、Science Robotics 4/0、Science Advances 85/0、Joule 2/2、Matter 1/1、Scientific Reports 10/3、IEEE TAC 0/0、Automatica 24/24。接口均报告正常。",
+        "重点核验了 Automatica 的鲁棒自适应高斯过程 MPC。作者机构记录首次在线日期为 2026-09-04，本站本轮入库。高概率的递归可行性、约束满足和收敛有理论分析与数值示例支撑。https://doi.org/10.1016/j.automatica.2026.113276"
+      ],
+      "nextSteps": [
+        "综合前沿剩余 1323 条缺少解读，其中含尚待分类的记录。部分新增论文的出版商页面未能取得可核验摘要，其他记录按学科和证据继续分批核查。已确认的新闻与观点、悼文等不生成研究解读。",
+        "IEEE TAC 尚有 3 篇研究待解读，另有 1 条学会出版信息排除。随机最小范数控制目前仅核实书目，两篇编队论文已核对期刊书目及转载摘要，出版商端摘要访问未成功，未找到可核验的作者机构摘要或开放稿。",
+        "Automatica 尚有 20 篇待解读。19 篇为本轮新增、尚未完成证据核验和解读，另有 1 篇既有双目标线微分博弈本轮未作策略解读。",
+        "Scientific Reports 尚有 57 条待筛选或解读。仍需区分相关工程控制研究与其他领域中仅使用 control 一词的条目。"
+      ],
+      "stats": [
+        {
+          "channel": "综合前沿",
+          "count": 339,
+          "newCount": 67,
+          "verifiedCount": 0,
+          "pendingCount": 0,
+          "note": ""
+        },
+        {
+          "channel": "IEEE TAC",
+          "count": 0,
+          "newCount": 0,
+          "verifiedCount": 0,
+          "pendingCount": 0,
+          "note": ""
+        },
+        {
+          "channel": "Automatica",
+          "count": 24,
+          "newCount": 24,
+          "verifiedCount": 0,
+          "pendingCount": 0,
+          "note": ""
+        },
+        {
+          "channel": "Scientific Reports",
+          "count": 10,
+          "newCount": 3,
+          "verifiedCount": 0,
+          "pendingCount": 0,
+          "note": "默认折叠方向补充栏"
+        }
+      ]
+    },
+    {
+      "id": "daily-bbd695a9-a525-4ff7-b0d9-be96ff29917b",
+      "date": "2026-11-29",
+      "timestamp": "2026-11-29",
+      "kind": "daily",
+      "title": "综合与控制论文更新",
+      "status": "partial",
+      "highlightNotice": "",
+      "changes": [
+        "同步 338 条记录，较同步前增加 194 个 DOI。按 DOI 规范化核对，编辑器未见重复 DOI。",
+        "综合前沿新增 188 条，完成 6 篇研究解读，涵盖非线性模态与步态、生成式材料逆向设计、测量噪声标度律、纳米组装、北大西洋临界盐度和盐湖提锂。",
+        "IEEE TAC 新增 0 条，完成 5 篇积压研究解读，涵盖带参数摄动的随机分布转移、决策依赖机会约束博弈、群体策略修正、多期随机优化和状态树监督控制。",
+        "Automatica 新增 0 条，完成 3 篇积压研究解读，涵盖行为反馈网络动力学、聚合博弈双层编队和离散事件系统强状态不透明性。",
+        "Scientific Reports 新增 6 条，完成 1 篇折叠补充解读。独立计量电液系统的降阶自抗扰控制有联合仿真与实验，扰动抑制证据限于测试工况。"
+      ],
+      "verification": [
+        "15 篇解读已按 DOI 从编辑器回读，核对中文解读、应用、局限、证据依据、来源、标签和适用的控制结果。四个指定 DOI 均已有解读。本轮核验的候选主要给出随机最优性、均衡存在性或收敛、不透明性、稳定性及工况抗扰结果。",
+        "同步量及新增量依次为 Nature 26/0、Science 38/38、Cell 0/0、Nature Communications 161/52、Nature Machine Intelligence 6/6、Nature Electronics 0/0、Nature Physics 5/2、Nature Materials 4/1、Science Robotics 4/4、Science Advances 85/85、Joule 0/0、Matter 0/0、Scientific Reports 9/6、IEEE TAC 0/0、Automatica 0/0。接口均报告正常。TAC 和 Automatica 的零返回仅反映本轮来源结果。",
+        "跨学科重点为 Nature Machine Intelligence 于 2026-11-27 发表的柔顺四足机器人研究。六种非线性正常模态经仿真与硬件验证，适合作为非线性模态识别和验证的对照案例。https://doi.org/10.1038/s42256-026-01320-x"
+      ],
+      "nextSteps": [
+        "综合前沿剩余 1260 条缺少解读，含尚需分类的元数据。存量及本轮新增较多，后续继续逐篇筛除非研究内容并核验公开证据。",
+        "IEEE TAC 剩余 3 篇研究待解读，另有 1 条学会出版信息排除。最小范数随机控制目前仅核实书目信息，两篇编队论文找到三方转载摘要或书目，仍待可核验的出版商、作者机构摘要或开放稿。",
+        "Automatica 剩余 2 篇待解读。离散事件秘密保护尚缺对应期刊版本的公开证据，检索所见 Petri 网论文题名及作者表不同。双目标线微分博弈本轮未作策略解读。",
+        "Scientific Reports 剩余 55 条待筛选或解读，先核对工程控制研究的相关性和证据，再择优折叠补充。"
+      ],
+      "stats": []
+    },
+    {
+      "id": "daily-c4cd3d18-9234-412b-8a8c-c5f5c56b4ddc",
+      "date": "2026-11-26",
+      "timestamp": "2026-11-26",
+      "kind": "daily",
+      "title": "综合与控制论文更新",
+      "status": "partial",
+      "highlightNotice": "",
+      "changes": [
+        "本轮全订阅同步 425 条记录，新增 DOI 113 条；同步量与新增量分开记录，按小写 DOI 去重，Early Access 与卷期版未重复推荐。",
+        "综合前沿：新增 112 条，完成 6 篇新增研究论文解读，覆盖异染色质中的神经条形码、气候与扰动驱动树种海拔迁移、RNA 引导 DNA 整合结构机制、结肠癌组织结构与异质性共演化、可穿戴手部电刺激，以及海洋地球化学碳移除效率。",
+        "IEEE TAC：新增 0 条，完成 4 篇既有待解读研究论文，覆盖异步网络节点类型有限时间识别、无环流网络自由输入不变集、矩阵值约束下编队非均匀缩放，以及球面群集双积分模型的指数和渐近稳定性。",
+        "Automatica：新增 0 条，完成 4 篇既有待解读研究论文，覆盖自回归向量时间序列聚类辨识、具有记忆和有限预测的在线凸优化、远程估计复合攻击调度，以及星凸非凸约束下的包含控制。",
+        "Scientific Reports：新增 1 条并完成 1 篇折叠补充；论文以可重构电池拓扑和粗细双模式均衡缩短仿真均衡时间，并用四节样机验证可行性，未表述为 H∞ 或解析鲁棒保证。"
+      ],
+      "verification": [
+        "已从 /api/editor 按 DOI 回读 15 篇本轮写入记录，summary、application、limitation、basis、sources、relevance 与标签均保存成功；9 篇控制相关论文同时回读方法贡献、假设、性能保证、验证方式和阅读提示。",
+        "综合来源状态均为 ok：Nature 接收 54、新增 26；Science 接收 38、新增 0；Cell 接收 0、新增 0；Nature Communications 接收 219、新增 80；Nature Machine Intelligence 接收 2、新增 0；Nature Electronics 接收 1、新增 0；Nature Physics 接收 3、新增 3；Nature Materials 接收 9、新增 3；Science Robotics 接收 3、新增 0；Science Advances 接收 86、新增 0；Joule 与 Matter 均接收 0、新增 0。",
+        "控制来源状态均为 ok：Scientific Reports 接收 10、新增 1；IEEE TAC 与 Automatica 本轮均返回 0 条，未据此判定两刊无新研究，旧数据与既有积压均保留。",
+        "高相关候选已复核：10.1016/j.automatica.2026.113185、10.1016/j.automatica.2026.113225、10.1109/tac.2026.3699291 与 10.1016/j.automatica.2026.113203 均已有完整解读。本轮新增控制解读中没有论文给出 H∞ 最坏情形诱导增益保证；一般指数稳定、渐近收敛、优化遗憾界、攻击策略结构和实验均衡效果均未冒充 H∞。",
+        "TAC 与 Automatica 空摘要条目均主动检索了出版商公开摘要、作者机构页面或题名作者 DOI 一致的开放作者稿；所有完成条目均核对题名、作者、DOI 和期刊版本，IEEE Control Systems Society Information 继续按非研究出版信息排除。"
+      ],
+      "nextSteps": [
+        "综合前沿剩余待解读 1078 篇，主要因本轮新增 112 条且历史积压较大；后续继续先过滤社论、新闻与非研究内容，再按学科多样性、重要性和公开证据质量轮换消化。",
+        "IEEE TAC 剩余 9 条未写 summary，其中 8 篇研究论文待解读、1 条 IEEE Control Systems Society Information 为期刊信息并明确排除；剩余研究论文仍需逐篇检索一手摘要或一致版本作者稿。",
+        "Automatica 剩余待解读 5 篇；后续继续优先稳定性、鲁棒性、扰动衰减、耗散性和数据驱动方法，同时轮换覆盖博弈、离散事件和网络控制。",
+        "Scientific Reports 剩余待解读 50 篇；继续仅作折叠补充，优先筛选与 H∞、鲁棒性、稳定性、耗散性、数据驱动或振动控制有明确方法价值且证据充分的研究。"
+      ],
+      "stats": []
+    },
+    {
+      "id": "daily-8adc8026-a351-475e-a9b9-685c081d3c26",
+      "date": "2026-11-23",
+      "timestamp": "2026-11-23",
+      "kind": "daily",
+      "title": "综合与控制论文更新",
+      "status": "partial",
+      "highlightNotice": "",
+      "changes": [
+        "本轮全订阅同步 389 条记录，新增 DOI 167 条；同步量与新增量分开记录，按小写 DOI 去重，Early Access 与卷期版未重复推荐。",
+        "综合前沿：新增 163 条，完成 6 篇新增研究论文解读，覆盖睡眠中概念神经元再激活、超柔性听觉脑干刺激、生长遗传与蛋白组、可见光驱动高次谐波极紫外源、滨海湿地温室气体通量和氧化镓深紫外雪崩探测器。",
+        "IEEE TAC：新增 0 条，完成 5 篇既有待解读研究论文，覆盖非凸复合优化、分布式最小二乘、受约束周期一致性 MPC、逻辑网络分布稳定性，以及含噪输入输出数据下的相似性控制与迭代学习经验迁移。",
+        "Automatica：新增 0 条，完成 4 篇既有待解读研究论文，覆盖全状态约束自适应控制、故障与攻击可区分检测、事件触发分布式资源分配和贝叶斯最快变化检测。",
+        "Scientific Reports：新增 4 条，完成 1 篇折叠补充；该文用 actor-critic 与 Lyapunov-Krasovskii 分析处理时延非线性多智能体控制，只证明一致最终有界，明确不作为 H∞ 扰动衰减保证。"
+      ],
+      "verification": [
+        "已从 /api/editor 按 DOI 回读 16 篇本轮写入记录，summary、application、limitation、basis、sources、relevance 与标签均保存成功；10 篇控制相关论文同时回读方法贡献、假设、性能保证、验证方式和阅读提示。",
+        "综合来源状态均为 ok：Nature 接收 29、新增 0；Science 接收 38、新增 38；Cell 接收 0、新增 0；Nature Communications 接收 199、新增 78；Nature Machine Intelligence 接收 3、新增 1；Nature Electronics 接收 2、新增 1；Nature Physics 接收 3、新增 0；Nature Materials 接收 8、新增 3；Science Robotics 接收 3、新增 0；Science Advances 接收 86、新增 42；Joule 与 Matter 均接收 0、新增 0。",
+        "控制来源状态均为 ok：Scientific Reports 接收 18、新增 4；IEEE TAC 与 Automatica 本轮均返回 0 条，未据此判定两刊无新研究，旧数据与既有积压均保留。",
+        "已实际核验高相关候选：10.1016/j.automatica.2026.113185、10.1016/j.automatica.2026.113225、10.1109/tac.2026.3699291 与 10.1016/j.automatica.2026.113203 均已有完整解读。本轮新增控制解读没有给出 H∞ 最坏情形诱导增益保证；一般 Lyapunov 稳定性、一致最终有界、优化收敛和故障检测结果均未冒充 H∞。",
+        "对 10.1109/tac.2026.3695802 已重新检索公开摘要，并用题名、作者、DOI、卷期及 IEEE 元数据交叉核对版本后完成解读；其严格学习误差分析属于数据驱动方法借鉴，不是 H∞ 综合。"
+      ],
+      "nextSteps": [
+        "综合前沿剩余待解读 972 篇，主要因本轮新增 163 条且历史积压较大；后续继续按学科多样性、研究类型、重要性和公开证据质量轮换消化。",
+        "IEEE TAC 剩余 13 条未写 summary，其中 12 篇研究论文待解读、1 条 IEEE Control Systems Society Information 为期刊信息并明确排除；剩余研究论文需继续逐篇检索出版商摘要、作者机构页面或一致版本开放稿。",
+        "Automatica 剩余待解读 9 篇；后续继续优先 H∞、鲁棒性、扰动衰减、LMI、稳定性、耗散性和数据驱动方法，同时轮换覆盖其他控制方向。",
+        "Scientific Reports 剩余待解读 50 篇；继续仅作折叠补充，优先筛选与鲁棒性、扰动抑制、稳定性、耗散性、数据驱动及振动控制有明确方法价值的研究。"
+      ],
+      "stats": []
+    },
+    {
+      "id": "daily-f2a6704e-66c1-49e4-8462-89f742ce41bd",
+      "date": "2026-11-20",
+      "timestamp": "2026-11-20",
+      "kind": "daily",
+      "title": "综合与控制论文更新",
+      "status": "partial",
+      "highlightNotice": "",
+      "changes": [
+        "本轮全订阅同步 449 条记录，新增 DOI 181 条；同步量与新增量分开记录，按小写 DOI 去重，Early Access 与卷期版未重复推荐。",
+        "综合前沿：新增 174 条，完成 6 篇新增研究论文解读，覆盖引力通信、铁死亡与肿瘤免疫逃逸、热带土地利用与生物多样性、二维相对论量子场模拟、昆虫尺度扑翼机器人和机器学习分子力场。",
+        "IEEE TAC：新增 0 条，完成 4 篇既有待解读研究论文，覆盖切换系统非凸优化、分数噪声线性滤波、卷积贝叶斯滤波及弱连通有向图分布式优化。",
+        "Automatica：新增 0 条，完成 4 篇既有待解读研究论文，覆盖通信噪声下单调博弈、陀螺偏置姿态跟踪、分布式优化隐私保护和欧拉—拉格朗日群集跟踪。",
+        "Scientific Reports：新增 7 条，完成 1 篇折叠补充；该文以二阶滑模、超扭转和定转子双通道阻尼注入抑制柔性励磁系统机电振荡，明确标注为滑模方法而非 H∞ 保证。"
+      ],
+      "verification": [
+        "已从 /api/editor 按 DOI 回读 15 篇本轮写入记录，summary、application、limitation、basis、sources、relevance 与标签均保存成功；9 篇控制相关论文同时回读方法贡献、假设、性能保证、验证方式和阅读提示。",
+        "综合来源状态均为 ok：Nature 接收 29、新增 28；Science 接收 48、新增 0；Cell 接收 0、新增 0；Nature Communications 接收 202、新增 95；Nature Machine Intelligence 接收 2、新增 1；Nature Electronics 接收 2、新增 0；Nature Physics 接收 4、新增 0；Nature Materials 接收 6、新增 3；Science Robotics 接收 3、新增 3；Science Advances 接收 125、新增 44；Joule 与 Matter 均接收 0、新增 0。",
+        "控制来源状态均为 ok：Scientific Reports 接收 28、新增 7；IEEE TAC 与 Automatica 本轮均返回 0 条，未据此判定两刊无新研究，旧数据与既有积压均保留。",
+        "高相关候选已核验：10.1016/j.automatica.2026.113185、10.1016/j.automatica.2026.113225、10.1109/tac.2026.3699291 与 10.1016/j.automatica.2026.113203 均已有完整解读；本轮新增控制解读中没有论文给出 H∞ 最坏情形扰动衰减保证，一般鲁棒、指数稳定、滑模和群集结果均未冒充 H∞。"
+      ],
+      "nextSteps": [
+        "综合前沿剩余待解读 815 篇，主要因本轮新增 174 条且历史积压较大；后续继续按学科多样性、重要性和公开证据质量轮换消化。",
+        "IEEE TAC 剩余 18 条未写 summary，其中 17 篇研究论文待解读、1 条 IEEE Control Systems Society Information 为期刊信息并明确排除；Similarity-Based Control 已核对题名、作者、DOI 与卷期并检索出版商、作者机构及开放作者稿，仍未取得足够一手公开摘要，继续保持待解读。",
+        "Automatica 剩余待解读 13 篇；后续优先补齐可取得出版商摘要或开放作者稿的研究论文，资料不足的条目不据元数据推断结论。",
+        "Scientific Reports 剩余待解读 47 篇，作为折叠补充继续优先筛选 H∞、鲁棒性、扰动抑制、LMI、稳定性、耗散性和数据驱动方法。"
+      ],
+      "stats": []
+    },
+    {
+      "id": "daily-4eddaec9-06a2-41e7-b347-d204fce4e033",
+      "date": "2026-11-17",
+      "timestamp": "2026-11-17",
+      "kind": "daily",
+      "title": "综合与控制论文更新",
+      "status": "partial",
+      "highlightNotice": "",
+      "changes": [
+        "本轮全订阅同步 366 条记录，新增 DOI 122 条；同步量与新增量分开记录，按小写 DOI 去重，Early Access 与卷期版未重复推荐。",
+        "综合前沿：新增 108 条，完成 6 篇新增研究论文解读，覆盖痘病毒门户结构、新型麻醉镇痛分子、金刚石近量子极限微波激射放大、神经运动统一建模、AlphaFold2 多构象预测与光学计量信息流。",
+        "IEEE TAC：新增 0 条，完成 4 篇既有待解读研究论文，覆盖量子系统静态场可控性、含输入时延的分布式非凸优化、非因果动态图学习与四元数系统极点配置。",
+        "Automatica：新增 0 条，完成 4 篇既有待解读研究论文，覆盖微电网攻击检测与安全频率控制、Lévy 噪声非线性滤波、符号网络意见动力学和欠驱动绳索悬挂系统安全规划。",
+        "Scientific Reports：新增 14 条，完成 1 篇折叠补充；该文直接研究非线性异构多智能体的分布式 H∞ 跟随控制，并以 BMI 和带验证的交替 LMI 迭代综合控制器。"
+      ],
+      "verification": [
+        "已从 /api/editor 按 DOI 回读 15 篇本轮写入记录，summary、application、limitation、basis、sources、relevance 与标签均保存成功；9 篇控制相关论文同时回读方法贡献、假设、性能保证、验证方式和阅读提示。",
+        "综合来源状态均为 ok：Nature 接收 26、新增 1；Science 接收 48、新增 0；Cell 接收 0、新增 0；Nature Communications 接收 159、新增 60；Nature Machine Intelligence 接收 3、新增 1；Nature Electronics 接收 5、新增 1；Nature Physics 接收 7、新增 3；Nature Materials 接收 6、新增 2；Science Robotics 接收 3、新增 0；Science Advances 接收 81、新增 40；Joule 与 Matter 均接收 0、新增 0。",
+        "控制来源状态均为 ok：Scientific Reports 接收 28、新增 14；IEEE TAC 与 Automatica 本轮均返回 0 条，未据此判定两刊无新研究，旧数据与既有积压均保留。",
+        "H∞ 相关性已核验：Scientific Reports 论文 10.1038/s41598-026-79320-5 明确给出有限能量外扰到受调输出的规定诱导 L2 增益界，标注为直接相关；其余一般鲁棒、稳定、可控或安全结果均未冒充 H∞ 保证。"
+      ],
+      "nextSteps": [
+        "综合前沿剩余待解读 647 篇，主要因本轮新增量较大，后续继续按学科多样性和重要性轮换消化。",
+        "IEEE TAC 剩余 22 条未写 summary，其中 21 篇研究论文待解读、1 条 IEEE Control Systems Society Information 为期刊信息并明确排除；Similarity-Based Control 已核对题名、作者、DOI 和卷期并检索出版商、作者机构与开放作者稿，仍未取得足够一手公开摘要，继续保持待解读。",
+        "Automatica 剩余待解读 17 篇；10.1016/j.automatica.2026.113248 已核对题名、作者、DOI 与版本并主动检索出版商摘要和作者稿，现有一手公开材料不足，继续保持待解读。",
+        "Scientific Reports 剩余待解读 41 篇，作为折叠补充继续优先处理 H∞、鲁棒性、扰动抑制、LMI、稳定性、耗散性和数据驱动方法。"
+      ],
+      "stats": []
+    },
+    {
+      "id": "daily-6ec902bd-47b7-4ebd-a072-c555f6ee5a24",
+      "date": "2026-11-14",
+      "timestamp": "2026-11-14",
+      "kind": "daily",
+      "title": "综合与控制论文更新",
+      "status": "partial",
+      "highlightNotice": "",
+      "changes": [
+        "本轮全订阅同步 374 条记录，新增 DOI 151 条；同步量与新增量分开记录，按小写 DOI 去重，Early Access 与卷期版未重复推荐。",
+        "综合前沿：新增 144 条，完成 6 篇新增研究论文解读，覆盖二维反铁电氧化铪、浸润前乳腺癌微环境、冰冻圈行星安全边界、二维电子流体黏度、海陆碳汇长期变化与量子信道最优学习。",
+        "IEEE TAC：新增 0 条，完成 4 篇既有待解读研究论文，覆盖增量全局渐近稳定的周期收敛、指数稳定分布式原始对偶优化、HMM 噪声注入隐私保护和非平稳随机系统低秩在线辨识。",
+        "Automatica：新增 0 条，完成 4 篇既有待解读研究论文，覆盖非线性特征值计算、LFT 结构参数恢复、平均一致性时延裕度及多执行器协同输出调节。",
+        "Scientific Reports：新增 7 条，完成 1 篇折叠补充，解读基于 TD3 的 Boost 变换器抗扰控制，并明确其仅有有限时域仿真证据。"
+      ],
+      "verification": [
+        "已从 /api/editor 按 DOI 回读 15 篇本轮写入记录，summary、application、limitation、basis、sources、relevance 与标签均保存成功；9 篇控制相关论文同时回读方法贡献、假设、性能保证、验证方式和阅读提示。",
+        "综合来源状态均为 ok：Nature 接收 26、新增 0；Science 接收 49、新增 48；Cell 接收 0、新增 0；Nature Communications 接收 144、新增 49；Nature Machine Intelligence 接收 3、新增 0；Nature Electronics 接收 4、新增 1；Nature Physics 接收 5、新增 1；Nature Materials 接收 6、新增 1；Science Robotics 接收 3、新增 3；Science Advances 接收 118、新增 41；Joule 与 Matter 均接收 0、新增 0。",
+        "控制来源状态均为 ok：Scientific Reports 接收 16、新增 7；IEEE TAC 与 Automatica 本轮均返回 0、新增 0。零返回仅记录为来源结果，未据此断言期刊没有新研究，旧数据已保留。",
+        "已实际核验高相关候选。小增益用于优化算法耦合、平均一致性时延裕度、学习型抗扰仿真和 Lyapunov 或指数稳定均未表述为 H∞ 最坏能量增益保证；本轮未发现新的直接 H∞ 论文。",
+        "Similarity-Based Control 已主动检索出版商、作者机构和开放稿线索；仅核实题名、作者、DOI 与卷期，仍未取得足以支撑方法结论的第一方公开摘要，因此继续保持待解读。IEEE Control Systems Society Information 继续按非研究出版信息排除。"
+      ],
+      "nextSteps": [
+        "综合前沿剩余 545 篇待解读，其中本轮新增仍有 138 篇未完成；原因是新增量较大，且部分记录属于新闻、评论或书评，需继续核验研究类型、官方摘要、首次在线日期和证据范围。",
+        "IEEE TAC 剩余 25 篇研究论文待解读，另有 1 条 IEEE Control Systems Society Information 非研究元数据继续排除；多数记录站内 abstract 为空，需继续主动检索出版商摘要、作者机构页面或一致版本的开放作者稿。",
+        "Automatica 剩余 21 篇待解读；后续继续优先 H∞、鲁棒性、扰动衰减、LMI、稳定性、耗散性和数据驱动方法，并轮换覆盖其他控制方向。",
+        "Scientific Reports 剩余 28 篇待解读；维持折叠补充定位，优先核验真正具有控制方法价值且公开证据充分的论文。"
+      ],
+      "stats": []
+    },
+    {
+      "id": "daily-a6904ea7-6c24-42a0-aad6-4d15c19989be",
+      "date": "2026-11-12",
+      "timestamp": "2026-11-12",
+      "kind": "daily",
+      "title": "综合与控制论文更新",
+      "status": "partial",
+      "highlightNotice": "",
+      "changes": [
+        "本轮全订阅同步成功：同步记录 369 条，新增 DOI 54 个；继续以小写 DOI 去重，Early Access 与卷期版不重复推荐。",
+        "综合前沿：新增 51 篇，完成 6 篇新增 Nature 研究论文解读，剩余 407 条缺少 summary 的记录待继续研究价值判断或内容类型过滤。",
+        "IEEE TAC：新增 0 篇，优先完成 4 篇既有研究论文解读，剩余 29 篇研究论文待解读；另有 1 条 IEEE Control Systems Society Information 为期刊信息，不生成研究解读。",
+        "Automatica：新增 0 篇，优先完成 4 篇既有研究论文解读，剩余 25 篇研究论文待解读。",
+        "Scientific Reports：新增 3 篇，完成 1 篇 DFIG 滑模—反步混合控制补充解读，剩余 22 篇待判断；继续仅作折叠补充。"
+      ],
+      "verification": [
+        "15 篇解读通过 /api/digests 保存并从 /api/editor 按 DOI 回读，summary、application、limitation、basis、sources、relevance 与标签均存在；9 篇控制相关论文的方法贡献、假设、性能保证、验证方式和阅读提示也已回读。",
+        "控制栏实际核验了最坏扰动下到达—稳定—避障、非线性双时间尺度随机逼近、结构化分布鲁棒优化、非线性网络可辨识、DoS 下异步弹性输出调节、未知惯量策略优化、高相对阶安全控制和乘性故障主动估计 8 篇候选；均按证据区分安全集合、渐近收敛、估计误差、优化收敛与 H∞ 保证。",
+        "Nature、Science、Nature Communications、Nature Machine Intelligence、Nature Electronics、Nature Physics、Nature Materials、Science Advances 与 Scientific Reports 来源状态为 ok；Cell、Science Robotics、Joule、Matter、IEEE TAC、Automatica 本轮返回 0 条但旧数据未被覆盖。",
+        "综合栏 6 篇解读覆盖 M87* 黑洞阴影、潮汐涡轮柔性叶片、二维低功耗 CFET、四电子碘水系电池、野生动物微塑料和线粒体蛋白导入与肿瘤免疫，不强行关联 H∞。",
+        "Scientific Reports 的 DFIG 论文仅标为方法借鉴：滑模—反步、ACO 整定和实时平台优势没有被表述为 H∞ 或解析最坏增益保证。"
+      ],
+      "nextSteps": [
+        "综合前沿仍有 407 条缺少 summary：本轮新增量较大，部分记录需继续读取官方摘要，另有评论、新闻和编辑内容需先分类排除。",
+        "IEEE TAC 剩余 29 篇研究论文：出版商抓取本轮零返回，需继续逐篇检索 IEEE 页面、作者机构开放稿或一致版本预印本；Similarity-Based Control 已主动检索但尚未取得足够的一手公开摘要，继续保持待解读。",
+        "Automatica 剩余 25 篇研究论文：继续优先稳定性、鲁棒性、故障估计与数据驱动方法，并轮换覆盖优化、离散事件和网络控制。",
+        "Scientific Reports 剩余 22 篇：仅在与鲁棒性、稳定性、数据驱动或振动控制有明确方法价值时补充解读。"
+      ],
+      "stats": []
+    },
+    {
+      "id": "daily-d0c533fe-d756-4103-a931-9bdf1e8c8fbe",
+      "date": "2026-11-11",
+      "timestamp": "2026-11-11",
+      "kind": "daily",
+      "title": "综合与控制论文更新",
+      "status": "partial",
+      "highlightNotice": "",
+      "changes": [
+        "本轮全订阅同步成功：同步记录 315 条，新增 DOI 15 个；继续以小写 DOI 去重，Early Access 与卷期版不重复推荐。",
+        "综合前沿：新增 13 篇，完成 6 篇新增研究论文解读，剩余 362 条缺少 summary 的记录待继续研究价值判断或内容类型过滤。",
+        "IEEE TAC：新增 0 篇，优先完成 4 篇既有研究论文解读，剩余 33 篇研究论文待解读；另有 1 条 IEEE Control Systems Society Information 为期刊信息，不生成研究解读。",
+        "Automatica：新增 0 篇，优先完成 4 篇既有研究论文解读，剩余 29 篇研究论文待解读。",
+        "Scientific Reports：新增 2 篇，完成 1 篇与扰动和参数不确定性相关的 AUV 控制补充解读，剩余 20 篇待判断；继续仅作折叠补充。"
+      ],
+      "verification": [
+        "15 篇解读分批通过 /api/digests 保存并从 /api/editor 按 DOI 回读，summary、application、limitation、basis、sources、relevance 与标签均存在。",
+        "控制栏实际核验了分布式实时 MPC、正交基辨识、在线核心集、Gossip 分布式估计、化学反应网络 ISS、随机密度最优控制、无限维稀疏控制和模型自由 LQG 强化学习 8 篇候选；均按证据区分稳定性、H2 误差、集合收敛和 H∞ 保证。",
+        "Nature、Science、Nature Communications、Nature Machine Intelligence、Nature Electronics、Nature Physics、Nature Materials、Science Advances 与 Scientific Reports 来源状态为 ok；Cell、Science Robotics、Joule、Matter、IEEE TAC、Automatica 本轮返回 0 条但旧数据未被覆盖。",
+        "综合栏 6 篇解读覆盖电池材料供应链、纳瓦级微控制器、甲烷氧化菌生态、认知地图、南极深水碳输送与前列腺癌免疫监视，不强行关联 H∞。",
+        "Scientific Reports 的 AUV 论文仅标为方法借鉴：其滑模仿真优势与软件在环计时没有被表述为 H∞ 或解析鲁棒保证。"
+      ],
+      "nextSteps": [
+        "综合前沿仍有 362 条缺少 summary：存量较大，部分记录需继续读取官方摘要，另有评论、新闻和编辑内容需先分类排除。",
+        "IEEE TAC 剩余 33 篇研究论文：出版商抓取本轮零返回，需继续逐篇检索 IEEE 页面或作者机构开放稿；不含已排除的期刊信息。",
+        "Automatica 剩余 29 篇研究论文：继续优先稳定性、辨识、鲁棒估计与数据驱动方法，并轮换覆盖优化和网络控制。",
+        "Scientific Reports 剩余 20 篇：仅在与鲁棒性、稳定性、数据驱动或振动控制有明确方法价值时补充解读。"
+      ],
+      "stats": []
+    },
+    {
+      "id": "daily-34ed7424-102b-4685-8aae-89d8f9cb8818",
+      "date": "2026-11-10",
+      "timestamp": "2026-11-10",
+      "kind": "daily",
+      "title": "综合与控制论文更新",
+      "status": "partial",
+      "highlightNotice": "",
+      "changes": [
+        "本轮全订阅同步成功：同步记录 341 条，新增 DOI 28 个；Early Access 与卷期版继续按 DOI 去重。",
+        "综合前沿：新增 26 篇，完成 6 篇新增研究论文解读，剩余 355 条缺少 summary 的记录待继续研究价值判断或内容类型过滤。",
+        "IEEE TAC：新增 0 篇，优先完成 4 篇既有研究论文解读，剩余 37 篇研究论文待解读；另有 1 条 IEEE Control Systems Society Information 为期刊信息，明确不生成研究解读。",
+        "Automatica：新增 0 篇，优先完成 4 篇既有研究论文解读，剩余 33 篇研究论文待解读。",
+        "Scientific Reports：新增 2 篇，本轮完成解读 0 篇，剩余 19 篇待判断；继续仅作折叠补充，不列为控制顶刊。"
+      ],
+      "verification": [
+        "14 篇解读已通过 /api/digests 保存并从 /api/editor 按 DOI 回读，summary、basis、sources、relevance 与标签均存在。",
+        "控制栏实际核验了区间激励强化学习、Wasserstein 滤波误差界、非线性最优控制、双曲 PDE 观测器、集合成员滤波、分布式区间估计、抗 DoS 一致性与离散控制屏障 8 篇候选；均未误标为 H∞ 直接保证。",
+        "Nature、Science、Nature Communications、Nature Machine Intelligence、Nature Physics、Nature Materials、Science Advances 与 Scientific Reports 来源状态为 ok；Cell、Science Robotics、Joule、Matter、IEEE TAC、Automatica 本轮返回 0 条但未覆盖旧数据。",
+        "综合栏完成的 6 篇覆盖地球深部物性、细胞多模态基础模型、量子干涉、数字鸿沟、阿尔茨海默病与西南极冰盖，不强行关联 H∞。"
+      ],
+      "nextSteps": [
+        "综合前沿仍有 355 条缺少 summary：主要因为存量较大，部分记录尚需读取官方摘要或先排除评论、新闻与编辑内容；下一轮继续分批消化。",
+        "IEEE TAC 剩余 37 篇研究论文：出版商抓取本轮零返回，需继续逐篇检索 IEEE 页面或作者机构开放稿；不含已排除的期刊信息。",
+        "Automatica 剩余 33 篇研究论文：需继续逐篇读取 Elsevier 公开摘要并轮换覆盖辨识、优化、网络控制与分布参数系统。",
+        "Scientific Reports 剩余 19 篇：仅在与鲁棒性、稳定性、数据驱动或振动控制有明确方法价值时补充解读。"
+      ],
+      "stats": []
+    },
+    {
+      "id": "daily-3acf62ce-22bf-4c61-8c38-60f26d639d23",
+      "date": "2026-11-09",
+      "timestamp": "2026-11-09",
+      "kind": "daily",
+      "title": "综合与控制论文更新",
+      "status": "partial",
+      "highlightNotice": "",
+      "changes": [
+        "本轮全订阅同步 359 条记录，新增 DOI 0 条；同步量与新增量分开记录，按小写 DOI 去重，Early Access 与卷期版未重复推荐。",
+        "综合前沿：新增 0 条，完成 6 篇既有 Science Advances 研究论文解读，覆盖太古宙地幔氧化还原、珊瑚共生、微尺度陶瓷增材制造、脊髓超声接口、冬眠与阿尔茨海默病转录变化、量子光热化。",
+        "IEEE TAC：新增 0 条，完成 4 篇既有待解读研究论文，覆盖串联波动网络多项式能量衰减、波动—热 PDE 输出反馈、切换正系统稳定性充要条件和分布式集合成员滤波。",
+        "Automatica：新增 0 条，完成 4 篇既有待解读研究论文，覆盖海上起重机非参数自适应跟踪、安全输出反馈自适应最优控制、双曲型 PDE 事件触发跟踪和闭环电化学系统辨识。",
+        "Scientific Reports：新增 0 条，完成 0 篇；继续作为折叠补充，不以其替代 TAC 与 Automatica 的控制前沿整理。"
+      ],
+      "verification": [
+        "已从 /api/editor 按 DOI 回读 14 篇本轮写入记录，summary、application、limitation、basis、sources、relevance 与 matchReason 均存在；8 篇控制论文的 contribution、assumptions、guarantee、validation、readingHint 均已核验。",
+        "本轮来源状态均返回 ok。综合来源接收量：Nature 31、Science 44、Cell 0、Nature Communications 180、Nature Machine Intelligence 3、Nature Electronics 3、Nature Physics 2、Nature Materials 9、Science Robotics 0、Science Advances 77、Joule 0、Matter 0；所有来源新增 DOI 均为 0。",
+        "控制来源接收量：IEEE TAC 0、Automatica 0、Scientific Reports 10；新增 DOI 均为 0。TAC 与 Automatica 的零返回只记录为本轮来源返回，不据此断言期刊没有新研究，旧数据已保留。",
+        "已实际核验高相关候选。串联波网络论文给出 O(t^{-1/N}) 能量衰减，波动—热级联系统给出指数稳定，其他论文给出集合有界、安全或渐近跟踪；均未把 Lyapunov 稳定、鲁棒或机器人结果误标为 H∞ 最坏情形增益保证。",
+        "IEEE Control Systems Society Information 继续作为非研究期刊信息排除，不生成研究解读。"
+      ],
+      "nextSteps": [
+        "综合前沿剩余待解读 335 篇；原因是既有积压较大，部分记录仍需核验官方摘要、研究类型和证据范围。本轮已在控制积压优先后轮换补充 6 篇综合研究。",
+        "IEEE TAC 剩余待解读研究论文 41 篇；多数站内 abstract 为空，需继续主动检索出版商摘要、作者机构页面或核对一致版本的开放作者稿。另有 1 条期刊信息已排除，不计入研究待解读。",
+        "Automatica 剩余待解读 37 篇；后续继续优先鲁棒性、扰动衰减、LMI、稳定性、耗散性与数据驱动方法，并轮换覆盖其他控制方向。",
+        "Scientific Reports 剩余待解读 17 篇；维持折叠补充定位，优先核验真正与控制方向相关且有公开证据的论文。"
+      ],
+      "stats": []
+    },
+    {
+      "id": "daily-ab268aa6-e315-4f6a-b28a-72b57ea7ed83",
+      "date": "2026-11-08",
+      "timestamp": "2026-11-08",
+      "kind": "daily",
+      "title": "综合与控制论文更新",
+      "status": "partial",
+      "highlightNotice": "",
+      "changes": [
+        "本轮全订阅同步 536 条记录，新增 DOI 20 条；按小写 DOI 去重，Early Access 与卷期版未重复推荐。",
+        "综合前沿：新增 18 条，完成 6 篇新增研究论文解读；分别覆盖能源系统、细菌感染机制、脑机接口、拓扑量子器件、锂金属电池和靶向蛋白降解。",
+        "IEEE TAC：新增 0 条，完成 4 篇既有待解读研究论文；另有 IEEE Control Systems Society Information 作为期刊信息排除，不生成研究解读。",
+        "Automatica：新增 0 条，完成 4 篇既有待解读研究论文，覆盖 H2/LMI 事件触发、欠驱动 NMPC、安全观测和在线误差界。",
+        "Scientific Reports：新增 2 条，完成 0 篇；继续作为折叠补充，不以其替代 TAC 与 Automatica 的控制前沿整理。"
+      ],
+      "verification": [
+        "已从 /api/editor 按 DOI 回读 14 篇本轮写入记录，summary、basis、sources、relevance 与 matchReason 均存在；8 篇控制论文的 contribution、assumptions、guarantee、validation、readingHint 均已回读核验。",
+        "综合前沿各来源状态均为 ok：Nature 31、Science 44、Cell 6、Nature Communications 190、Nature Machine Intelligence 3、Nature Electronics 3、Nature Physics 2、Nature Materials 9、Science Robotics 0、Science Advances 77、Joule 3、Matter 31 条被接受；新增集中在 Nature Communications 18 条。",
+        "控制来源状态均为 ok：IEEE TAC 接受 64 条、新增 0；Automatica 接受 62 条、新增 0；Scientific Reports 接受 11 条、新增 2。",
+        "控制论文已明确区分 H2、Lyapunov/耗散稳定、误差有界、扰动解耦与 H∞ 最坏情形增益保证；未把一般机器人、NMPC 或安全估计结果标为 H∞ 直接保证。"
+      ],
+      "nextSteps": [
+        "综合前沿剩余待解读 341 篇，其中本轮新增尚有 12 篇；原因是控制积压优先，且部分新记录缺少站内摘要，需继续逐篇核对出版社正文或作者稿。",
+        "IEEE TAC 剩余待解读研究论文 45 篇；多数站内 abstract 为空，需继续按高相关与方向轮换主动检索公开摘要。另有 1 条期刊信息已排除，不计入研究待解读。",
+        "Automatica 剩余待解读 41 篇；多数站内 abstract 为空，后续优先处理鲁棒、稳定、扰动和数据驱动候选并轮换覆盖其他方向。",
+        "Scientific Reports 剩余待解读 17 篇；本轮两条新增中，一条为传染病网络模型、一条为医院隔离系统，均非当前 H∞ 高相关，且后一条缺少公开摘要，故保持折叠待解读。"
+      ],
+      "stats": []
+    },
+    {
+      "id": "daily-29523e07-3a3a-413e-aaf5-190cb1ac5678",
+      "date": "2026-11-07",
+      "timestamp": "2026-11-07",
+      "kind": "daily",
+      "title": "综合与控制论文更新",
+      "status": "verified",
+      "highlightNotice": "",
+      "changes": [
+        "本轮同步 516 条记录，新增 73 个去重 DOI：综合前沿新增 73 篇，IEEE TAC 新增 0 篇，Automatica 新增 0 篇，Scientific Reports 新增 0 篇。",
+        "完成 14 篇研究论文解读：综合前沿 6 篇、IEEE TAC 4 篇、Automatica 4 篇、Scientific Reports 0 篇；同步量与解读完成量分别记录。",
+        "IEEE TAC 优先补齐能量到峰值输出反馈、部分已知概率下异步无源控制、矩阵控制障碍函数及非线性舱室系统线性 Lyapunov 函数。",
+        "Automatica 优先补齐单信道快慢网络系统稳定化、最坏时刻型 H2 范数、有限样本 GP 安全 MPC 及强稳定无源系统输出调节。",
+        "综合前沿轮换解读体内 ANGPTL3 碱基编辑、非平稳系统韧性估计、钙钛矿 LED 千小时稳定性、极端热浪三重反馈、海洋铁施肥碳移除及迈斯纳悬浮微转子。"
+      ],
+      "verification": [
+        "15 个订阅来源全部返回成功，旧数据保留；按 DOI 去重，Early Access 与卷期版未重复推荐。",
+        "通过 /api/editor 按 DOI 回读 14 篇，summary、application、limitation、basis、来源及相关性标签均保存成功；8 篇控制论文同时回读方法贡献、假设、性能保证、验证方式和阅读提示。",
+        "本轮核验的控制论文均为方法借鉴或交叉启发，没有发现新的明确 H∞ 范数或最坏能量增益直接相关论文；H2、能量到峰值、无源性、安全不变性和 Lyapunov 稳定性均未表述为 H∞ 保证。",
+        "开放作者稿仅作为 TAC 或 Automatica 期刊 DOI 记录的证据来源，已核对题名、作者、DOI 与版本；未把 arXiv 作为独立推荐对象。",
+        "IEEE Control Systems Society Information 仍按非研究出版信息排除，不生成研究解读。"
+      ],
+      "nextSteps": [
+        "综合前沿剩余 329 篇待解读，其中本轮新增仍有 67 篇未完成；原因是新增量较大，部分记录缺少公开摘要或仍需核验研究类型、正式版本和首次在线日期。",
+        "IEEE TAC 剩余 50 条无解读，其中 1 条为 IEEE Control Systems Society Information 非研究元数据，后续继续排除；其余 49 篇研究论文需主动检索出版商摘要、作者机构页面或开放作者稿。",
+        "Automatica 剩余 45 篇待解读，继续优先 H∞、鲁棒性、扰动衰减、LMI、稳定性、耗散性和数据驱动方法，并轮换覆盖其他控制方向。",
+        "Scientific Reports 剩余 15 篇待解读，维持折叠补充定位；需先核验是否属于控制研究及其公开证据。"
+      ],
+      "stats": [
+        {
+          "channel": "综合前沿",
+          "count": 0,
+          "newCount": 0,
+          "verifiedCount": 6,
+          "pendingCount": 0,
+          "note": ""
+        },
+        {
+          "channel": "IEEE TAC",
+          "count": 0,
+          "newCount": 0,
+          "verifiedCount": 4,
+          "pendingCount": 0,
+          "note": ""
+        },
+        {
+          "channel": "Automatica",
+          "count": 0,
+          "newCount": 0,
+          "verifiedCount": 4,
+          "pendingCount": 0,
+          "note": ""
+        },
+        {
+          "channel": "Scientific Reports",
+          "count": 0,
+          "newCount": 0,
+          "verifiedCount": 0,
+          "pendingCount": 0,
+          "note": "默认折叠方向补充栏"
+        }
+      ]
+    },
+    {
+      "id": "daily-bd809f6e-224d-49e7-ba41-77bb88f76dce",
+      "date": "2026-11-06",
+      "timestamp": "2026-11-06",
+      "kind": "daily",
+      "title": "综合与控制论文更新",
+      "status": "verified",
+      "highlightNotice": "",
+      "changes": [
+        "本轮同步443条记录，新增123个去重 DOI：综合前沿新增121篇，IEEE TAC新增0篇，Automatica新增0篇，Scientific Reports新增2篇。",
+        "完成14篇研究论文解读：综合前沿6篇、IEEE TAC 4篇、Automatica 4篇、Scientific Reports 0篇；同步量与解读完成量分别记录。",
+        "控制积压优先整理输入饱和下鲁棒PI控制、加性与乘性扰动下管束鲁棒MPC、单次迭代次优MPC稳定性、信息物理攻击检测、ODE-PDE车辆耗散镇定、未知噪声数据驱动安全、先验不准的分布式移动时域估计和含时滞Lienard系统鲁棒稳定。",
+        "综合前沿轮换解读火星潜在岩浆活动、霍乱跨境传播、北欧海溢流双稳态、阿尔茨海默病连接组、微纳塑料摄取应激及深度学习分形吸引域。"
+      ],
+      "verification": [
+        "15个订阅来源全部返回成功，旧数据得到保留；Early Access与卷期记录继续按 DOI 去重。",
+        "通过 /api/editor 按 DOI 回读14篇，summary、application、limitation、basis、标签及来源均保存成功；8篇控制论文同时回读方法贡献、假设、性能保证、验证方式和阅读提示。",
+        "本轮控制候选均属于鲁棒性、扰动建模、MPC稳定性、耗散性、屏障证书、状态估计或数据驱动方法借鉴，未发现新的明确 H∞ 范数或最坏能量增益论文，因此没有标为直接相关。",
+        "开放作者稿只用于补足期刊论文证据，推荐对象仍为 TAC 或 Automatica 的期刊 DOI；一般鲁棒稳定、屏障函数、Lyapunov或收缩稳定均未表述为 H∞ 保证。"
+      ],
+      "nextSteps": [
+        "综合前沿剩余262篇待解读，其中本轮115篇新增尚未完成；主要原因是本轮新增量大，部分记录缺少公开摘要或仍需核验研究类型、官方正文和首次在线日期。",
+        "IEEE TAC剩余54条无解读，其中1条为 IEEE Control Systems Society Information 非研究元数据，后续继续排除；其余53篇研究论文需主动检索出版商摘要、作者机构页或开放作者稿。",
+        "Automatica剩余49篇待解读，继续优先 H∞、鲁棒性、扰动衰减、LMI、稳定性、耗散性和数据驱动方法，并轮换覆盖其他控制方向。",
+        "Scientific Reports剩余15篇待解读，维持折叠补充定位；本轮2篇新增尚需核验是否属于控制研究及其公开证据。"
+      ],
+      "stats": [
+        {
+          "channel": "综合前沿",
+          "count": 0,
+          "newCount": 0,
+          "verifiedCount": 6,
+          "pendingCount": 0,
+          "note": ""
+        },
+        {
+          "channel": "IEEE TAC",
+          "count": 0,
+          "newCount": 0,
+          "verifiedCount": 4,
+          "pendingCount": 0,
+          "note": ""
+        },
+        {
+          "channel": "Automatica",
+          "count": 0,
+          "newCount": 0,
+          "verifiedCount": 4,
+          "pendingCount": 0,
+          "note": ""
+        },
+        {
+          "channel": "Scientific Reports",
+          "count": 0,
+          "newCount": 0,
+          "verifiedCount": 0,
+          "pendingCount": 0,
+          "note": "默认折叠方向补充栏"
+        }
+      ]
+    },
+    {
+      "id": "daily-cffc0ca9-04f0-48ee-a564-a3b3ce13bdc2",
+      "date": "2026-11-05",
+      "timestamp": "2026-11-05",
+      "kind": "daily",
+      "title": "综合与控制论文更新",
+      "status": "verified",
+      "highlightNotice": "",
+      "changes": [
+        "本轮同步320条记录，新增89个去重 DOI：综合前沿新增88篇，IEEE TAC新增0篇，Automatica新增0篇，Scientific Reports新增1篇。",
+        "完成14篇研究论文解读：综合前沿6篇、IEEE TAC 4篇、Automatica 4篇、Scientific Reports 0篇；同步量与解读完成量分别记录。",
+        "控制积压优先整理管束鲁棒平滑切换、网络扰动解耦、qLPV模型与鲁棒不变集联合学习、分布式数据驱动状态估计、任意切换LMI镇定、非随机扰动下鲁棒探索、多项式系统密度函数镇定和无限网络数据驱动安全证书。",
+        "控制论文均以期刊 DOI 和出版商或作者机构公开资料核验；开放作者稿仅用于补充阅读依据，不作为独立论文推荐。"
+      ],
+      "verification": [
+        "15个订阅来源全部返回成功，旧数据得到保留；Early Access 与卷期记录继续按 DOI 去重。",
+        "通过 /api/editor 按 DOI 回读14篇，summary、application、limitation、basis、标签及来源均保存成功；8篇控制论文同时回读方法贡献、假设、性能保证、验证方式和阅读提示。",
+        "本轮核验的高相关候选均属于鲁棒性、扰动解耦、LMI、稳定性、耗散性或数据驱动方法借鉴，未发现新的明确 H∞ 范数或最坏能量增益论文，因此没有标为直接相关。",
+        "一般鲁棒稳定、屏障证书、Lyapunov或密度函数镇定均未表述为 H∞ 保证；理论论文按定理贡献与适用假设评价。"
+      ],
+      "nextSteps": [
+        "综合前沿剩余147篇待解读，其中本轮82篇新增尚未完成；主要原因是新增量较大，部分缺少公开摘要，仍需核验研究类型、官方正文和首次在线日期。",
+        "IEEE TAC剩余58条无解读，其中1条为 IEEE Control Systems Society Information 非研究元数据，后续继续排除；其余57篇研究论文需主动检索出版商摘要、作者机构页或开放作者稿。",
+        "Automatica剩余53篇待解读，继续优先 H∞、鲁棒性、扰动衰减、LMI、稳定性、耗散性和数据驱动方法，并轮换覆盖其他控制方向。",
+        "Scientific Reports剩余13篇待解读，维持折叠补充定位；本轮1篇新增尚需核验是否属于控制研究及其公开证据。"
+      ],
+      "stats": [
+        {
+          "channel": "综合前沿",
+          "count": 0,
+          "newCount": 0,
+          "verifiedCount": 6,
+          "pendingCount": 0,
+          "note": ""
+        },
+        {
+          "channel": "IEEE TAC",
+          "count": 0,
+          "newCount": 0,
+          "verifiedCount": 4,
+          "pendingCount": 0,
+          "note": ""
+        },
+        {
+          "channel": "Automatica",
+          "count": 0,
+          "newCount": 0,
+          "verifiedCount": 4,
+          "pendingCount": 0,
+          "note": ""
+        },
+        {
+          "channel": "Scientific Reports",
+          "count": 0,
+          "newCount": 0,
+          "verifiedCount": 0,
+          "pendingCount": 0,
+          "note": "默认折叠方向补充栏"
+        }
+      ]
+    },
+    {
+      "id": "daily-4a1d19b1-7e61-4df5-8d40-a3fd4326167f",
+      "date": "2026-11-04",
+      "timestamp": "2026-11-04",
+      "kind": "daily",
+      "title": "综合与控制论文更新",
+      "status": "verified",
+      "highlightNotice": "",
+      "changes": [
+        "本轮同步231条记录，新增42个去重 DOI：综合前沿新增39篇，IEEE TAC新增0篇，Automatica新增0篇，Scientific Reports新增3篇。",
+        "完成12篇研究论文解读：综合前沿6篇、IEEE TAC 2篇、Automatica 4篇、Scientific Reports 0篇；同步成功与解读完成分别统计。",
+        "控制栏优先核验指定积压：神经网络闭环耗散性与 L2 增益、自对偶锥上的 H∞ 性能分析、Robust Neural IDA-PBC、近似误差下的数据驱动 MPC 稳定性；另轮换补充负虚系统鲁棒稳定性与数据驱动正系统鲁棒控制。",
+        "Robust Neural IDA-PBC 的2024预印本与2026期刊版验证算例分开核对；网站解读采用期刊版四旋翼验证，不混用预印本算例。"
+      ],
+      "verification": [
+        "15个订阅来源全部返回成功，旧数据得到保留；Early Access 与卷期记录继续按 DOI 去重。",
+        "通过 /api/editor 按 DOI 回读12篇，summary、application、limitation、basis 与来源链接均保存成功；控制论文同时回读方法贡献、假设、性能保证和验证方式。",
+        "两篇直接相关论文分别具有明确 L2 增益/耗散保证和 H∞ 范数界依据；其余控制论文标注为方法借鉴，没有把一般鲁棒性、机器人仿真或 Lyapunov 稳定性表述为 H∞ 保证。",
+        "本轮控制论文站内日期只有2026年11月精度，未将卷期月份误写成精确首次在线日。"
+      ],
+      "nextSteps": [
+        "综合前沿剩余65篇待解读：包括本轮未完成的33篇综合新增及既有积压，主要原因是需继续核验论文类型、官方摘要或开放正文、首次在线日期与证据范围。",
+        "IEEE TAC剩余62条无解读，其中1条为 IEEE Control Systems Society Information 非研究元数据，后续继续排除；其余研究论文需主动检索出版商摘要、作者机构页或开放作者稿。",
+        "Automatica剩余57篇待解读，继续优先 H∞、鲁棒性、扰动衰减、LMI、稳定性、耗散性和数据驱动方法，并轮换覆盖其他控制方向。",
+        "Scientific Reports剩余12篇待解读，维持折叠补充定位；本轮3篇新增尚需核验是否属于控制研究及其公开证据。"
+      ],
+      "stats": [
+        {
+          "channel": "综合前沿",
+          "count": 0,
+          "newCount": 0,
+          "verifiedCount": 6,
+          "pendingCount": 0,
+          "note": ""
+        },
+        {
+          "channel": "IEEE TAC",
+          "count": 0,
+          "newCount": 0,
+          "verifiedCount": 2,
+          "pendingCount": 0,
+          "note": ""
+        },
+        {
+          "channel": "Automatica",
+          "count": 0,
+          "newCount": 0,
+          "verifiedCount": 4,
+          "pendingCount": 0,
+          "note": ""
+        },
+        {
+          "channel": "Scientific Reports",
+          "count": 0,
+          "newCount": 0,
+          "verifiedCount": 0,
+          "pendingCount": 0,
+          "note": "默认折叠方向补充栏"
+        }
+      ]
+    },
+    {
+      "id": "daily-6ba22c90-e4b3-48f7-b91e-23a82ce1d158",
+      "date": "2026-11-03",
+      "timestamp": "2026-11-03",
+      "kind": "daily",
+      "title": "综合与控制论文更新",
+      "status": "verified",
+      "highlightNotice": "",
+      "changes": [
+        "本轮同步189条记录，新增52个去重 DOI：综合前沿新增50篇，Scientific Reports 控制补充新增2篇；IEEE TAC 与 Automatica 新增均为0。",
+        "依据公开摘要完成18篇 Nature Communications 研究论文的中文解读，逐篇补充问题、方法、发现、应用前景和证据局限。",
+        "所有综合前沿论文均不强行关联 H∞；农业机器人评估明确标注为非 H∞ 性能或稳定性保证。"
+      ],
+      "verification": [
+        "15个订阅来源全部返回成功，旧数据得到保留。",
+        "通过 /api/editor 按 DOI 回读18篇，summary、basis 与官方来源链接均保存成功。",
+        "本轮同步量189与新增量52分开记录；TAC 和 Automatica 仅同步既有记录，没有重复推荐 Early Access 与卷期版。"
+      ],
+      "nextSteps": [
+        "当前仍有166篇待解读，其中132篇为此前积压，34篇为本轮新增且缺少公开摘要、属于评论或综述需类型核验，或需进一步取得出版商资料。",
+        "继续优先核验 H∞、鲁棒控制、扰动抑制、LMI、稳定性与数据驱动控制论文；资料不足时保持待解读。"
+      ],
+      "stats": []
+    },
+    {
+      "id": "two-frontiers-v2",
+      "date": "2026-11-02",
+      "timestamp": "2026-11-02",
+      "kind": "revision",
+      "title": "新增综合前沿和控制前沿两个栏目",
+      "status": "verified",
+      "highlightNotice": "",
+      "changes": [
+        "综合前沿用于理解跨学科科学问题与发现，控制前沿以 IEEE TAC 和 Automatica 为核心。",
+        "新增独立栏目与期刊筛选、全部动态和与我相关视图；Scientific Reports 作为方向补充默认折叠。",
+        "控制论文详情增加方法贡献、适用假设、性能保证与验证方式。人工核实的无关联标签优先于关键词命中。",
+        "新增网站日记与最新 Word 下载入口；日常更新工作流增加日记追加与同一 Word 文件的版本维护。",
+        "首批补充 3 篇控制论文中文解读，其中 2 篇为保留原发表日期的接入精选；从生产接口按 DOI 回读确认。"
+      ],
+      "verification": [
+        "类型检查、模型分类检查和生产构建通过，修缮版本已发布。",
+        "首次控制来源同步成功，新增 TAC 64 篇、Automatica 62 篇核心期刊元数据，以及方向补充 7 篇。元数据收录不等同于已完成解读。",
+        "保留原有论文、收藏、研究偏好和每日更新时间。浏览器视觉检查受预览服务连接及独立登录限制，尚未完成。"
+      ],
+      "nextSteps": [
+        "当前共有 132 条论文记录待解读，将按官方摘要或开放正文逐篇补充；资料不足时继续保留待解读。",
+        "控制理论贡献按定理假设和证明范围评价；后续应继续核对 Early Access 与卷期日期，避免把旧论文当作新成果。"
+      ],
+      "stats": []
+    },
+    {
+      "id": "morning-update",
+      "date": "2026-11-02",
+      "timestamp": "2026-11-02",
+      "kind": "daily",
+      "title": "补充综合期刊中文解读",
+      "status": "verified",
+      "highlightNotice": "",
+      "changes": [
+        "当日首次更新同步 11 条论文记录，补充 10 篇中文解读。",
+        "研究偏好为 H∞ 控制；一篇 Scientific Reports 自适应机器人控制论文按方法借鉴标注。"
+      ],
+      "verification": [
+        "13 个订阅来源均返回正常，10 篇解读写入后按 DOI 回读确认。",
+        "一般机器人结果与 Lyapunov 稳定性没有被表述为 H∞ 性能保证。"
+      ],
+      "nextSteps": [],
+      "stats": []
+    },
+    {
+      "id": "initial-site",
+      "date": "2026-11-01",
+      "timestamp": "2026-11-01",
+      "kind": "revision",
+      "title": "建立私人顶刊论文雷达",
+      "status": "verified",
+      "highlightNotice": "",
+      "changes": [
+        "建立知微顶刊雷达，订阅 Nature、Science、Cell 及重点子刊。",
+        "以 H∞ 为默认研究方向，提供中文解读、研究偏好、云端收藏及每日更新。"
+      ],
+      "verification": [
+        "生产站点已建立，访问范围为站主本人。",
+        "已有论文、解读与更新记录保存在站点数据中。"
+      ],
+      "nextSteps": [],
+      "stats": []
+    }
+  ]
+}

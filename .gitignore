@@ -1,0 +1,12 @@
+# Python cache & temporary files
+__pycache__/
+*.py[cod]
+*.tmp
+data/latest_candidates_staging.json
+
+# Legacy one-off raw export backups (keep locally, skip uploading to Pages)
+research-radar-full-export-*.json
+zhiwei-paper-radar-export-*.json
+code_artifact.html
+radar_sync.yml.txt
+gemini.py

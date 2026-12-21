@@ -1,0 +1,84 @@
+name: Dual Academic Radar Sync
+
+on:
+  schedule:
+    # 每天 UTC 19:00 唤醒（即北京时间次日 03:00），由下方锚点日步长精确控制每 3 天执行一次
+    - cron: '0 19 * * *'
+  workflow_dispatch:
+    inputs:
+      force_run:
+        description: '忽略3天间隔限制，立即强制执行抓取与解读'
+        required: false
+        default: 'true'
+      dry_run:
+        description: '只读试跑模式（仅打印日志，不提交写回仓库）'
+        required: false
+        default: 'false'
+
+permissions:
+  contents: write
+
+jobs:
+  sync-papers:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check 3-day cadence (Anchor: 2026-12-13 Beijing Time)
+        id: cadence
+        env:
+          INPUT_FORCE_RUN: ${{ github.event.inputs.force_run }}
+        run: |
+          python3 - << 'EOF'
+          import os
+          from datetime import datetime, timezone, timedelta
+          force = os.environ.get("INPUT_FORCE_RUN", "").lower() == "true"
+          tz_bj = timezone(timedelta(hours=8))
+          today = datetime.now(tz_bj).date()
+          anchor = datetime(2026, 12, 13).date()  # 对齐原站 12 月 13 日 03:00 节奏
+          should_run = force or ((today - anchor).days % 3 == 0)
+          print(f"Beijing Date: {today} | Days since anchor: {(today - anchor).days} | Run: {should_run}")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"should_run={'true' if should_run else 'false'}\n")
+          EOF
+
+      - name: Set up Python
+        if: steps.cadence.outputs.should_run == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        if: steps.cadence.outputs.should_run == 'true'
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; else pip install google-genai requests feedparser python-docx; fi
+
+      - name: Run Radar Ingestion & Gemini Digest
+        if: steps.cadence.outputs.should_run == 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FORCE_RUN: ${{ github.event.inputs.force_run || 'false' }}
+          DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+        run: |
+          mkdir -p data
+          python scripts/update_radars.py
+
+      - name: Generate Word Diary from zhiwei_diary.json
+        if: steps.cadence.outputs.should_run == 'true' && github.event.inputs.dry_run != 'true'
+        run: |
+          python scripts/generate_diary_docx.py
+
+      - name: Commit and push updated JSON data & Word diary
+        if: steps.cadence.outputs.should_run == 'true' && github.event.inputs.dry_run != 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/hinf_data.json data/zhiwei_data.json data/zhiwei_diary.json data/radar_user_state.json "data/知微网站日记.docx"
+          if git diff --staged --quiet; then
+            echo "本轮无新增论文记录或日记变更，保持安静不提交。"
+          else
+            git commit -m "chore(radar): automated paper sync & word diary $(TZ=Asia/Shanghai date +'%Y-%m-%d %H:%M')"
+            git push
+          fi
