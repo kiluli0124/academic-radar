@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "checkedThrough": "2026-12-19 10:11 BJT",
+  "checkedThrough": "2026-12-22 10:17 BJT",
   "topics": [
     {
       "id": "hinf",
@@ -58,6 +58,46 @@
     }
   ],
   "recentPapers": [
+    {
+      "id": "arxiv-2612-30025",
+      "topicId": "lmi",
+      "title": "Absolute contractivity of dissipative Hamiltonian systems",
+      "authors": [
+        "Ryotaro Shima",
+        "Francesco Bullo"
+      ],
+      "date": "2026-12-18",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.30025",
+      "doi": "10.48550/arxiv.2612.30025",
+      "summaryZh": "针对预条件梯度流与耗散哈密顿系统等加权梯度动力学，作者研究了何时存在单一常数二次度量以在所有强凸光滑代价函数上统一认证给定速率的强收缩性。通过将动力学等价建模为带增量扇区有界梯度反馈的 Lur'e 系统，论文借助无损 S-过程证明了某线性矩阵不等式（LMI）是系统绝对收缩的充要条件。作者进一步在频域刻画了最优可认证收缩率，指出公共度量存在当且仅当权重谱落在由条件数决定的扇区之内，并针对正规、对称及可交换耗散哈密顿权重给出了最优度量与速率的闭式解。当耗散矩阵取单位阵时，该闭式公式严格揭示互连矩阵会显著降低可认证的收缩速率。",
+      "abstractEn": "Viewing weighted gradient and dissipative Hamiltonian dynamics as Lur'e systems with incrementally sector-bounded feedback, this paper uses the lossless S-procedure to establish an LMI as a necessary and sufficient condition for absolute contractivity under a single constant quadratic metric. The authors further characterize optimal certified contraction rates in the frequency domain and derive closed-form optimal metrics and rates for normal, symmetric, and commuting weights.",
+      "category": "纯理论与方法",
+      "field": "LMI 收缩性理论 / 耗散哈密顿与 Lur'e 动力学系统",
+      "methods": [
+        "无损 S-过程 (Lossless S-procedure)",
+        "线性矩阵不等式 (LMI) 充要判据",
+        "频域谱扇区刻画与闭式度量构造"
+      ],
+      "contributions": [
+        "证明单一常数二次度量下耗散哈密顿系统绝对收缩的 LMI 充要条件",
+        "揭示公共收缩度量存在的频域谱扇区必要条件与条件数约束边界",
+        "导出正规、对称及可交换耗散哈密顿权重的最优度量与收缩率闭式解"
+      ],
+      "keywords": [
+        "LMI 方法",
+        "绝对收缩性",
+        "耗散哈密顿系统",
+        "无损 S-过程",
+        "Lur'e 系统",
+        "二次度量"
+      ],
+      "priority": "P1 核心必读",
+      "priorityReason": "以无损 S-过程严格导出耗散哈密顿与 Lur'e 系统绝对收缩性的 LMI 充要判据并给出闭式最优度量，理论完整度极高。",
+      "evidence": "出版商摘要",
+      "evidenceNote": "基于 arXiv:2612.30025 (2026-12-18) 首次公开摘要核验。",
+      "bucket": "recent"
+    },
     {
       "id": "arxiv-2612-25689",
       "topicId": "delay",
@@ -139,6 +179,47 @@
       "priorityReason": "直接将 H∞ 鲁棒控制应用于三自由度 Stewart 主动调平机械平台并与 SMC/PID 展开工程对比，契合工程鲁棒控制追踪核心。",
       "evidence": "出版商摘要",
       "evidenceNote": "基于 arXiv:2612.26312 (2026-12-17) 公开题录与摘要核验。",
+      "bucket": "recent"
+    },
+    {
+      "id": "arxiv-2612-26351",
+      "topicId": "data",
+      "title": "Neural Control of Nonlinear Systems with Guaranteed Stability via Direct Parameterization and Lipschitz Bound",
+      "authors": [
+        "Tien Dat Vu",
+        "Phuong Tung Pham",
+        "Quoc Chi Nguyen"
+      ],
+      "date": "2026-12-16",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.26351",
+      "doi": "10.48550/arxiv.2612.26351",
+      "summaryZh": "在学习型非线性控制中，如何在引入神经网络补偿提升闭环性能的同时严格保证系统稳定性仍具挑战。本文针对“名义稳定基线控制器+神经网络修正信号”的复合结构，提出了一种面向前馈神经网络的直接权重参数化训练新范式，使网络参数随自由变量演化时始终自动满足非线性系统物理稳定性与 Lipschitz 有界条件。该方法无需复杂受限优化投影即可适配强化学习、模仿学习及多种监督/无监督训练流程，从网络结构源头消除训练过程中破坏稳定性的风险。非线性仿真算例验证了所构造神经控制器在保障稳定性前提下显著改善了瞬态跟踪与控制性能。",
+      "abstractEn": "This paper presents a direct weight parameterization approach for feedforward neural augmentation controllers combined with a nominal stabilizing baseline controller in nonlinear systems. By expressing network weights as functions of unconstrained free variables under prescribed Lipschitz and stability bounds, the controller inherently maintains stability guarantees throughout reinforcement, imitation, or supervised learning without constrained optimization projections.",
+      "category": "纯理论与方法",
+      "field": "数据驱动与神经增强非线性鲁棒控制",
+      "methods": [
+        "直接自由变量权重参数化",
+        "Lipschitz 界稳定性约束",
+        "名义基线+神经修正复合控制"
+      ],
+      "contributions": [
+        "构造随自由变量任意更新仍恒满足非线性稳定性条件的神经网络直接参数化结构",
+        "给出基于 Lipschitz 界的安全训练框架以兼容 RL、模仿学习与监督学习",
+        "在非线性算例上验证基线稳定保障与神经补偿性能增益的协同效应"
+      ],
+      "keywords": [
+        "数据驱动控制",
+        "神经控制",
+        "保证稳定性",
+        "直接参数化",
+        "Lipschitz 界",
+        "非线性系统"
+      ],
+      "priority": "P2 重点关注",
+      "priorityReason": "通过直接权重参数化将非线性稳定性与 Lipschitz 界内嵌于神经网络演化全程，适配多种学习型控制训练范式。",
+      "evidence": "出版商摘要",
+      "evidenceNote": "基于 arXiv:2612.26351 (2026-12-16) 首次公开摘要核验。",
       "bucket": "recent"
     },
     {
@@ -1821,48 +1902,6 @@
       "bucket": "recent"
     },
     {
-      "id": "arxiv-2611-32913",
-      "topicId": "data",
-      "title": "Compositional Reachset-Conformant Modeling for Managing Uncertainty in the Development of Cyber-Physical Systems",
-      "authors": [
-        "Laura Lützow",
-        "Francesco Pio Urbano",
-        "Tobias Düser",
-        "Matthias Althoff"
-      ],
-      "date": "2026-11-25",
-      "source": "arXiv",
-      "url": "https://arxiv.org/abs/2611.32913",
-      "doi": "10.48550/arxiv.2611.32913",
-      "summaryZh": "本文从实测轨迹校准集合值模型，用统计覆盖保证表达系统的不确定性。作者证明可达集一致性在串联、并联和反馈互联下具有封闭性，并给出设计变更后的不确定集更新方法。汽车制动台架实验展示了独立辨识的子系统模型如何组合成覆盖实测行为的整体模型。",
-      "abstractEn": "Data-calibrated reachable sets model uncertainty with statistical coverage guarantees. The paper proves that reachset conformance is preserved under series, parallel, and feedback interconnections and demonstrates modular identification and uncertainty updates on an automotive brake test bench.",
-      "category": "不确定性辨识与验证",
-      "field": "网络物理系统与汽车制动台架",
-      "methods": [
-        "可达集一致性",
-        "组合式系统辨识",
-        "不确定集更新"
-      ],
-      "contributions": [
-        "证明三类互联下的一致性封闭性",
-        "提出不确定集更新方法",
-        "在汽车制动台架验证组合建模"
-      ],
-      "keywords": [
-        "可达集一致性",
-        "反馈互联",
-        "统计覆盖",
-        "模块化辨识",
-        "不确定集更新",
-        "汽车制动台架"
-      ],
-      "priority": "高",
-      "priorityReason": "将实测不确定性建模与系统级鲁棒验证连接起来，并提供台架证据。",
-      "evidence": "摘要",
-      "evidenceNote": "核对 arXiv 官方摘要、v1 提交记录与 2026-11-25 新公开批次。v1 提交时间为 11 月 24 日 16:31 UTC，目录日期采用首次公开批次日期。",
-      "bucket": "recent"
-    },
-    {
       "id": "arxiv-2611-32747",
       "topicId": "lmi",
       "title": "Convex computation of cost bounds for data-driven nonlinear optimal control",
@@ -2987,50 +3026,6 @@
       "bucket": "recent"
     },
     {
-      "id": "lmi-attacked-voltage-safety-2610-41910",
-      "topicId": "lmi",
-      "title": "Safety Verification for Voltage Control in Inverter Dominated Radial Distribution Networks under Actuator and Sensor Adversarial Attacks",
-      "authors": [
-        "Georgios Pantazis",
-        "Revi Boelen",
-        "Michelle S. Chong"
-      ],
-      "date": "2026-10-30",
-      "source": "arXiv",
-      "url": "https://arxiv.org/abs/2610.41910",
-      "doi": "",
-      "summaryZh": "论文研究传感器和执行器受攻击时，径向配电网下垂电压控制如何保持安全。作者指出，仅保证控制器状态留在不变集内，不能同时保证受攻击后的无功注入及客户电压满足限值。方法将无功状态约束在预定椭球内，并加入在该椭球上统一成立的物理运行限制，最终把包含条件写成 LMI 可行性问题。基于 CIGRE 的五用户网络仿真展示了方法，保证范围限定于建模允许的扰动与攻击。",
-      "abstractEn": "Voltage-control safety is checked under admissible sensor and actuator attacks. An ellipsoidal state condition is combined with bounds on attacked reactive-power injections and customer voltages, then expressed as LMI feasibility. A five-customer CIGRE-based simulation illustrates the conditional verification framework.",
-      "category": "安全验证 / 椭球不变集与 LMI 包含条件",
-      "field": "能源电力与网络安全 / 逆变器主导径向配电网",
-      "methods": [
-        "下垂电压控制",
-        "椭球不变集",
-        "状态相关攻击建模",
-        "运行约束包含",
-        "LMI 可行性检验"
-      ],
-      "contributions": [
-        "区分控制器状态不变性与受攻击系统实际物理约束。",
-        "建立椭球状态范围内统一满足电压及逆变器容量限制的条件。",
-        "将包含条件转化为 LMI 可行性检验，并在小型配电网仿真验证。"
-      ],
-      "keywords": [
-        "voltage-control safety",
-        "radial distribution networks",
-        "sensor adversarial attacks",
-        "actuator adversarial attacks",
-        "ellipsoidal invariance",
-        "LMI containment",
-        "reactive-power limits"
-      ],
-      "priority": "中",
-      "priorityReason": "适合学习如何把稳定或不变集结论进一步连接到实际物理约束；当前对象为五用户电网仿真，可先关注验证逻辑，后续再评估向其他系统迁移。",
-      "evidence": "基于 arXiv 官方摘要",
-      "evidenceNote": "v1 于 2026-10-30 15:45:40 UTC 提交，列入 11 月 2 日官方新公开列表。未阅读全文，未核查攻击可容许集合、网络模型近似、椭球保守性及 LMI 具体形式；不能理解成对任意攻击均安全。",
-      "bucket": "recent"
-    },
-    {
       "id": "hinf-frequency-wise-srg-2611-00174",
       "topicId": "hinf",
       "title": "Feedback Stability of Discrete-Time LTI Systems via Frequency-Wise Scaled Relative Graphs",
@@ -3861,124 +3856,45 @@
   ],
   "archivePapers": [
     {
-      "id": "hinf-robust-ensemble-filter-outliers-2026",
-      "topicId": "hinf",
-      "title": "Observation quality control using a robust ensemble time-localized H-infinity filter with measurements corrupted by strong outliers",
+      "id": "arxiv-2611-32913",
+      "topicId": "data",
+      "title": "Compositional Reachset-Conformant Modeling for Managing Uncertainty in the Development of Cyber-Physical Systems",
       "authors": [
-        "作者信息以原文为准"
+        "Laura Lützow",
+        "Francesco Pio Urbano",
+        "Tobias Düser",
+        "Matthias Althoff"
       ],
-      "date": "2026-02-17",
-      "source": "Environmental Research Communications",
-      "url": "https://doi.org/10.1088/2399-6528/ae3ef1",
-      "doi": "",
-      "summaryZh": "论文针对观测数据含强离群点时的高维状态估计问题，提出增强型集合时间局部化 H∞ 滤波器 EnTLHF-R。方法把观测误差估计、动态质量控制与 Huber 损失结合起来，以降低异常观测对滤波稳定性和精度的破坏。Lorenz-96 仿真表明，该方法在高维混沌系统中比未做鲁棒处理的方案更稳定、更准确。研究重点由传统控制器综合转向鲁棒估计，适合关注 H∞ 滤波、数据同化和异常值抑制的方向。",
-      "abstractEn": "The paper proposes EnTLHF-R, a robust ensemble time-localized H-infinity filter for measurements contaminated by strong outliers. Observation-error estimation, dynamic quality control, and a Huber loss are integrated to limit the influence of corrupted data. Experiments with the Lorenz-96 system indicate improved stability and estimation accuracy in a high-dimensional chaotic setting.",
-      "category": "滤波与估计",
-      "field": "环境建模 / 数据同化",
-      "methods": [
-        "H∞ 滤波",
-        "集合估计",
-        "Huber 损失",
-        "异常值抑制",
-        "Lorenz-96"
-      ],
-      "contributions": [
-        "在集合时间局部化 H∞ 滤波中加入动态观测质量控制。",
-        "使用 Huber 损失增强对强离群点的鲁棒性。",
-        "在 Lorenz-96 高维混沌基准上验证稳定性与精度改进。"
-      ],
-      "keywords": [
-        "H-infinity filter",
-        "observation quality control",
-        "outliers",
-        "data assimilation",
-        "robust estimation"
-      ],
-      "priority": "中",
-      "priorityReason": "若研究包含鲁棒状态估计或数据同化，值得优先阅读；纯控制器综合方向可次要关注。",
-      "evidence": "基于出版社摘要",
-      "evidenceNote": "中文与英文内容依据出版社公开摘要做 AI 精简转述；参数设置和对比实验细节需查阅原文。",
-      "bucket": "archive"
-    },
-    {
-      "id": "delay-exact-controllability-rapid-stabilization-2610-31225",
-      "topicId": "delay",
-      "title": "Exact controllability and rapid stabilization of linear difference delay equations and one-dimensional hyperbolic systems",
-      "authors": [
-        "Yacine Chitour",
-        "Sébastien Fueyo",
-        "Pierre Lissy",
-        "Guilherme Mazanti"
-      ],
-      "date": "2026-10-22",
+      "date": "2026-11-25",
       "source": "arXiv",
-      "url": "https://arxiv.org/abs/2610.31225",
-      "doi": "",
-      "summaryZh": "论文研究具有有限个点时滞的线性差分系统。作者补全 Hautus 型频域判据对所有有限 r≥1 的 L^r 精确可控性的必要性证明。该可控性条件还足以支持 L² 中任意指定指数衰减率的状态反馈快速镇定。利用特征线法，结论被推广到可化为差分时滞系统的一维双曲型 PDE。",
-      "abstractEn": "A frequency-domain criterion is shown necessary and sufficient for exact controllability in finite-r L^r spaces. It also supports rapid L² stabilization and extends to one-dimensional hyperbolic systems.",
-      "category": "时滞系统理论 / 精确可控性与快速镇定",
-      "field": "线性差分时滞系统 / 一维双曲型 PDE",
+      "url": "https://arxiv.org/abs/2611.32913",
+      "doi": "10.48550/arxiv.2611.32913",
+      "summaryZh": "本文从实测轨迹校准集合值模型，用统计覆盖保证表达系统的不确定性。作者证明可达集一致性在串联、并联和反馈互联下具有封闭性，并给出设计变更后的不确定集更新方法。汽车制动台架实验展示了独立辨识的子系统模型如何组合成覆盖实测行为的整体模型。",
+      "abstractEn": "Data-calibrated reachable sets model uncertainty with statistical coverage guarantees. The paper proves that reachset conformance is preserved under series, parallel, and feedback interconnections and demonstrates modular identification and uncertainty updates on an automotive brake test bench.",
+      "category": "不确定性辨识与验证",
+      "field": "网络物理系统与汽车制动台架",
       "methods": [
-        "Hautus 型频域判据",
-        "Banach 空间演化方程",
-        "对偶性分析",
-        "状态反馈",
-        "特征线法"
+        "可达集一致性",
+        "组合式系统辨识",
+        "不确定集更新"
       ],
       "contributions": [
-        "补全 L^r 精确可控性判据的必要性证明。",
-        "连接精确可控性与 L² 快速镇定。",
-        "将结果推广到一维双曲型系统。"
+        "证明三类互联下的一致性封闭性",
+        "提出不确定集更新方法",
+        "在汽车制动台架验证组合建模"
       ],
       "keywords": [
-        "difference delay equations",
-        "pointwise delays",
-        "exact controllability",
-        "Hautus criterion",
-        "rapid stabilization",
-        "hyperbolic PDEs",
-        "Banach-space duality"
+        "可达集一致性",
+        "反馈互联",
+        "统计覆盖",
+        "模块化辨识",
+        "不确定集更新",
+        "汽车制动台架"
       ],
-      "priority": "中",
-      "priorityReason": "可作为执行器时滞或分布参数系统的理论储备；不是现成折叠舵控制器，任意衰减率也不等于满足实际输入限幅。",
-      "evidence": "基于 arXiv 官方摘要",
-      "evidenceNote": "v1 于 2026-10-22 13:12:03 UTC 提交，10 月 23 日公开列表可见；尚未核查全文中的边界条件、反馈构造与增益限制。",
-      "bucket": "archive"
-    },
-    {
-      "id": "arxiv-2610-31398",
-      "topicId": "delay",
-      "title": "Control, stability, and stabilization of some classes of linear time-delay systems",
-      "authors": [
-        "Guilherme Mazanti"
-      ],
-      "date": "2026-10-22",
-      "source": "arXiv",
-      "url": "https://arxiv.org/abs/2610.31398",
-      "doi": "10.48550/arxiv.2610.31398",
-      "summaryZh": "本专著系统汇集了作者近年来在线性时滞系统控制、稳定性分析与镇定综合方面的研究成果。全书在导论部分对线性时滞系统的核心数学背景与关键科学问题作出系统梳理，随后以相对独立的专题章节展开若干典型线性时滞系统类别的理论分析与控制器设计方法。该文稿适合作者体系性参考线性时滞控制理论脉络，具体定理细节需结合专著各章原文查阅。",
-      "abstractEn": "This monograph consolidates the author's recent advances in the control, stability analysis, and stabilization of selected classes of linear time-delay systems. Following a comprehensive introduction to foundational time-delay concepts, the main text presents largely self-contained chapters detailing theoretical results and stabilization techniques.",
-      "category": "纯理论与方法 / 线性时滞系统专著",
-      "field": "线性时滞系统的稳定性与镇定控制理论",
-      "methods": [
-        "线性时滞系统稳定性理论",
-        "时滞反馈镇定方法",
-        "专题综述架构"
-      ],
-      "contributions": [
-        "系统整合多类线性时滞系统控制与镇定研究体系",
-        "以独立章节形式提供线性时滞理论的系统化参考脉络"
-      ],
-      "keywords": [
-        "线性时滞系统",
-        "稳定性分析",
-        "镇定控制",
-        "专题专著"
-      ],
-      "priority": "P2 重点关注",
-      "priorityReason": "线性时滞系统理论研究者 Guilherme Mazanti 的专题专著汇集，适合体系化查阅。",
-      "evidence": "出版商摘要",
-      "evidenceNote": "基于 arXiv:2610.31398 首次公开摘要核验。",
+      "priority": "高",
+      "priorityReason": "将实测不确定性建模与系统级鲁棒验证连接起来，并提供台架证据。",
+      "evidence": "摘要",
+      "evidenceNote": "核对 arXiv 官方摘要、v1 提交记录与 2026-11-25 新公开批次。v1 提交时间为 11 月 24 日 16:31 UTC，目录日期采用首次公开批次日期。",
       "bucket": "archive"
     },
     {
@@ -4061,357 +3977,6 @@
       "priorityReason": "在高斯过程先验下提供安全集的后验概率保证。",
       "evidence": "摘要",
       "evidenceNote": "核对 arXiv 官方摘要、v1 提交记录与 2026-11-25 新公开批次。v1 提交时间为 11 月 24 日 01:15 UTC，目录日期采用首次公开批次日期。",
-      "bucket": "archive"
-    },
-    {
-      "id": "hinf-worst-case-constrained-2511-15480",
-      "topicId": "hinf",
-      "title": "Robust H-infinity control and worst-case search in constrained parametric space",
-      "authors": [
-        "Ervan Kassarian",
-        "Francesco Sanfedino",
-        "Daniel Alazard",
-        "Andrea Marrazza"
-      ],
-      "date": "2025-11-19",
-      "source": "arXiv",
-      "url": "https://arxiv.org/abs/2511.15480",
-      "doi": "",
-      "summaryZh": "这篇论文关注参数之间存在耦合约束时的 H∞ 鲁棒控制。传统工具通常把不确定参数视为可独立变化，但真实工程模型常只允许参数落在受约束的可行域内。作者把最坏情形搜索表述为受约束的非光滑优化，先用蒙特卡洛或粒子群进行全局探索，再用序列二次规划寻找局部 KKT 点，并将发现的最坏配置迭代加入控制器综合的活动集合。卫星柔性附件算例包含 43 个不确定参数，结果显示该流程能以较少的活动配置找到稀有最坏工况。",
-      "abstractEn": "This work extends robust H-infinity analysis and synthesis to uncertain plants whose parameters are coupled by feasibility constraints. It combines Monte Carlo or particle-swarm exploration with sequential quadratic programming for local worst-case refinement, then iteratively adds critical configurations to an active multi-model controller design. A flexible-satellite benchmark demonstrates scalability to many uncertain parameters and states, while the method does not claim a formal guarantee of global optimality.",
-      "category": "纯理论与方法",
-      "field": "不确定系统 / 鲁棒优化",
-      "methods": [
-        "H∞ 综合",
-        "最坏情形搜索",
-        "粒子群",
-        "SQP",
-        "多模型优化"
-      ],
-      "contributions": [
-        "把带耦合约束的参数空间纳入 H∞ 最坏情形搜索，而非沿用独立区间假设。",
-        "组合全局探索与局部 SQP，并论证标准光滑优化算法处理该类非光滑问题的合理性。",
-        "将最坏工况搜索与活动集合式多模型控制器综合连成闭环。"
-      ],
-      "keywords": [
-        "robust H-infinity control",
-        "constrained uncertainty",
-        "worst-case search",
-        "upper-C1 functions",
-        "active set"
-      ],
-      "priority": "高",
-      "priorityReason": "属于 H∞ 方法论层面的直接推进，适合研究不确定参数耦合与非光滑综合。",
-      "evidence": "基于公开全文",
-      "evidenceNote": "中文与英文摘要均为基于 arXiv 公开内容的 AI 精简转述，并非原文逐字翻译。",
-      "bucket": "archive"
-    },
-    {
-      "id": "hinf-cvar-stochastic-2512-18356",
-      "topicId": "hinf",
-      "title": "Robust H-infinity control under stochastic requirements: minimizing conditional value-at-risk instead of worst-case performance",
-      "authors": [
-        "Ervan Kassarian",
-        "Francesco Sanfedino",
-        "Daniel Alazard",
-        "Andrea Marrazza"
-      ],
-      "date": "2025-12-20",
-      "source": "arXiv",
-      "url": "https://arxiv.org/abs/2512.18356",
-      "doi": "",
-      "summaryZh": "论文重新审视 H∞ 控制中“只优化绝对最坏情形”的设计准则。作者认为极少发生的参数组合可能主导传统最坏情形设计，从而造成明显保守性，因此引入条件风险价值 CVaR，把性能分布尾部而非单个最坏点作为优化目标。该方法借助蒙特卡洛采样描述参数随机性，并利用并行计算提高可处理性。卫星算例显示，在容忍极少数极端场景性能适度下降的前提下，控制器的整体性能可以得到改善。",
-      "abstractEn": "The paper replaces the classical worst-case objective in robust H2/H-infinity design with conditional value-at-risk. Monte Carlo samples describe the stochastic distribution of uncertain parameters, allowing the controller to optimize adverse-tail performance rather than a single rare configuration. A satellite example indicates that the approach can reduce conservatism and improve typical performance while accepting limited degradation in exceptional cases.",
-      "category": "纯理论与方法",
-      "field": "风险敏感控制 / 随机优化",
-      "methods": [
-        "H∞ 控制",
-        "CVaR",
-        "蒙特卡洛",
-        "随机鲁棒优化",
-        "风险敏感设计"
-      ],
-      "contributions": [
-        "把 CVaR 引入 H∞ 鲁棒控制目标，建立最坏情形与概率尾部风险之间的中间选择。",
-        "用蒙特卡洛样本和并行计算支持随机需求下的控制器优化。",
-        "在卫星基准上展示降低传统最坏情形设计保守性的潜力。"
-      ],
-      "keywords": [
-        "conditional value-at-risk",
-        "stochastic requirements",
-        "robust control",
-        "Monte Carlo",
-        "conservatism"
-      ],
-      "priority": "高",
-      "priorityReason": "代表 H∞ 性能指标从绝对最坏点向概率风险度量扩展的理论趋势。",
-      "evidence": "基于公开摘要",
-      "evidenceNote": "当前内容依据 arXiv 公开摘要整理；数学细节与优化收敛性质需以全文为准。",
-      "bucket": "archive"
-    },
-    {
-      "id": "lmi-robust-halo-orbit-stationkeeping-2610-12906",
-      "topicId": "lmi",
-      "title": "Robust Halo Orbit Stationkeeping Under Missed Thrust Events and Maneuver Execution Errors",
-      "authors": [
-        "Shaurya Shrivastava",
-        "Kenshiro Oguri"
-      ],
-      "date": "2026-10-09",
-      "source": "arXiv",
-      "url": "https://arxiv.org/abs/2610.12906",
-      "doi": "",
-      "summaryZh": "论文研究航天器轨道保持中漏执行推力机动、机动执行误差和动力学建模误差带来的鲁棒控制问题。作者用 Markov 跳变系统描述推力失效，并将执行与线性化误差表示为有界乘性噪声，推导周期性时变闭环的均方稳定和集合不变条件。随后通过线性矩阵不等式（LMI）综合随失效模式变化的周期反馈控制律，并保证路径约束以概率 1 成立。在地月和土星—土卫二轨道算例的非线性蒙特卡洛仿真中，控制器可应对多次漏执行推力，同时保持路径约束；这些结果尚不能直接外推到折叠舵颤振。",
-      "abstractEn": "This work addresses spacecraft stationkeeping when thrust events can be missed and maneuver execution or linearization is uncertain. It models outages as Markov jumps and residual errors as bounded multiplicative noise, then derives mean-square stability and periodic set-invariance conditions. An LMI-based synthesis produces a mode-dependent periodic feedback law with almost-sure path-constraint guarantees; nonlinear Monte Carlo examples illustrate recovery from repeated missed thrust events.",
-      "category": "鲁棒 LMI 控制综合 / Markov 跳变系统",
-      "field": "航天器轨道保持 / 推力失效容错控制",
-      "methods": [
-        "线性矩阵不等式",
-        "Markov 跳变系统",
-        "周期反馈控制",
-        "均方稳定性",
-        "集合不变性",
-        "乘性噪声",
-        "非线性蒙特卡洛仿真"
-      ],
-      "contributions": [
-        "建立漏执行推力与乘性误差并存的周期性 Markov 跳变闭环模型。",
-        "推导均方稳定、周期集合不变及路径约束条件，并转化为 LMI 控制器综合。",
-        "用多种晕轨道与非线性蒙特卡洛算例检验多次失效后的恢复能力。"
-      ],
-      "keywords": [
-        "linear matrix inequalities",
-        "Markov jump systems",
-        "missed thrust events",
-        "maneuver execution errors",
-        "multiplicative noise",
-        "mean-square stability",
-        "periodic set invariance",
-        "halo orbit stationkeeping"
-      ],
-      "priority": "中",
-      "priorityReason": "其 LMI 容错综合框架可为折叠舵执行器漏动作或间歇失效的鲁棒控制设计提供思路，但轨道周期动力学与颤振模型差异显著，需重新建模和证明。",
-      "evidence": "基于 arXiv 摘要",
-      "evidenceNote": "论文于 2026-10-09 02:55 UTC 提交、在本次检索窗口公开列出；建模、概率约束和仿真结论依据 arXiv 官方摘要转述，尚未阅读全文核查稳定条件与概率 1 保证的具体假设。",
-      "bucket": "archive"
-    },
-    {
-      "id": "delay-convection-reaction-predictor-2610-22704",
-      "topicId": "delay",
-      "title": "Control design for a class of nonlinear convection-reaction systems with storage effects and relative degree one",
-      "authors": [
-        "Jens Wurm",
-        "Frank Woittennek"
-      ],
-      "date": "2026-10-15",
-      "source": "arXiv",
-      "url": "https://arxiv.org/abs/2610.22704",
-      "doi": "",
-      "summaryZh": "论文研究多组对流—反应方程与反应方程分布耦合时的控制设计。作者沿输运过程的共同特征线，将系统化为一个含时滞的演化常微分方程。基于该表示构造逆系统前馈，并讨论相对阶一及原系统耦合结构对设计的影响。为处理不确定性和扰动，方法加入基于变换后系统的预测器跟踪控制以补偿时滞。",
-      "abstractEn": "The paper transforms coupled convection-reaction dynamics along their characteristics into a delayed evolutionary ODE. It develops inversion-based feedforward control and extends it with predictor-based tracking to address delays, disturbances, and uncertainty, focusing on relative-degree-one cases.",
-      "category": "分布参数系统 / 预测器时滞补偿",
-      "field": "工业过程 / 非线性对流—反应输运",
-      "methods": [
-        "特征线变换",
-        "时滞演化 ODE",
-        "逆系统前馈",
-        "相对阶分析",
-        "预测器跟踪控制"
-      ],
-      "contributions": [
-        "将一类分布耦合对流—反应系统变换为时滞 ODE。",
-        "基于变换后的表示构造逆系统前馈控制。",
-        "通过预测器跟踪扩展处理时滞与扰动。"
-      ],
-      "keywords": [
-        "convection-reaction systems",
-        "storage effects",
-        "relative degree one",
-        "method of characteristics",
-        "delayed evolutionary ODE",
-        "inversion-based feedforward",
-        "predictor-based tracking"
-      ],
-      "priority": "中",
-      "priorityReason": "可参考如何将分布输运动力学转化为时滞表示再设计预测器；折叠舵执行器延迟与该类输运过程不同，应用前需要重新核对模型结构。",
-      "evidence": "基于 arXiv 官方摘要",
-      "evidenceNote": "v1 于 2026-10-15 22:17:21 UTC 提交，列入 10 月 19 日新稿，本次首次检得；尚未阅读全文核查可逆条件、预测器实现及闭环性质。",
-      "bucket": "archive"
-    },
-    {
-      "id": "lmi-neural-lipschitz-two-copy-lft-2610-22692",
-      "topicId": "lmi",
-      "title": "Lipschitz Bounds for Neural Networks Using a Two-Copy Linear Fractional Transformation",
-      "authors": [
-        "Felix Biertümpfel",
-        "Bin Hu",
-        "Peter Seiler"
-      ],
-      "date": "2026-10-15",
-      "source": "arXiv",
-      "url": "https://arxiv.org/abs/2610.22692",
-      "doi": "",
-      "summaryZh": "论文用双副本线性分式变换表示神经网络，研究其全局 Lipschitz 常数的上界。作者以包含偏置信息的二次约束描述激活函数，建立 LMI 条件，并通过凸半定规划寻找较小的界。该表示保留网络偏置并允许更丰富的二次约束，在所示算例中降低了保守性。论文还以神经网络控制倒立摆基准展示方法。",
-      "abstractEn": "A two-copy LFT representation retains neural-network biases and supports richer quadratic constraints. The resulting LMI and semidefinite program bound the global Lipschitz constant, with examples showing reduced conservatism and an inverted-pendulum controller benchmark.",
-      "category": "LMI 分析 / 神经网络增益界",
-      "field": "神经网络控制理论 / 倒立摆基准",
-      "methods": [
-        "双副本线性分式变换",
-        "带偏置信息的二次约束",
-        "线性矩阵不等式",
-        "半定规划",
-        "全局 Lipschitz 分析"
-      ],
-      "contributions": [
-        "提出保留网络偏置的双副本 LFT 表示。",
-        "利用更丰富的二次约束建立 Lipschitz 上界的 LMI 优化。",
-        "通过算例与神经网络倒立摆基准检验保守性。"
-      ],
-      "keywords": [
-        "neural-network Lipschitz bounds",
-        "two-copy LFT",
-        "network biases",
-        "biased quadratic constraints",
-        "linear matrix inequalities",
-        "semidefinite programming",
-        "conservatism",
-        "inverted-pendulum control"
-      ],
-      "priority": "中",
-      "priorityReason": "若后续引入神经网络补偿器，其增益界可能为闭环分析提供工具；该文主要计算网络 Lipschitz 上界，并不直接证明折叠舵闭环稳定。",
-      "evidence": "基于 arXiv 官方摘要",
-      "evidenceNote": "v1 于 2026-10-15 22:00:00 UTC 提交，列入 10 月 19 日新稿，本次首次检得；尚未阅读全文核查激活函数假设、网络结构限制及 SDP 规模。",
-      "bucket": "archive"
-    },
-    {
-      "id": "delay-networked-individual-timers-2610-24420",
-      "topicId": "delay",
-      "title": "New Results for Networked Control of Nonlinear Plants Subject to Transmission Delays",
-      "authors": [
-        "Ruchao Su",
-        "Xianwei Li",
-        "Shaoyuan Li"
-      ],
-      "date": "2026-10-17",
-      "source": "arXiv",
-      "url": "https://arxiv.org/abs/2610.24420",
-      "doi": "",
-      "summaryZh": "论文研究传输延迟等网络约束下非线性对象的闭环稳定性。作者对在途或最近更新的信号分别设置计时器，以单独刻画各信号的更新误差。基于计时器耦合储能函数，方法给出最大允许传输间隔 MATI 与最大允许传输延迟 MAD 的条件。在所述假设下，闭环对外扰保持输入到状态稳定性，仿真展示了条件保守性的改善。",
-      "abstractEn": "Individual timers for in-transit or most recently updated signals characterize update errors in nonlinear networked control. Timer-coupled storage functions yield conditions on allowable transmission intervals and delays while preserving input-to-state stability to disturbances; simulations compare conservatism.",
-      "category": "网络化非线性控制 / 传输间隔与时延界",
-      "field": "非线性网络化控制 / 通信传输延迟",
-      "methods": [
-        "逐信号计时器",
-        "更新误差动力学",
-        "计时器耦合储能函数",
-        "MATI/MAD 分析",
-        "输入到状态稳定性"
-      ],
-      "contributions": [
-        "针对各路在途或最新更新信号构造独立计时器。",
-        "利用计时器耦合储能函数改进 MATI 和 MAD 条件。",
-        "保留对外扰的输入到状态稳定性，并提供仿真比较。"
-      ],
-      "keywords": [
-        "transmission delays",
-        "networked nonlinear control",
-        "maximum allowable transmission interval",
-        "maximum allowable delay",
-        "signal-specific timers",
-        "timer-coupled storage functions",
-        "updating errors",
-        "input-to-state stability"
-      ],
-      "priority": "高",
-      "priorityReason": "与你关注的在线控制时效性直接相关，可帮助区分采样或传输间隔与通信延迟，并研究允许时延；用于折叠舵前，仍需核对网络模型和稳定性假设，不能把通信时延界直接当作执行器带宽。",
-      "evidence": "基于 arXiv 官方摘要",
-      "evidenceNote": "v1 于 2026-10-17 03:36:36 UTC 提交，列入 10 月 20 日新稿，本次首次检得；页面标注 IEEE CDC 2026 接收。尚未阅读全文核查计时器动态、网络协议假设及 MATI/MAD 数值。",
-      "bucket": "archive"
-    },
-    {
-      "id": "lmi-perturbed-lqr-pep-2610-29910",
-      "topicId": "lmi",
-      "title": "Worst-Case Finite-Horizon Analysis of Perturbed LQR via Performance Estimation Problem",
-      "authors": [
-        "Anthony Couthures",
-        "Gianluca Bianchin",
-        "Julien M. Hendrickx"
-      ],
-      "date": "2026-10-21",
-      "source": "arXiv",
-      "url": "https://arxiv.org/abs/2610.29910",
-      "doi": "",
-      "summaryZh": "论文研究范数有界 LTI 参数摄动下 LQR 的有限时域最坏性能。作者借助性能估计问题框架和算子插值，将搜索精确表述为带秩约束的半定规划；该秩约束意味着原表述并非普通凸 LMI。在得到秩一解时可重构最坏情形。数值结果揭示最坏瞬态行为会随时域长度改变，并与 IQC 上界及伪谱启发式下界比较。",
-      "abstractEn": "A rank-constrained SDP represents finite-horizon worst-case LQR performance under LTI uncertainty. Rank-one solutions allow reconstruction, while numerical comparisons examine transient behavior and relaxation bounds.",
-      "category": "半定规划方法 / 有限时域最坏性能分析",
-      "field": "鲁棒控制理论 / 参数摄动 LQR",
-      "methods": [
-        "性能估计问题 PEP",
-        "算子插值",
-        "秩约束半定规划",
-        "IQC 松弛",
-        "伪谱启发式"
-      ],
-      "contributions": [
-        "给出有限时域鲁棒性能的带秩 SDP 表述。",
-        "通过序列变量保留最坏情形重构信息。",
-        "比较有限时域瞬态机制与已有界。"
-      ],
-      "keywords": [
-        "perturbed LQR",
-        "finite-horizon robustness",
-        "performance estimation problem",
-        "rank-constrained SDP",
-        "operator interpolation",
-        "transient growth",
-        "integral quadratic constraints"
-      ],
-      "priority": "高",
-      "priorityReason": "与此前最坏情况搜索 demo 直接呼应，可借鉴有限时间性能评估；研究对象是 LQR 分析，不是 H∞ 综合，秩松弛是否紧需单独检验。",
-      "evidence": "基于 arXiv 官方摘要",
-      "evidenceNote": "v1 于 2026-10-21 15:49:58 UTC 提交，10 月 22 日公开列表可见；未阅读全文核查松弛的上下界性质、秩恢复条件及计算规模。",
-      "bucket": "archive"
-    },
-    {
-      "id": "lmi-multirate-robust-architecture-2610-32372",
-      "topicId": "lmi",
-      "title": "A Robust Control Architecture for Multirate Systems and their Interconnections",
-      "authors": [
-        "Julian Berberich"
-      ],
-      "date": "2026-10-23",
-      "source": "arXiv",
-      "url": "https://arxiv.org/abs/2610.32372",
-      "doi": "",
-      "summaryZh": "论文把线性多采样率控制系统建模为具有独立跳变映射和跳变时序的脉冲系统。多时钟依赖 Lyapunov 函数用于处理稳定性、耗散性和鲁棒性分析及设计。作者利用各子系统耗散性质组合分析互联，并将条件转为可检验的 LMI。框架允许满足其采样假设的异步、时变采样，数值算例展示方法。",
-      "abstractEn": "Multi-clock Lyapunov analysis yields LMI conditions for robust multirate control. Dissipativity supports compositional interconnection analysis under asynchronous, time-varying sampling assumptions.",
-      "category": "鲁棒分析与综合 / 多时钟 LMI",
-      "field": "异步多采样率系统 / 互联系统",
-      "methods": [
-        "多跳变脉冲系统",
-        "多时钟 Lyapunov 函数",
-        "耗散性分析",
-        "线性矩阵不等式",
-        "组合式验证"
-      ],
-      "contributions": [
-        "以多跳变脉冲模型描述多采样率闭环。",
-        "构造多时钟依赖 LMI 分析与设计条件。",
-        "用耗散性组合处理多采样率互联。"
-      ],
-      "keywords": [
-        "multirate control",
-        "asynchronous sampling",
-        "time-varying sampling",
-        "impulsive systems",
-        "multi-clock Lyapunov function",
-        "dissipativity",
-        "LMI synthesis"
-      ],
-      "priority": "高",
-      "priorityReason": "贴近传感器、估计器和舵机不同刷新率的实现问题；应核查允许的采样区间，而非假设任意异步均稳定。",
-      "evidence": "基于 arXiv 官方摘要",
-      "evidenceNote": "v1 于 2026-10-23 09:01:06 UTC 提交，10 月 26 日公开；未阅读全文核查 LMI 构造、采样约束和实现复杂度。",
       "bucket": "archive"
     },
     {
@@ -4623,51 +4188,6 @@
       "bucket": "archive"
     },
     {
-      "id": "delay-mechanical-galerkin-backstepping-2610-17272",
-      "topicId": "delay",
-      "title": "Reduced-Order Backstepping Control of Nonlinear Mechanical Systems with Input Delay via Galerkin Projection",
-      "authors": [
-        "Amirhossein Asadi",
-        "Nitin Sharma"
-      ],
-      "date": "2026-10-14",
-      "source": "arXiv",
-      "url": "https://arxiv.org/abs/2610.17272",
-      "doi": "",
-      "summaryZh": "论文研究带输入时滞的非线性机械系统轨迹跟踪问题。作者将延迟执行器通道等价表示为输运偏微分方程，再用 Galerkin 投影构建有限维常微分方程近似。基于这一降阶模型设计反步控制器，并用 Lyapunov 分析证明名义跟踪误差在降阶模型中的一致指数稳定。为避免直接求虚拟控制量的导数，论文还提出命令滤波版本并给出一致最终有界性结论，仿真用于检验方法。",
-      "abstractEn": "The paper studies trajectory tracking for nonlinear mechanical systems with actuator input delay. It represents the delay channel as a transport PDE, projects it onto a finite-dimensional Galerkin model, and designs a backstepping controller with a Lyapunov proof of uniform exponential stability for nominal tracking errors in the reduced model. A command-filtered implementation avoids differentiating virtual controls and carries a uniform ultimate-boundedness result; simulations illustrate the design.",
-      "category": "输入时滞补偿 / 降阶反步控制",
-      "field": "非线性机械系统 / 执行器延迟",
-      "methods": [
-        "输入时滞 PDE 表示",
-        "Galerkin 投影",
-        "降阶模型",
-        "反步控制",
-        "Lyapunov 分析",
-        "命令滤波"
-      ],
-      "contributions": [
-        "将执行器输入时滞表述为输运 PDE，并通过 Galerkin 投影得到有限维延迟通道模型。",
-        "针对降阶机械系统设计反步轨迹跟踪控制器，证明名义跟踪误差的一致指数稳定。",
-        "给出避免虚拟控制导数的命令滤波实现，并证明一致最终有界性。"
-      ],
-      "keywords": [
-        "input delay",
-        "nonlinear mechanical systems",
-        "transport PDE",
-        "Galerkin projection",
-        "reduced-order backstepping",
-        "command filtering",
-        "uniform exponential stability",
-        "trajectory tracking"
-      ],
-      "priority": "高",
-      "priorityReason": "与折叠舵舵轴驱动和执行器延迟建模存在方法交叉，尤其是将延迟通道降阶并纳入控制设计；但论文未验证折叠舵颤振或间隙非线性，迁移前需要重建对象模型。",
-      "evidence": "基于 arXiv 新论文列表摘要",
-      "evidenceNote": "arXiv eess.SY 的 2026-10-14 新论文列表提供标题、作者与摘要；日期按公开列表日记录。论文详情页本次检索暂未载入，尚未阅读全文；稳定性结论仅限摘要所述的降阶名义模型。",
-      "bucket": "archive"
-    },
-    {
       "id": "data-safe-insulin-gp-2611-25962",
       "topicId": "data",
       "title": "Safe Data-Driven Insulin Dosage Decision Based on Physiology-Constrained Gaussian Process Learning",
@@ -4798,96 +4318,6 @@
       "priorityReason": "针对“预测准是否等于控制有效”的关键理论问题，能直接指导控制导向的数据采集与模型评估。",
       "evidence": "摘要",
       "evidenceNote": "基于 arXiv v1 官方摘要与提交历史；v1 于 2026-11-19 00:43 UTC 提交并在 2026-11-20 首次公开，未核验全文。",
-      "bucket": "archive"
-    },
-    {
-      "id": "delay-pde-ode-boundary-distributed-2610-12226",
-      "topicId": "delay",
-      "title": "Stabilization of Unidirectional First-Order PDE-ODE Coupled Systems with Boundary and Distributed Input Delays",
-      "authors": [
-        "Sanguan Zhong",
-        "Jie Qi"
-      ],
-      "date": "2026-10-08",
-      "source": "arXiv",
-      "url": "https://arxiv.org/abs/2610.12226",
-      "doi": "",
-      "summaryZh": "论文研究同时存在边界输入时滞和分布输入时滞的单向一阶双曲 PDE–ODE 耦合系统，模型对应双相对流输运过程。作者设计三组反步变换，结合 Volterra 与 Fredholm 积分算子，把两个空间域和常微分方程状态中的延迟耦合纳入控制器。针对涉及奇异初始条件的高维核方程，论文利用特征线法和逐次逼近证明其适定性，并证明 Fredholm 变换可逆。由此建立了延迟补偿闭环在 L∞ 范数下的指数稳定性，并用线性算例与非线性螺杆挤出模型进行仿真。",
-      "abstractEn": "The paper studies a coupled first-order hyperbolic PDE–ODE system with both boundary and spatially distributed input delays. Three backstepping transformations using Volterra and Fredholm operators lead to kernel equations whose well-posedness is established through characteristics and successive approximation. The authors prove invertibility of the Fredholm transformation and exponential closed-loop stability in the L-infinity norm under a delay-compensating controller, then present linear and screw-extrusion simulations.",
-      "category": "分布输入时滞补偿 / PDE-ODE 耦合系统",
-      "field": "工业输运过程 / 双相对流与螺杆挤出",
-      "methods": [
-        "双曲 PDE–ODE 耦合建模",
-        "反步控制",
-        "Volterra 积分变换",
-        "Fredholm 积分变换",
-        "特征线法",
-        "逐次逼近",
-        "输入时滞补偿"
-      ],
-      "contributions": [
-        "构造兼顾两个空间域及边界、分布输入时滞的三组反步变换。",
-        "证明含奇异初始条件的核方程适定性与 Fredholm 变换可逆性。",
-        "给出延迟补偿闭环的 L∞ 指数稳定性证明及两类仿真。"
-      ],
-      "keywords": [
-        "boundary input delay",
-        "distributed input delay",
-        "PDE-ODE coupled system",
-        "backstepping control",
-        "Fredholm transformation",
-        "Volterra operator",
-        "exponential stability",
-        "screw extrusion"
-      ],
-      "priority": "中",
-      "priorityReason": "若折叠舵后续模型考虑执行器或分布参数结构的延迟，该文的补偿与稳定性证明可供借鉴；当前对象是输运过程，不能直接套用于折叠舵颤振。",
-      "evidence": "基于 arXiv 摘要",
-      "evidenceNote": "新出现的 arXiv 扩展版于 2026-10-08 16:12 UTC 提交；方法与结论依据官方摘要转述，尚未阅读全文核查八个核函数的具体方程、假设及仿真参数。",
-      "bucket": "archive"
-    },
-    {
-      "id": "lmi-local-rls-adaptive-fuzzy-2610-01859",
-      "topicId": "lmi",
-      "title": "A local recursive least squares approach for discrete-time adaptive fuzzy control",
-      "authors": [
-        "Víctor Costa da Silva Campos",
-        "Mariella Maia Quadros"
-      ],
-      "date": "2026-10-01",
-      "source": "arXiv",
-      "url": "https://arxiv.org/abs/2610.01859",
-      "doi": "",
-      "summaryZh": "论文面向以准 LPV/Takagi–Sugeno 形式表示的离散非线性系统，提出局部递推最小二乘在线辨识方法。未知非线性项由常数后件 TS 模糊模型逼近，每条规则只在被激活时更新，并分别保存协方差矩阵，从而降低存储量和不必要的在线计算。作者证明局部自适应误差有界，并针对匹配、扇区有界和范数有界三类未知非线性给出 LMI 控制器综合条件，以保证闭环最终一致有界。平面机械臂、双水箱和 BLDC 电机三个算例用于展示方法。",
-      "abstractEn": "This work develops a membership-weighted local recursive least-squares estimator for discrete-time adaptive fuzzy control of qLPV/Takagi–Sugeno nonlinear systems. Each fuzzy rule maintains its own covariance and is updated only when active, reducing memory and adaptation effort while preserving bounded local estimation errors. LMI synthesis conditions are then derived for matched, sector-bounded, and norm-bounded nonlinear uncertainties to guarantee ultimate uniform boundedness of the closed loop.",
-      "category": "LMI 自适应模糊控制",
-      "field": "非线性系统 / 在线辨识",
-      "methods": [
-        "局部递推最小二乘",
-        "Takagi–Sugeno 模糊模型",
-        "qLPV",
-        "线性矩阵不等式",
-        "自适应控制",
-        "最终一致有界性"
-      ],
-      "contributions": [
-        "提出按模糊规则局部更新的递推最小二乘辨识器，降低在线存储和计算负担。",
-        "证明局部自适应误差有界，并将辨识器与闭环控制综合联系起来。",
-        "针对三类未知非线性建立保证最终一致有界的 LMI 条件。"
-      ],
-      "keywords": [
-        "recursive least squares",
-        "adaptive fuzzy control",
-        "Takagi–Sugeno systems",
-        "qLPV",
-        "linear matrix inequality",
-        "unknown nonlinearities",
-        "ultimate boundedness"
-      ],
-      "priority": "高",
-      "priorityReason": "把在线辨识、非线性不确定性和 LMI 稳定性保证连成完整流程，可作为后续折叠舵参数变化与间隙非线性自适应控制的结构参考。",
-      "evidence": "基于 arXiv 摘要",
-      "evidenceNote": "方法、保证与三个算例依据 arXiv 官方摘要转述；尚未核查具体 LMI 维数、保守性以及对激励条件的全部要求。",
       "bucket": "archive"
     },
     {
@@ -5157,100 +4587,6 @@
       "priorityReason": "在数据驱动正确构造控制中同时推进可扩展性和有限样本认证，与 DARSY 工具形成互补。",
       "evidence": "摘要",
       "evidenceNote": "基于 arXiv v1 官方题录与摘要；v1 于 2026-11-18 提交并在 2026-11-19 官方批次首次公开，未核验全文。",
-      "bucket": "archive"
-    },
-    {
-      "id": "lmi-communication-aware-safe-control-2610-00925",
-      "topicId": "lmi",
-      "title": "Communication-aware Synthesis of Safe Controllers for Discrete-Time Linear Multi-Agent Systems with Distributed k-Hop Observation",
-      "authors": [
-        "Yihan Liu",
-        "Teng Yan",
-        "Meiqi Tian",
-        "Bingzhuo Zhong"
-      ],
-      "date": "2026-10-01",
-      "source": "arXiv",
-      "url": "https://arxiv.org/abs/2610.00925",
-      "doi": "",
-      "summaryZh": "论文研究通信受限的离散线性多智能体系统中，如何同时设计分布式观测器和安全控制器。作者构造 k 跳观测器来重建不可直接获得的远端状态，并推导统一的观测误差界。该误差被显式纳入局部鲁棒安全不变集和两两相对状态约束，使安全证明能够覆盖观测误差对闭环系统的影响。最终通过 LMI 优化联合综合观测器、局部控制器和安全不变集，并以算例验证。",
-      "abstractEn": "The paper addresses safe control of discrete-time linear multi-agent systems with limited communication and distributed k-hop observations. It derives a uniform estimation-error bound and propagates the resulting observer-induced disturbance into robust safe invariant sets and pairwise relative-state constraints. An LMI-based optimization jointly synthesizes distributed observers, local feedback controllers, and the associated safety sets.",
-      "category": "LMI 安全控制与观测器协同设计",
-      "field": "多智能体系统 / 网络化控制",
-      "methods": [
-        "分布式 k 跳观测器",
-        "线性矩阵不等式",
-        "鲁棒安全不变集",
-        "多智能体控制",
-        "观测误差界",
-        "联合综合"
-      ],
-      "contributions": [
-        "构造分布式 k 跳观测器并建立统一的远端状态估计误差界。",
-        "把观测误差纳入鲁棒安全不变集及相对状态安全约束。",
-        "通过 LMI 联合综合观测器、局部控制器和安全集。"
-      ],
-      "keywords": [
-        "communication-aware control",
-        "distributed observer",
-        "k-hop observation",
-        "safe invariant set",
-        "linear matrix inequality",
-        "multi-agent systems",
-        "robust safety"
-      ],
-      "priority": "中",
-      "priorityReason": "观测误差与控制器联合综合的思路有方法价值，但应用场景与当前单个折叠舵颤振控制的距离较远。",
-      "evidence": "基于 arXiv 摘要",
-      "evidenceNote": "摘要依据 arXiv 官方题录与摘要精简转述；安全集构造的具体可行性条件和数值规模仍需阅读全文确认。",
-      "bucket": "archive"
-    },
-    {
-      "id": "lmi-system-strength-scheduling-2609-29412",
-      "topicId": "lmi",
-      "title": "System Strength-Constrained Scheduling with Switchable Grid-Forming and Grid-Following Generation Resources",
-      "authors": [
-        "Jiaxin Wang",
-        "Fei Teng",
-        "Huanhai Xin",
-        "Jing Dai",
-        "Tomislav Capuder",
-        "Ning Zhang"
-      ],
-      "date": "2026-09-24",
-      "source": "arXiv",
-      "url": "https://arxiv.org/abs/2609.29412",
-      "doi": "",
-      "summaryZh": "论文研究逆变器型电源在跟网型与构网型模式可切换时，如何把系统强度要求直接嵌入电力系统调度。原始系统强度约束具有隐式、强非凸以及随模式切换维数变化等困难，作者推导了严格的线性矩阵不等式等价重构，并将问题转化为显式混合整数半定规划。为避免直接求解大规模 MISDP，论文提出可与常规 MILP 求解器兼容的 Rayleigh Cut 方法，在给定容差内维持安全性和最优性。修改后的 IEEE 118 节点系统与江苏实际电网算例用于验证该框架，并分析功率输出、模式选择与系统强度之间的耦合。",
-      "abstractEn": "The paper embeds system-strength requirements directly into scheduling of inverter-based resources whose grid-forming and grid-following modes are switchable. It derives an exact LMI reformulation that resolves the implicit nonconvex constraint and the dimension changes caused by mode switching, yielding a mixed-integer semidefinite program without surrogate-fitting error. A Rayleigh Cut algorithm makes the formulation compatible with standard MILP solvers, and case studies on an IEEE 118-bus variant and a practical Jiangsu system demonstrate the approach.",
-      "category": "LMI 建模与优化",
-      "field": "能源电力 / 逆变器主导电网",
-      "methods": [
-        "线性矩阵不等式",
-        "混合整数半定规划",
-        "Rayleigh Cut",
-        "广义运行短路比",
-        "GFM/GFL 模式切换",
-        "电力系统调度"
-      ],
-      "contributions": [
-        "建立同时考虑逆变器功率输出、GFM/GFL 模式切换与系统强度的统一调度模型。",
-        "给出无近似误差的 LMI 等价重构，将隐式非凸问题转化为 MISDP。",
-        "提出兼容标准 MILP 求解器的 Rayleigh Cut 方法，并在测试系统与实际电网上验证。"
-      ],
-      "keywords": [
-        "linear matrix inequality",
-        "system strength",
-        "inverter-based resources",
-        "grid-forming control",
-        "grid-following control",
-        "mixed-integer semidefinite programming",
-        "Rayleigh Cut"
-      ],
-      "priority": "中",
-      "priorityReason": "它展示了如何把隐式稳定性约束严格转化为 LMI 并嵌入工程优化，方法上值得参考，但应用对象与折叠舵控制距离较远。",
-      "evidence": "基于 arXiv 公开全文",
-      "evidenceNote": "中英文摘要依据 arXiv HTML 全文的摘要、方法贡献与案例说明精简转述；其 LMI 针对电网系统强度和调度，不应直接视为通用控制器综合条件。",
       "bucket": "archive"
     },
     {
@@ -6621,6 +5957,50 @@
       "bucket": "archive"
     },
     {
+      "id": "lmi-attacked-voltage-safety-2610-41910",
+      "topicId": "lmi",
+      "title": "Safety Verification for Voltage Control in Inverter Dominated Radial Distribution Networks under Actuator and Sensor Adversarial Attacks",
+      "authors": [
+        "Georgios Pantazis",
+        "Revi Boelen",
+        "Michelle S. Chong"
+      ],
+      "date": "2026-10-30",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2610.41910",
+      "doi": "",
+      "summaryZh": "论文研究传感器和执行器受攻击时，径向配电网下垂电压控制如何保持安全。作者指出，仅保证控制器状态留在不变集内，不能同时保证受攻击后的无功注入及客户电压满足限值。方法将无功状态约束在预定椭球内，并加入在该椭球上统一成立的物理运行限制，最终把包含条件写成 LMI 可行性问题。基于 CIGRE 的五用户网络仿真展示了方法，保证范围限定于建模允许的扰动与攻击。",
+      "abstractEn": "Voltage-control safety is checked under admissible sensor and actuator attacks. An ellipsoidal state condition is combined with bounds on attacked reactive-power injections and customer voltages, then expressed as LMI feasibility. A five-customer CIGRE-based simulation illustrates the conditional verification framework.",
+      "category": "安全验证 / 椭球不变集与 LMI 包含条件",
+      "field": "能源电力与网络安全 / 逆变器主导径向配电网",
+      "methods": [
+        "下垂电压控制",
+        "椭球不变集",
+        "状态相关攻击建模",
+        "运行约束包含",
+        "LMI 可行性检验"
+      ],
+      "contributions": [
+        "区分控制器状态不变性与受攻击系统实际物理约束。",
+        "建立椭球状态范围内统一满足电压及逆变器容量限制的条件。",
+        "将包含条件转化为 LMI 可行性检验，并在小型配电网仿真验证。"
+      ],
+      "keywords": [
+        "voltage-control safety",
+        "radial distribution networks",
+        "sensor adversarial attacks",
+        "actuator adversarial attacks",
+        "ellipsoidal invariance",
+        "LMI containment",
+        "reactive-power limits"
+      ],
+      "priority": "中",
+      "priorityReason": "适合学习如何把稳定或不变集结论进一步连接到实际物理约束；当前对象为五用户电网仿真，可先关注验证逻辑，后续再评估向其他系统迁移。",
+      "evidence": "基于 arXiv 官方摘要",
+      "evidenceNote": "v1 于 2026-10-30 15:45:40 UTC 提交，列入 11 月 2 日官方新公开列表。未阅读全文，未核查攻击可容许集合、网络模型近似、椭球保守性及 LMI 具体形式；不能理解成对任意攻击均安全。",
+      "bucket": "archive"
+    },
+    {
       "id": "data-koopman-lyapunov-riccati-2610-41141",
       "topicId": "data",
       "title": "Koopman–Lyapunov and Koopman–Riccati Controller Synthesis",
@@ -7069,6 +6449,48 @@
       "bucket": "archive"
     },
     {
+      "id": "lmi-multirate-robust-architecture-2610-32372",
+      "topicId": "lmi",
+      "title": "A Robust Control Architecture for Multirate Systems and their Interconnections",
+      "authors": [
+        "Julian Berberich"
+      ],
+      "date": "2026-10-23",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2610.32372",
+      "doi": "",
+      "summaryZh": "论文把线性多采样率控制系统建模为具有独立跳变映射和跳变时序的脉冲系统。多时钟依赖 Lyapunov 函数用于处理稳定性、耗散性和鲁棒性分析及设计。作者利用各子系统耗散性质组合分析互联，并将条件转为可检验的 LMI。框架允许满足其采样假设的异步、时变采样，数值算例展示方法。",
+      "abstractEn": "Multi-clock Lyapunov analysis yields LMI conditions for robust multirate control. Dissipativity supports compositional interconnection analysis under asynchronous, time-varying sampling assumptions.",
+      "category": "鲁棒分析与综合 / 多时钟 LMI",
+      "field": "异步多采样率系统 / 互联系统",
+      "methods": [
+        "多跳变脉冲系统",
+        "多时钟 Lyapunov 函数",
+        "耗散性分析",
+        "线性矩阵不等式",
+        "组合式验证"
+      ],
+      "contributions": [
+        "以多跳变脉冲模型描述多采样率闭环。",
+        "构造多时钟依赖 LMI 分析与设计条件。",
+        "用耗散性组合处理多采样率互联。"
+      ],
+      "keywords": [
+        "multirate control",
+        "asynchronous sampling",
+        "time-varying sampling",
+        "impulsive systems",
+        "multi-clock Lyapunov function",
+        "dissipativity",
+        "LMI synthesis"
+      ],
+      "priority": "高",
+      "priorityReason": "贴近传感器、估计器和舵机不同刷新率的实现问题；应核查允许的采样区间，而非假设任意异步均稳定。",
+      "evidence": "基于 arXiv 官方摘要",
+      "evidenceNote": "v1 于 2026-10-23 09:01:06 UTC 提交，10 月 26 日公开；未阅读全文核查 LMI 构造、采样约束和实现复杂度。",
+      "bucket": "archive"
+    },
+    {
       "id": "data-wasserstein-fluid-limit-2610-32080",
       "topicId": "data",
       "title": "Continuous-Time Wasserstein Distributionally Robust Control: Limits, Duality, and Stability",
@@ -7110,6 +6532,87 @@
       "priorityReason": "适合研究如何把数据分布置信集转为控制性能误差界；标题中的 stability 不能直接理解为折叠舵闭环渐近稳定证书。",
       "evidence": "基于 arXiv 官方摘要",
       "evidenceNote": "v1 于 2026-10-23 02:32:23 UTC 提交，但首次列入 10 月 26 日公开列表，故属于上次检索之后新出现；未全文核查矩条件、折扣率及极限交换。",
+      "bucket": "archive"
+    },
+    {
+      "id": "delay-exact-controllability-rapid-stabilization-2610-31225",
+      "topicId": "delay",
+      "title": "Exact controllability and rapid stabilization of linear difference delay equations and one-dimensional hyperbolic systems",
+      "authors": [
+        "Yacine Chitour",
+        "Sébastien Fueyo",
+        "Pierre Lissy",
+        "Guilherme Mazanti"
+      ],
+      "date": "2026-10-22",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2610.31225",
+      "doi": "",
+      "summaryZh": "论文研究具有有限个点时滞的线性差分系统。作者补全 Hautus 型频域判据对所有有限 r≥1 的 L^r 精确可控性的必要性证明。该可控性条件还足以支持 L² 中任意指定指数衰减率的状态反馈快速镇定。利用特征线法，结论被推广到可化为差分时滞系统的一维双曲型 PDE。",
+      "abstractEn": "A frequency-domain criterion is shown necessary and sufficient for exact controllability in finite-r L^r spaces. It also supports rapid L² stabilization and extends to one-dimensional hyperbolic systems.",
+      "category": "时滞系统理论 / 精确可控性与快速镇定",
+      "field": "线性差分时滞系统 / 一维双曲型 PDE",
+      "methods": [
+        "Hautus 型频域判据",
+        "Banach 空间演化方程",
+        "对偶性分析",
+        "状态反馈",
+        "特征线法"
+      ],
+      "contributions": [
+        "补全 L^r 精确可控性判据的必要性证明。",
+        "连接精确可控性与 L² 快速镇定。",
+        "将结果推广到一维双曲型系统。"
+      ],
+      "keywords": [
+        "difference delay equations",
+        "pointwise delays",
+        "exact controllability",
+        "Hautus criterion",
+        "rapid stabilization",
+        "hyperbolic PDEs",
+        "Banach-space duality"
+      ],
+      "priority": "中",
+      "priorityReason": "可作为执行器时滞或分布参数系统的理论储备；不是现成折叠舵控制器，任意衰减率也不等于满足实际输入限幅。",
+      "evidence": "基于 arXiv 官方摘要",
+      "evidenceNote": "v1 于 2026-10-22 13:12:03 UTC 提交，10 月 23 日公开列表可见；尚未核查全文中的边界条件、反馈构造与增益限制。",
+      "bucket": "archive"
+    },
+    {
+      "id": "arxiv-2610-31398",
+      "topicId": "delay",
+      "title": "Control, stability, and stabilization of some classes of linear time-delay systems",
+      "authors": [
+        "Guilherme Mazanti"
+      ],
+      "date": "2026-10-22",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2610.31398",
+      "doi": "10.48550/arxiv.2610.31398",
+      "summaryZh": "本专著系统汇集了作者近年来在线性时滞系统控制、稳定性分析与镇定综合方面的研究成果。全书在导论部分对线性时滞系统的核心数学背景与关键科学问题作出系统梳理，随后以相对独立的专题章节展开若干典型线性时滞系统类别的理论分析与控制器设计方法。该文稿适合作者体系性参考线性时滞控制理论脉络，具体定理细节需结合专著各章原文查阅。",
+      "abstractEn": "This monograph consolidates the author's recent advances in the control, stability analysis, and stabilization of selected classes of linear time-delay systems. Following a comprehensive introduction to foundational time-delay concepts, the main text presents largely self-contained chapters detailing theoretical results and stabilization techniques.",
+      "category": "纯理论与方法 / 线性时滞系统专著",
+      "field": "线性时滞系统的稳定性与镇定控制理论",
+      "methods": [
+        "线性时滞系统稳定性理论",
+        "时滞反馈镇定方法",
+        "专题综述架构"
+      ],
+      "contributions": [
+        "系统整合多类线性时滞系统控制与镇定研究体系",
+        "以独立章节形式提供线性时滞理论的系统化参考脉络"
+      ],
+      "keywords": [
+        "线性时滞系统",
+        "稳定性分析",
+        "镇定控制",
+        "专题专著"
+      ],
+      "priority": "P2 重点关注",
+      "priorityReason": "线性时滞系统理论研究者 Guilherme Mazanti 的专题专著汇集，适合体系化查阅。",
+      "evidence": "出版商摘要",
+      "evidenceNote": "基于 arXiv:2610.31398 首次公开摘要核验。",
       "bucket": "archive"
     },
     {
@@ -7197,6 +6700,50 @@
       "priorityReason": "提示后续数据驱动颤振控制应检查训练数据完整性；这是攻击风险分析，不是鲁棒防御控制律。",
       "evidence": "基于 arXiv 官方摘要",
       "evidenceNote": "v1 于 2026-10-22 06:02:54 UTC 提交，10 月 23 日公开列表可见；尚未阅读全文核查先验假设、攻击权限及防御适用范围。",
+      "bucket": "archive"
+    },
+    {
+      "id": "lmi-perturbed-lqr-pep-2610-29910",
+      "topicId": "lmi",
+      "title": "Worst-Case Finite-Horizon Analysis of Perturbed LQR via Performance Estimation Problem",
+      "authors": [
+        "Anthony Couthures",
+        "Gianluca Bianchin",
+        "Julien M. Hendrickx"
+      ],
+      "date": "2026-10-21",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2610.29910",
+      "doi": "",
+      "summaryZh": "论文研究范数有界 LTI 参数摄动下 LQR 的有限时域最坏性能。作者借助性能估计问题框架和算子插值，将搜索精确表述为带秩约束的半定规划；该秩约束意味着原表述并非普通凸 LMI。在得到秩一解时可重构最坏情形。数值结果揭示最坏瞬态行为会随时域长度改变，并与 IQC 上界及伪谱启发式下界比较。",
+      "abstractEn": "A rank-constrained SDP represents finite-horizon worst-case LQR performance under LTI uncertainty. Rank-one solutions allow reconstruction, while numerical comparisons examine transient behavior and relaxation bounds.",
+      "category": "半定规划方法 / 有限时域最坏性能分析",
+      "field": "鲁棒控制理论 / 参数摄动 LQR",
+      "methods": [
+        "性能估计问题 PEP",
+        "算子插值",
+        "秩约束半定规划",
+        "IQC 松弛",
+        "伪谱启发式"
+      ],
+      "contributions": [
+        "给出有限时域鲁棒性能的带秩 SDP 表述。",
+        "通过序列变量保留最坏情形重构信息。",
+        "比较有限时域瞬态机制与已有界。"
+      ],
+      "keywords": [
+        "perturbed LQR",
+        "finite-horizon robustness",
+        "performance estimation problem",
+        "rank-constrained SDP",
+        "operator interpolation",
+        "transient growth",
+        "integral quadratic constraints"
+      ],
+      "priority": "高",
+      "priorityReason": "与此前最坏情况搜索 demo 直接呼应，可借鉴有限时间性能评估；研究对象是 LQR 分析，不是 H∞ 综合，秩松弛是否紧需单独检验。",
+      "evidence": "基于 arXiv 官方摘要",
+      "evidenceNote": "v1 于 2026-10-21 15:49:58 UTC 提交，10 月 22 日公开列表可见；未阅读全文核查松弛的上下界性质、秩恢复条件及计算规模。",
       "bucket": "archive"
     },
     {
@@ -7426,6 +6973,51 @@
       "bucket": "archive"
     },
     {
+      "id": "delay-networked-individual-timers-2610-24420",
+      "topicId": "delay",
+      "title": "New Results for Networked Control of Nonlinear Plants Subject to Transmission Delays",
+      "authors": [
+        "Ruchao Su",
+        "Xianwei Li",
+        "Shaoyuan Li"
+      ],
+      "date": "2026-10-17",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2610.24420",
+      "doi": "",
+      "summaryZh": "论文研究传输延迟等网络约束下非线性对象的闭环稳定性。作者对在途或最近更新的信号分别设置计时器，以单独刻画各信号的更新误差。基于计时器耦合储能函数，方法给出最大允许传输间隔 MATI 与最大允许传输延迟 MAD 的条件。在所述假设下，闭环对外扰保持输入到状态稳定性，仿真展示了条件保守性的改善。",
+      "abstractEn": "Individual timers for in-transit or most recently updated signals characterize update errors in nonlinear networked control. Timer-coupled storage functions yield conditions on allowable transmission intervals and delays while preserving input-to-state stability to disturbances; simulations compare conservatism.",
+      "category": "网络化非线性控制 / 传输间隔与时延界",
+      "field": "非线性网络化控制 / 通信传输延迟",
+      "methods": [
+        "逐信号计时器",
+        "更新误差动力学",
+        "计时器耦合储能函数",
+        "MATI/MAD 分析",
+        "输入到状态稳定性"
+      ],
+      "contributions": [
+        "针对各路在途或最新更新信号构造独立计时器。",
+        "利用计时器耦合储能函数改进 MATI 和 MAD 条件。",
+        "保留对外扰的输入到状态稳定性，并提供仿真比较。"
+      ],
+      "keywords": [
+        "transmission delays",
+        "networked nonlinear control",
+        "maximum allowable transmission interval",
+        "maximum allowable delay",
+        "signal-specific timers",
+        "timer-coupled storage functions",
+        "updating errors",
+        "input-to-state stability"
+      ],
+      "priority": "高",
+      "priorityReason": "与你关注的在线控制时效性直接相关，可帮助区分采样或传输间隔与通信延迟，并研究允许时延；用于折叠舵前，仍需核对网络模型和稳定性假设，不能把通信时延界直接当作执行器带宽。",
+      "evidence": "基于 arXiv 官方摘要",
+      "evidenceNote": "v1 于 2026-10-17 03:36:36 UTC 提交，列入 10 月 20 日新稿，本次首次检得；页面标注 IEEE CDC 2026 接收。尚未阅读全文核查计时器动态、网络协议假设及 MATI/MAD 数值。",
+      "bucket": "archive"
+    },
+    {
       "id": "data-evalues-robustness-margin-certification-2610-23746",
       "topicId": "data",
       "title": "Anytime-Valid Certification of Robustness Margins for Safe Control via E-Values",
@@ -7468,6 +7060,139 @@
       "priorityReason": "可为后续利用在线数据调整模型误差余量提供统计思路；其保证针对离散时间 CBF 风险认证，不能直接替代颤振稳定裕度或 H∞ 性能证明。",
       "evidence": "基于 arXiv 官方摘要",
       "evidenceNote": "v1 于 2026-10-16 16:54:37 UTC 提交，列入 10 月 19 日新稿，本次首次检得；尚未阅读全文核对数据条件、候选选择规则与 α、δ 的概率保证，验证依据为导航仿真。",
+      "bucket": "archive"
+    },
+    {
+      "id": "delay-convection-reaction-predictor-2610-22704",
+      "topicId": "delay",
+      "title": "Control design for a class of nonlinear convection-reaction systems with storage effects and relative degree one",
+      "authors": [
+        "Jens Wurm",
+        "Frank Woittennek"
+      ],
+      "date": "2026-10-15",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2610.22704",
+      "doi": "",
+      "summaryZh": "论文研究多组对流—反应方程与反应方程分布耦合时的控制设计。作者沿输运过程的共同特征线，将系统化为一个含时滞的演化常微分方程。基于该表示构造逆系统前馈，并讨论相对阶一及原系统耦合结构对设计的影响。为处理不确定性和扰动，方法加入基于变换后系统的预测器跟踪控制以补偿时滞。",
+      "abstractEn": "The paper transforms coupled convection-reaction dynamics along their characteristics into a delayed evolutionary ODE. It develops inversion-based feedforward control and extends it with predictor-based tracking to address delays, disturbances, and uncertainty, focusing on relative-degree-one cases.",
+      "category": "分布参数系统 / 预测器时滞补偿",
+      "field": "工业过程 / 非线性对流—反应输运",
+      "methods": [
+        "特征线变换",
+        "时滞演化 ODE",
+        "逆系统前馈",
+        "相对阶分析",
+        "预测器跟踪控制"
+      ],
+      "contributions": [
+        "将一类分布耦合对流—反应系统变换为时滞 ODE。",
+        "基于变换后的表示构造逆系统前馈控制。",
+        "通过预测器跟踪扩展处理时滞与扰动。"
+      ],
+      "keywords": [
+        "convection-reaction systems",
+        "storage effects",
+        "relative degree one",
+        "method of characteristics",
+        "delayed evolutionary ODE",
+        "inversion-based feedforward",
+        "predictor-based tracking"
+      ],
+      "priority": "中",
+      "priorityReason": "可参考如何将分布输运动力学转化为时滞表示再设计预测器；折叠舵执行器延迟与该类输运过程不同，应用前需要重新核对模型结构。",
+      "evidence": "基于 arXiv 官方摘要",
+      "evidenceNote": "v1 于 2026-10-15 22:17:21 UTC 提交，列入 10 月 19 日新稿，本次首次检得；尚未阅读全文核查可逆条件、预测器实现及闭环性质。",
+      "bucket": "archive"
+    },
+    {
+      "id": "lmi-neural-lipschitz-two-copy-lft-2610-22692",
+      "topicId": "lmi",
+      "title": "Lipschitz Bounds for Neural Networks Using a Two-Copy Linear Fractional Transformation",
+      "authors": [
+        "Felix Biertümpfel",
+        "Bin Hu",
+        "Peter Seiler"
+      ],
+      "date": "2026-10-15",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2610.22692",
+      "doi": "",
+      "summaryZh": "论文用双副本线性分式变换表示神经网络，研究其全局 Lipschitz 常数的上界。作者以包含偏置信息的二次约束描述激活函数，建立 LMI 条件，并通过凸半定规划寻找较小的界。该表示保留网络偏置并允许更丰富的二次约束，在所示算例中降低了保守性。论文还以神经网络控制倒立摆基准展示方法。",
+      "abstractEn": "A two-copy LFT representation retains neural-network biases and supports richer quadratic constraints. The resulting LMI and semidefinite program bound the global Lipschitz constant, with examples showing reduced conservatism and an inverted-pendulum controller benchmark.",
+      "category": "LMI 分析 / 神经网络增益界",
+      "field": "神经网络控制理论 / 倒立摆基准",
+      "methods": [
+        "双副本线性分式变换",
+        "带偏置信息的二次约束",
+        "线性矩阵不等式",
+        "半定规划",
+        "全局 Lipschitz 分析"
+      ],
+      "contributions": [
+        "提出保留网络偏置的双副本 LFT 表示。",
+        "利用更丰富的二次约束建立 Lipschitz 上界的 LMI 优化。",
+        "通过算例与神经网络倒立摆基准检验保守性。"
+      ],
+      "keywords": [
+        "neural-network Lipschitz bounds",
+        "two-copy LFT",
+        "network biases",
+        "biased quadratic constraints",
+        "linear matrix inequalities",
+        "semidefinite programming",
+        "conservatism",
+        "inverted-pendulum control"
+      ],
+      "priority": "中",
+      "priorityReason": "若后续引入神经网络补偿器，其增益界可能为闭环分析提供工具；该文主要计算网络 Lipschitz 上界，并不直接证明折叠舵闭环稳定。",
+      "evidence": "基于 arXiv 官方摘要",
+      "evidenceNote": "v1 于 2026-10-15 22:00:00 UTC 提交，列入 10 月 19 日新稿，本次首次检得；尚未阅读全文核查激活函数假设、网络结构限制及 SDP 规模。",
+      "bucket": "archive"
+    },
+    {
+      "id": "delay-mechanical-galerkin-backstepping-2610-17272",
+      "topicId": "delay",
+      "title": "Reduced-Order Backstepping Control of Nonlinear Mechanical Systems with Input Delay via Galerkin Projection",
+      "authors": [
+        "Amirhossein Asadi",
+        "Nitin Sharma"
+      ],
+      "date": "2026-10-14",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2610.17272",
+      "doi": "",
+      "summaryZh": "论文研究带输入时滞的非线性机械系统轨迹跟踪问题。作者将延迟执行器通道等价表示为输运偏微分方程，再用 Galerkin 投影构建有限维常微分方程近似。基于这一降阶模型设计反步控制器，并用 Lyapunov 分析证明名义跟踪误差在降阶模型中的一致指数稳定。为避免直接求虚拟控制量的导数，论文还提出命令滤波版本并给出一致最终有界性结论，仿真用于检验方法。",
+      "abstractEn": "The paper studies trajectory tracking for nonlinear mechanical systems with actuator input delay. It represents the delay channel as a transport PDE, projects it onto a finite-dimensional Galerkin model, and designs a backstepping controller with a Lyapunov proof of uniform exponential stability for nominal tracking errors in the reduced model. A command-filtered implementation avoids differentiating virtual controls and carries a uniform ultimate-boundedness result; simulations illustrate the design.",
+      "category": "输入时滞补偿 / 降阶反步控制",
+      "field": "非线性机械系统 / 执行器延迟",
+      "methods": [
+        "输入时滞 PDE 表示",
+        "Galerkin 投影",
+        "降阶模型",
+        "反步控制",
+        "Lyapunov 分析",
+        "命令滤波"
+      ],
+      "contributions": [
+        "将执行器输入时滞表述为输运 PDE，并通过 Galerkin 投影得到有限维延迟通道模型。",
+        "针对降阶机械系统设计反步轨迹跟踪控制器，证明名义跟踪误差的一致指数稳定。",
+        "给出避免虚拟控制导数的命令滤波实现，并证明一致最终有界性。"
+      ],
+      "keywords": [
+        "input delay",
+        "nonlinear mechanical systems",
+        "transport PDE",
+        "Galerkin projection",
+        "reduced-order backstepping",
+        "command filtering",
+        "uniform exponential stability",
+        "trajectory tracking"
+      ],
+      "priority": "高",
+      "priorityReason": "与折叠舵舵轴驱动和执行器延迟建模存在方法交叉，尤其是将延迟通道降阶并纳入控制设计；但论文未验证折叠舵颤振或间隙非线性，迁移前需要重建对象模型。",
+      "evidence": "基于 arXiv 新论文列表摘要",
+      "evidenceNote": "arXiv eess.SY 的 2026-10-14 新论文列表提供标题、作者与摘要；日期按公开列表日记录。论文详情页本次检索暂未载入，尚未阅读全文；稳定性结论仅限摘要所述的降阶名义模型。",
       "bucket": "archive"
     },
     {
@@ -7608,6 +7333,98 @@
       "priorityReason": "与你关心的在线学习时效性直接相关，可参考如何把参数学习和鲁棒规划联动；摘要未报告具体控制频率，需阅读全文核查耗时、硬件与假设后，再评估是否适合折叠舵颤振的带宽要求。",
       "evidence": "基于 arXiv 官方摘要",
       "evidenceNote": "v1 于 2026-10-14 20:55:10 UTC 提交，列入 10 月 16 日新稿，本次首次检得；尚未阅读全文核查可达集合保证的假设、求解耗时与采样率。机器人和无人机实验不能直接视为折叠舵颤振验证。",
+      "bucket": "archive"
+    },
+    {
+      "id": "lmi-robust-halo-orbit-stationkeeping-2610-12906",
+      "topicId": "lmi",
+      "title": "Robust Halo Orbit Stationkeeping Under Missed Thrust Events and Maneuver Execution Errors",
+      "authors": [
+        "Shaurya Shrivastava",
+        "Kenshiro Oguri"
+      ],
+      "date": "2026-10-09",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2610.12906",
+      "doi": "",
+      "summaryZh": "论文研究航天器轨道保持中漏执行推力机动、机动执行误差和动力学建模误差带来的鲁棒控制问题。作者用 Markov 跳变系统描述推力失效，并将执行与线性化误差表示为有界乘性噪声，推导周期性时变闭环的均方稳定和集合不变条件。随后通过线性矩阵不等式（LMI）综合随失效模式变化的周期反馈控制律，并保证路径约束以概率 1 成立。在地月和土星—土卫二轨道算例的非线性蒙特卡洛仿真中，控制器可应对多次漏执行推力，同时保持路径约束；这些结果尚不能直接外推到折叠舵颤振。",
+      "abstractEn": "This work addresses spacecraft stationkeeping when thrust events can be missed and maneuver execution or linearization is uncertain. It models outages as Markov jumps and residual errors as bounded multiplicative noise, then derives mean-square stability and periodic set-invariance conditions. An LMI-based synthesis produces a mode-dependent periodic feedback law with almost-sure path-constraint guarantees; nonlinear Monte Carlo examples illustrate recovery from repeated missed thrust events.",
+      "category": "鲁棒 LMI 控制综合 / Markov 跳变系统",
+      "field": "航天器轨道保持 / 推力失效容错控制",
+      "methods": [
+        "线性矩阵不等式",
+        "Markov 跳变系统",
+        "周期反馈控制",
+        "均方稳定性",
+        "集合不变性",
+        "乘性噪声",
+        "非线性蒙特卡洛仿真"
+      ],
+      "contributions": [
+        "建立漏执行推力与乘性误差并存的周期性 Markov 跳变闭环模型。",
+        "推导均方稳定、周期集合不变及路径约束条件，并转化为 LMI 控制器综合。",
+        "用多种晕轨道与非线性蒙特卡洛算例检验多次失效后的恢复能力。"
+      ],
+      "keywords": [
+        "linear matrix inequalities",
+        "Markov jump systems",
+        "missed thrust events",
+        "maneuver execution errors",
+        "multiplicative noise",
+        "mean-square stability",
+        "periodic set invariance",
+        "halo orbit stationkeeping"
+      ],
+      "priority": "中",
+      "priorityReason": "其 LMI 容错综合框架可为折叠舵执行器漏动作或间歇失效的鲁棒控制设计提供思路，但轨道周期动力学与颤振模型差异显著，需重新建模和证明。",
+      "evidence": "基于 arXiv 摘要",
+      "evidenceNote": "论文于 2026-10-09 02:55 UTC 提交、在本次检索窗口公开列出；建模、概率约束和仿真结论依据 arXiv 官方摘要转述，尚未阅读全文核查稳定条件与概率 1 保证的具体假设。",
+      "bucket": "archive"
+    },
+    {
+      "id": "delay-pde-ode-boundary-distributed-2610-12226",
+      "topicId": "delay",
+      "title": "Stabilization of Unidirectional First-Order PDE-ODE Coupled Systems with Boundary and Distributed Input Delays",
+      "authors": [
+        "Sanguan Zhong",
+        "Jie Qi"
+      ],
+      "date": "2026-10-08",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2610.12226",
+      "doi": "",
+      "summaryZh": "论文研究同时存在边界输入时滞和分布输入时滞的单向一阶双曲 PDE–ODE 耦合系统，模型对应双相对流输运过程。作者设计三组反步变换，结合 Volterra 与 Fredholm 积分算子，把两个空间域和常微分方程状态中的延迟耦合纳入控制器。针对涉及奇异初始条件的高维核方程，论文利用特征线法和逐次逼近证明其适定性，并证明 Fredholm 变换可逆。由此建立了延迟补偿闭环在 L∞ 范数下的指数稳定性，并用线性算例与非线性螺杆挤出模型进行仿真。",
+      "abstractEn": "The paper studies a coupled first-order hyperbolic PDE–ODE system with both boundary and spatially distributed input delays. Three backstepping transformations using Volterra and Fredholm operators lead to kernel equations whose well-posedness is established through characteristics and successive approximation. The authors prove invertibility of the Fredholm transformation and exponential closed-loop stability in the L-infinity norm under a delay-compensating controller, then present linear and screw-extrusion simulations.",
+      "category": "分布输入时滞补偿 / PDE-ODE 耦合系统",
+      "field": "工业输运过程 / 双相对流与螺杆挤出",
+      "methods": [
+        "双曲 PDE–ODE 耦合建模",
+        "反步控制",
+        "Volterra 积分变换",
+        "Fredholm 积分变换",
+        "特征线法",
+        "逐次逼近",
+        "输入时滞补偿"
+      ],
+      "contributions": [
+        "构造兼顾两个空间域及边界、分布输入时滞的三组反步变换。",
+        "证明含奇异初始条件的核方程适定性与 Fredholm 变换可逆性。",
+        "给出延迟补偿闭环的 L∞ 指数稳定性证明及两类仿真。"
+      ],
+      "keywords": [
+        "boundary input delay",
+        "distributed input delay",
+        "PDE-ODE coupled system",
+        "backstepping control",
+        "Fredholm transformation",
+        "Volterra operator",
+        "exponential stability",
+        "screw extrusion"
+      ],
+      "priority": "中",
+      "priorityReason": "若折叠舵后续模型考虑执行器或分布参数结构的延迟，该文的补偿与稳定性证明可供借鉴；当前对象是输运过程，不能直接套用于折叠舵颤振。",
+      "evidence": "基于 arXiv 摘要",
+      "evidenceNote": "新出现的 arXiv 扩展版于 2026-10-08 16:12 UTC 提交；方法与结论依据官方摘要转述，尚未阅读全文核查八个核函数的具体方程、假设及仿真参数。",
       "bucket": "archive"
     },
     {
@@ -7791,6 +7608,96 @@
       "bucket": "archive"
     },
     {
+      "id": "lmi-local-rls-adaptive-fuzzy-2610-01859",
+      "topicId": "lmi",
+      "title": "A local recursive least squares approach for discrete-time adaptive fuzzy control",
+      "authors": [
+        "Víctor Costa da Silva Campos",
+        "Mariella Maia Quadros"
+      ],
+      "date": "2026-10-01",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2610.01859",
+      "doi": "",
+      "summaryZh": "论文面向以准 LPV/Takagi–Sugeno 形式表示的离散非线性系统，提出局部递推最小二乘在线辨识方法。未知非线性项由常数后件 TS 模糊模型逼近，每条规则只在被激活时更新，并分别保存协方差矩阵，从而降低存储量和不必要的在线计算。作者证明局部自适应误差有界，并针对匹配、扇区有界和范数有界三类未知非线性给出 LMI 控制器综合条件，以保证闭环最终一致有界。平面机械臂、双水箱和 BLDC 电机三个算例用于展示方法。",
+      "abstractEn": "This work develops a membership-weighted local recursive least-squares estimator for discrete-time adaptive fuzzy control of qLPV/Takagi–Sugeno nonlinear systems. Each fuzzy rule maintains its own covariance and is updated only when active, reducing memory and adaptation effort while preserving bounded local estimation errors. LMI synthesis conditions are then derived for matched, sector-bounded, and norm-bounded nonlinear uncertainties to guarantee ultimate uniform boundedness of the closed loop.",
+      "category": "LMI 自适应模糊控制",
+      "field": "非线性系统 / 在线辨识",
+      "methods": [
+        "局部递推最小二乘",
+        "Takagi–Sugeno 模糊模型",
+        "qLPV",
+        "线性矩阵不等式",
+        "自适应控制",
+        "最终一致有界性"
+      ],
+      "contributions": [
+        "提出按模糊规则局部更新的递推最小二乘辨识器，降低在线存储和计算负担。",
+        "证明局部自适应误差有界，并将辨识器与闭环控制综合联系起来。",
+        "针对三类未知非线性建立保证最终一致有界的 LMI 条件。"
+      ],
+      "keywords": [
+        "recursive least squares",
+        "adaptive fuzzy control",
+        "Takagi–Sugeno systems",
+        "qLPV",
+        "linear matrix inequality",
+        "unknown nonlinearities",
+        "ultimate boundedness"
+      ],
+      "priority": "高",
+      "priorityReason": "把在线辨识、非线性不确定性和 LMI 稳定性保证连成完整流程，可作为后续折叠舵参数变化与间隙非线性自适应控制的结构参考。",
+      "evidence": "基于 arXiv 摘要",
+      "evidenceNote": "方法、保证与三个算例依据 arXiv 官方摘要转述；尚未核查具体 LMI 维数、保守性以及对激励条件的全部要求。",
+      "bucket": "archive"
+    },
+    {
+      "id": "lmi-communication-aware-safe-control-2610-00925",
+      "topicId": "lmi",
+      "title": "Communication-aware Synthesis of Safe Controllers for Discrete-Time Linear Multi-Agent Systems with Distributed k-Hop Observation",
+      "authors": [
+        "Yihan Liu",
+        "Teng Yan",
+        "Meiqi Tian",
+        "Bingzhuo Zhong"
+      ],
+      "date": "2026-10-01",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2610.00925",
+      "doi": "",
+      "summaryZh": "论文研究通信受限的离散线性多智能体系统中，如何同时设计分布式观测器和安全控制器。作者构造 k 跳观测器来重建不可直接获得的远端状态，并推导统一的观测误差界。该误差被显式纳入局部鲁棒安全不变集和两两相对状态约束，使安全证明能够覆盖观测误差对闭环系统的影响。最终通过 LMI 优化联合综合观测器、局部控制器和安全不变集，并以算例验证。",
+      "abstractEn": "The paper addresses safe control of discrete-time linear multi-agent systems with limited communication and distributed k-hop observations. It derives a uniform estimation-error bound and propagates the resulting observer-induced disturbance into robust safe invariant sets and pairwise relative-state constraints. An LMI-based optimization jointly synthesizes distributed observers, local feedback controllers, and the associated safety sets.",
+      "category": "LMI 安全控制与观测器协同设计",
+      "field": "多智能体系统 / 网络化控制",
+      "methods": [
+        "分布式 k 跳观测器",
+        "线性矩阵不等式",
+        "鲁棒安全不变集",
+        "多智能体控制",
+        "观测误差界",
+        "联合综合"
+      ],
+      "contributions": [
+        "构造分布式 k 跳观测器并建立统一的远端状态估计误差界。",
+        "把观测误差纳入鲁棒安全不变集及相对状态安全约束。",
+        "通过 LMI 联合综合观测器、局部控制器和安全集。"
+      ],
+      "keywords": [
+        "communication-aware control",
+        "distributed observer",
+        "k-hop observation",
+        "safe invariant set",
+        "linear matrix inequality",
+        "multi-agent systems",
+        "robust safety"
+      ],
+      "priority": "中",
+      "priorityReason": "观测误差与控制器联合综合的思路有方法价值，但应用场景与当前单个折叠舵颤振控制的距离较远。",
+      "evidence": "基于 arXiv 摘要",
+      "evidenceNote": "摘要依据 arXiv 官方题录与摘要精简转述；安全集构造的具体可行性条件和数值规模仍需阅读全文确认。",
+      "bucket": "archive"
+    },
+    {
       "id": "data-minimal-experiments-robust-stabilization-2610-02187",
       "topicId": "data",
       "title": "Minimal Experiments for Robust Stabilization: Information, Spectral Geometry, and Duration",
@@ -7926,6 +7833,92 @@
       "bucket": "archive"
     },
     {
+      "id": "lmi-system-strength-scheduling-2609-29412",
+      "topicId": "lmi",
+      "title": "System Strength-Constrained Scheduling with Switchable Grid-Forming and Grid-Following Generation Resources",
+      "authors": [
+        "Jiaxin Wang",
+        "Fei Teng",
+        "Huanhai Xin",
+        "Jing Dai",
+        "Tomislav Capuder",
+        "Ning Zhang"
+      ],
+      "date": "2026-09-24",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2609.29412",
+      "doi": "",
+      "summaryZh": "论文研究逆变器型电源在跟网型与构网型模式可切换时，如何把系统强度要求直接嵌入电力系统调度。原始系统强度约束具有隐式、强非凸以及随模式切换维数变化等困难，作者推导了严格的线性矩阵不等式等价重构，并将问题转化为显式混合整数半定规划。为避免直接求解大规模 MISDP，论文提出可与常规 MILP 求解器兼容的 Rayleigh Cut 方法，在给定容差内维持安全性和最优性。修改后的 IEEE 118 节点系统与江苏实际电网算例用于验证该框架，并分析功率输出、模式选择与系统强度之间的耦合。",
+      "abstractEn": "The paper embeds system-strength requirements directly into scheduling of inverter-based resources whose grid-forming and grid-following modes are switchable. It derives an exact LMI reformulation that resolves the implicit nonconvex constraint and the dimension changes caused by mode switching, yielding a mixed-integer semidefinite program without surrogate-fitting error. A Rayleigh Cut algorithm makes the formulation compatible with standard MILP solvers, and case studies on an IEEE 118-bus variant and a practical Jiangsu system demonstrate the approach.",
+      "category": "LMI 建模与优化",
+      "field": "能源电力 / 逆变器主导电网",
+      "methods": [
+        "线性矩阵不等式",
+        "混合整数半定规划",
+        "Rayleigh Cut",
+        "广义运行短路比",
+        "GFM/GFL 模式切换",
+        "电力系统调度"
+      ],
+      "contributions": [
+        "建立同时考虑逆变器功率输出、GFM/GFL 模式切换与系统强度的统一调度模型。",
+        "给出无近似误差的 LMI 等价重构，将隐式非凸问题转化为 MISDP。",
+        "提出兼容标准 MILP 求解器的 Rayleigh Cut 方法，并在测试系统与实际电网上验证。"
+      ],
+      "keywords": [
+        "linear matrix inequality",
+        "system strength",
+        "inverter-based resources",
+        "grid-forming control",
+        "grid-following control",
+        "mixed-integer semidefinite programming",
+        "Rayleigh Cut"
+      ],
+      "priority": "中",
+      "priorityReason": "它展示了如何把隐式稳定性约束严格转化为 LMI 并嵌入工程优化，方法上值得参考，但应用对象与折叠舵控制距离较远。",
+      "evidence": "基于 arXiv 公开全文",
+      "evidenceNote": "中英文摘要依据 arXiv HTML 全文的摘要、方法贡献与案例说明精简转述；其 LMI 针对电网系统强度和调度，不应直接视为通用控制器综合条件。",
+      "bucket": "archive"
+    },
+    {
+      "id": "arxiv-2609-22491",
+      "topicId": "delay",
+      "title": "A Candidate Counterexample to a Conjecture on ISS for Time-Delay Systems",
+      "authors": [
+        "Vittorio De Iuliis",
+        "Pierdomenico Pepe"
+      ],
+      "date": "2026-09-18",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2609.22491",
+      "doi": "10.48550/arxiv.2609.22491",
+      "summaryZh": "针对时滞系统输入-状态稳定性（ISS）理论中一项长期受关注的猜想——即“存在满足逐点耗散率（pointwise dissipation rate）的 Lyapunov-Krasovskii 泛函是否足以蕴含时滞系统的输入-状态稳定性”——本文构造并提出了一个反例候选。该反例旨在厘清经典 Halanay 型或积分型耗散条件与逐点耗散条件在无穷维泛函空间中的关键差异，避免时滞系统 ISS 判据在缺少额外紧性或一致有界前提时被过度外推。值得注意的是，作者明确指出该候选反例系在与大语言模型协同推演交互的过程中构思并导出，展现了人机协同形式化反例发现的探索潜力。",
+      "abstractEn": "This short note constructs a candidate counterexample challenging the conjecture that the existence of a Lyapunov-Krasovskii functional satisfying a pointwise dissipation rate is sufficient to establish input-to-state stability (ISS) for time-delay systems. Notably, the candidate counterexample was derived through structured mathematical interactions with large language models.",
+      "category": "纯理论与方法",
+      "field": "时滞系统 Lyapunov-Krasovskii 泛函与 ISS 稳定性基础理论",
+      "methods": [
+        "Lyapunov-Krasovskii 泛函分析",
+        "逐点耗散率反例构造",
+        "人机协同数学猜想检验"
+      ],
+      "contributions": [
+        "针对时滞系统逐点耗散率 LKF 蕴含 ISS 的理论猜想提出具体候选反例",
+        "厘清时滞泛函微分系统 ISS 充分条件中耗散率与上下界估计的精细理论边界"
+      ],
+      "keywords": [
+        "时滞系统",
+        "输入-状态稳定性 (ISS)",
+        "Lyapunov-Krasovskii 泛函",
+        "逐点耗散率",
+        "理论反例"
+      ],
+      "priority": "P2 重点关注",
+      "priorityReason": "聚焦时滞系统 LKF 逐点耗散率与 ISS 充分性经典猜想的理论反例边界，由时滞 ISS 资深学者 Pierdomenico Pepe 合著。",
+      "evidence": "出版商摘要",
+      "evidenceNote": "基于 arXiv:2609.22491 公开摘要核验（本次增补入库）。",
+      "bucket": "archive"
+    },
+    {
       "id": "data-linear-operator-learning-2609-19428",
       "topicId": "data",
       "title": "Demystifying Linear Operator Learning for Control Systems",
@@ -8012,6 +8005,174 @@
       "priorityReason": "直接连接数据驱动方法、神经证书与大规模互联系统的形式化安全保证，理论和可扩展性都值得关注。",
       "evidence": "基于公开摘要",
       "evidenceNote": "中文与英文摘要依据 arXiv 公开摘要精简转述；定理假设、证书构造细节与实验规模需结合全文核验。",
+      "bucket": "archive"
+    },
+    {
+      "id": "hinf-robust-ensemble-filter-outliers-2026",
+      "topicId": "hinf",
+      "title": "Observation quality control using a robust ensemble time-localized H-infinity filter with measurements corrupted by strong outliers",
+      "authors": [
+        "作者信息以原文为准"
+      ],
+      "date": "2026-02-17",
+      "source": "Environmental Research Communications",
+      "url": "https://doi.org/10.1088/2399-6528/ae3ef1",
+      "doi": "",
+      "summaryZh": "论文针对观测数据含强离群点时的高维状态估计问题，提出增强型集合时间局部化 H∞ 滤波器 EnTLHF-R。方法把观测误差估计、动态质量控制与 Huber 损失结合起来，以降低异常观测对滤波稳定性和精度的破坏。Lorenz-96 仿真表明，该方法在高维混沌系统中比未做鲁棒处理的方案更稳定、更准确。研究重点由传统控制器综合转向鲁棒估计，适合关注 H∞ 滤波、数据同化和异常值抑制的方向。",
+      "abstractEn": "The paper proposes EnTLHF-R, a robust ensemble time-localized H-infinity filter for measurements contaminated by strong outliers. Observation-error estimation, dynamic quality control, and a Huber loss are integrated to limit the influence of corrupted data. Experiments with the Lorenz-96 system indicate improved stability and estimation accuracy in a high-dimensional chaotic setting.",
+      "category": "滤波与估计",
+      "field": "环境建模 / 数据同化",
+      "methods": [
+        "H∞ 滤波",
+        "集合估计",
+        "Huber 损失",
+        "异常值抑制",
+        "Lorenz-96"
+      ],
+      "contributions": [
+        "在集合时间局部化 H∞ 滤波中加入动态观测质量控制。",
+        "使用 Huber 损失增强对强离群点的鲁棒性。",
+        "在 Lorenz-96 高维混沌基准上验证稳定性与精度改进。"
+      ],
+      "keywords": [
+        "H-infinity filter",
+        "observation quality control",
+        "outliers",
+        "data assimilation",
+        "robust estimation"
+      ],
+      "priority": "中",
+      "priorityReason": "若研究包含鲁棒状态估计或数据同化，值得优先阅读；纯控制器综合方向可次要关注。",
+      "evidence": "基于出版社摘要",
+      "evidenceNote": "中文与英文内容依据出版社公开摘要做 AI 精简转述；参数设置和对比实验细节需查阅原文。",
+      "bucket": "archive"
+    },
+    {
+      "id": "hinf-cvar-stochastic-2512-18356",
+      "topicId": "hinf",
+      "title": "Robust H-infinity control under stochastic requirements: minimizing conditional value-at-risk instead of worst-case performance",
+      "authors": [
+        "Ervan Kassarian",
+        "Francesco Sanfedino",
+        "Daniel Alazard",
+        "Andrea Marrazza"
+      ],
+      "date": "2025-12-20",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2512.18356",
+      "doi": "",
+      "summaryZh": "论文重新审视 H∞ 控制中“只优化绝对最坏情形”的设计准则。作者认为极少发生的参数组合可能主导传统最坏情形设计，从而造成明显保守性，因此引入条件风险价值 CVaR，把性能分布尾部而非单个最坏点作为优化目标。该方法借助蒙特卡洛采样描述参数随机性，并利用并行计算提高可处理性。卫星算例显示，在容忍极少数极端场景性能适度下降的前提下，控制器的整体性能可以得到改善。",
+      "abstractEn": "The paper replaces the classical worst-case objective in robust H2/H-infinity design with conditional value-at-risk. Monte Carlo samples describe the stochastic distribution of uncertain parameters, allowing the controller to optimize adverse-tail performance rather than a single rare configuration. A satellite example indicates that the approach can reduce conservatism and improve typical performance while accepting limited degradation in exceptional cases.",
+      "category": "纯理论与方法",
+      "field": "风险敏感控制 / 随机优化",
+      "methods": [
+        "H∞ 控制",
+        "CVaR",
+        "蒙特卡洛",
+        "随机鲁棒优化",
+        "风险敏感设计"
+      ],
+      "contributions": [
+        "把 CVaR 引入 H∞ 鲁棒控制目标，建立最坏情形与概率尾部风险之间的中间选择。",
+        "用蒙特卡洛样本和并行计算支持随机需求下的控制器优化。",
+        "在卫星基准上展示降低传统最坏情形设计保守性的潜力。"
+      ],
+      "keywords": [
+        "conditional value-at-risk",
+        "stochastic requirements",
+        "robust control",
+        "Monte Carlo",
+        "conservatism"
+      ],
+      "priority": "高",
+      "priorityReason": "代表 H∞ 性能指标从绝对最坏点向概率风险度量扩展的理论趋势。",
+      "evidence": "基于公开摘要",
+      "evidenceNote": "当前内容依据 arXiv 公开摘要整理；数学细节与优化收敛性质需以全文为准。",
+      "bucket": "archive"
+    },
+    {
+      "id": "arxiv-2511-15480",
+      "topicId": "hinf",
+      "title": "Worst-case search in constrained uncertainty space for robust H-infinity synthesis",
+      "authors": [
+        "Ervan Kassarian",
+        "Francesco Sanfedino",
+        "Daniel Alazard",
+        "Andrea Marrazza"
+      ],
+      "date": "2025-11-19",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2511.15480",
+      "doi": "10.48550/arxiv.2511.15480",
+      "summaryZh": "传统线性 H∞/H2 鲁棒分析与综合工具通常假设不确定参数在给定盒式区间内相互独立变化，难以应对工程中受非线性耦合约束限制的参数不确定空间。针对该难题，作者基于 upper-C1 函数理论改造序列二次规划（SQP）算法，用于求解带有非线性参数耦合约束的最坏情况 H∞ 范数搜索及最坏情况稳定性判定这一非光滑约束优化问题。论文严格证明了在 upper-C1 函数类下任一次梯度均可提供下降方向且局部极小满足 KKT 条件、SQP 聚点收敛至 KKT 点，并据此结合主动配置法完成鲁棒控制器综合。卫星鲁棒控制应用算例验证了该方法在大规模耦合不确定性综合中的可扩展性与保守性削减效果。",
+      "abstractEn": "Extending linear H-infinity and H2 robustness tools beyond independent box-bounded parameters, this paper adapts sequential quadratic programming (SQP) using upper-C1 function theory to perform worst-case H-infinity norm and stability searches over nonlinearly coupled parameter spaces. The authors prove KKT convergence of the adapted nonsmooth SQP scheme and integrate it with an active-configurations synthesis framework demonstrated on robust satellite control.",
+      "category": "纯理论与方法",
+      "field": "耦合约束不确定空间下的鲁棒 H∞ 分析与航天器控制综合",
+      "methods": [
+        "upper-C1 非光滑约束优化",
+        "改进序列二次规划 (SQP) 最坏情况搜索",
+        "主动配置鲁棒 H∞ 综合"
+      ],
+      "contributions": [
+        "将最坏情况 H∞ 范数与稳定性搜索拓展至带非线性耦合约束的参数不确定空间",
+        "利用 upper-C1 理论严格证明改进 SQP 搜索的次梯度下降性与 KKT 聚点收敛性",
+        "在卫星鲁棒姿态/结构控制算例中验证耦合不确定性鲁棒综合的可扩展性"
+      ],
+      "keywords": [
+        "H∞ 综合",
+        "最坏情况分析",
+        "约束不确定空间",
+        "upper-C1 非光滑优化",
+        "SQP 算法",
+        "卫星鲁棒控制"
+      ],
+      "priority": "P1 核心必读",
+      "priorityReason": "直击耦合约束不确定性下非光滑最坏情况 H∞ 范数搜索与鲁棒综合难题，兼顾 KKT 理论收敛证明与航天器工程验证。",
+      "evidence": "出版商摘要",
+      "evidenceNote": "基于 arXiv:2511.15480 公开摘要核验（本次增补入库）。",
+      "bucket": "archive"
+    },
+    {
+      "id": "hinf-worst-case-constrained-2511-15480",
+      "topicId": "hinf",
+      "title": "Robust H-infinity control and worst-case search in constrained parametric space",
+      "authors": [
+        "Ervan Kassarian",
+        "Francesco Sanfedino",
+        "Daniel Alazard",
+        "Andrea Marrazza"
+      ],
+      "date": "2025-11-19",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2511.15480",
+      "doi": "",
+      "summaryZh": "这篇论文关注参数之间存在耦合约束时的 H∞ 鲁棒控制。传统工具通常把不确定参数视为可独立变化，但真实工程模型常只允许参数落在受约束的可行域内。作者把最坏情形搜索表述为受约束的非光滑优化，先用蒙特卡洛或粒子群进行全局探索，再用序列二次规划寻找局部 KKT 点，并将发现的最坏配置迭代加入控制器综合的活动集合。卫星柔性附件算例包含 43 个不确定参数，结果显示该流程能以较少的活动配置找到稀有最坏工况。",
+      "abstractEn": "This work extends robust H-infinity analysis and synthesis to uncertain plants whose parameters are coupled by feasibility constraints. It combines Monte Carlo or particle-swarm exploration with sequential quadratic programming for local worst-case refinement, then iteratively adds critical configurations to an active multi-model controller design. A flexible-satellite benchmark demonstrates scalability to many uncertain parameters and states, while the method does not claim a formal guarantee of global optimality.",
+      "category": "纯理论与方法",
+      "field": "不确定系统 / 鲁棒优化",
+      "methods": [
+        "H∞ 综合",
+        "最坏情形搜索",
+        "粒子群",
+        "SQP",
+        "多模型优化"
+      ],
+      "contributions": [
+        "把带耦合约束的参数空间纳入 H∞ 最坏情形搜索，而非沿用独立区间假设。",
+        "组合全局探索与局部 SQP，并论证标准光滑优化算法处理该类非光滑问题的合理性。",
+        "将最坏工况搜索与活动集合式多模型控制器综合连成闭环。"
+      ],
+      "keywords": [
+        "robust H-infinity control",
+        "constrained uncertainty",
+        "worst-case search",
+        "upper-C1 functions",
+        "active set"
+      ],
+      "priority": "高",
+      "priorityReason": "属于 H∞ 方法论层面的直接推进，适合研究不确定参数耦合与非光滑综合。",
+      "evidence": "基于公开全文",
+      "evidenceNote": "中文与英文摘要均为基于 arXiv 公开内容的 AI 精简转述，并非原文逐字翻译。",
       "bucket": "archive"
     }
   ]

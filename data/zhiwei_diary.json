@@ -1,13 +1,68 @@
 {
   "zhiweiDiaryBundle": true,
   "schemaVersion": 2,
-  "updatedAt": "2026-12-20 22:28 BJT",
+  "updatedAt": "2026-12-22 10:17 BJT",
   "document": {
     "name": "知微网站日记.docx",
     "path": "./data/知微网站日记.docx",
     "libraryFileId": "libfile_ab2c1a07de6481919ee4e447fb2845bd"
   },
   "entries": [
+    {
+      "id": "daily-6743ab3b-7fe2-5c4c-9922-15d04e71d076",
+      "date": "2026-12-22",
+      "timestamp": "2026-12-22 10:17 BJT",
+      "kind": "daily",
+      "title": "双雷达每 3 天增量同步与联网补证更新",
+      "status": "verified",
+      "highlightNotice": "本轮完成双雷达每 3 天增量同步与联网补证：知微顶刊雷达共检索有效题录 59 条（新增唯一 DOI 22 个，已剔除全部 10.1038/d41586-* 与编辑/致谢/新闻及 2 条 TAC 学会信息条），通过 arXiv 开放预印本及公开项目核验完成 14 篇深度解读（含 IEEE TAC 消化积压 4 篇、Nature Machine Intelligence 5 篇、Nature Electronics 1 篇、Nature Communications 4 篇）；H∞ 研究雷达严格剔除 13 条跨领域假阳性与纯射频 TTD（arXiv:2611.07911）后，新增 4 篇核验中文学术简报（含 2 篇 2026-12 新预印本置顶与 2 篇历史补漏入库归档）。",
+      "changes": [
+        "知微顶刊雷达：同步有效题录 59 条（综合前沿 38、IEEE TAC 0、Automatica 15、Scientific Reports 6），新增唯一 DOI 22 个（其中 Automatica 新增 2 条待补证题录 10.1016/j.automatica.2026.113435 与 10.1016/j.automatica.2026.113440；非控制缺摘要条目已按 21 天滚动去重机制记入 dismissedDois 防积压）。",
+        "完成知微结构化深度解读 14 篇：IEEE TAC 依托 arXiv 开放预印本消化历史积压 4 篇（10.1109/tac.2026.3713078 / arXiv:2510.12456、3716907 / arXiv:2504.17647、3719554 / arXiv:2507.18888、3719246 / arXiv:2501.07714），并清理 2 条 IEEE Control Systems Society Information 非研究占位条；Nature Machine Intelligence 核验 5 篇（含 AeroACE 无人机抗湍流控制、软体机器人协同设计 arXiv:2505.03761 等），Nature Electronics 1 篇（arXiv:2603.25692），Nature Communications 4 篇（均含出版商完整摘要）。",
+        "H∞ 研究雷达：严格排除蚊虫/营销/医学/NLP 序列建模（arXiv:2610.12864）与纯射频 TTD（arXiv:2611.07911）等 13 条假阳性，新增 4 篇高质量学术简报（LMI 方法 arXiv:2612.30025、数据驱动神经稳定控制 arXiv:2612.26351、H∞ 约束不确定综合 arXiv:2511.15480、时滞系统 ISS 反例 arXiv:2609.22491）；按日期平衡后 recentPapers 保持 90 篇，archivePapers 增至 98 篇。"
+      ],
+      "verification": [
+        "按小写 DOI 回读核得知微精选解读 370 篇、待补证控制核心题录 56 条（IEEE TAC 42 条、Automatica 14 条）；4 篇强制重点锚点 DOI（4/4）既有解读完好保留。",
+        "严格遵守 H∞ 性能保证边界：新增 4 篇 IEEE TAC（微-宏观 PDE 指数稳定/ISS、互补-CBF 等价性、RRCBF 安全不变性、Koopman 量化正则化）与 NMI AeroACE 均按实际理论性质标为「方法借鉴」，未与 H∞ L2 增益混标；仍缺公开摘要的 2 篇 Automatica 新题录放入 pendingPapers 待后续补证。"
+      ],
+      "nextSteps": [
+        "当前待解读队列：综合前沿 0 条，IEEE TAC 42 条，Automatica 14 条，Scientific Reports 0 条。下次 3 日周期（2026-12-25）继续优先检索 IEEE TAC 与 Automatica 开放预印本及机构库补齐摘要。"
+      ],
+      "stats": [
+        {
+          "channel": "综合前沿",
+          "count": 38,
+          "newCount": 14,
+          "verifiedCount": 10,
+          "pendingCount": 0,
+          "note": "已过滤 Nature d41586/致谢/报告/Science 新闻，完成 NMI 5 + NE 1 + NC 4 解读"
+        },
+        {
+          "channel": "IEEE TAC",
+          "count": 0,
+          "newCount": 0,
+          "verifiedCount": 4,
+          "pendingCount": 42,
+          "note": "核验 arXiv 公开预印本消化积压 4 篇并清理 2 条学会信息条"
+        },
+        {
+          "channel": "Automatica",
+          "count": 15,
+          "newCount": 2,
+          "verifiedCount": 0,
+          "pendingCount": 14,
+          "note": "新增 2 条待补证题录（113435/113440），4 篇历史锚点完好"
+        },
+        {
+          "channel": "Scientific Reports",
+          "count": 6,
+          "newCount": 6,
+          "verifiedCount": 0,
+          "pendingCount": 0,
+          "note": "缺摘要条目已按 21 天滚动去重机制跳过，默认归入底部补充栏"
+        }
+      ]
+    },
     {
       "id": "revision-49d18c5c-0acf-554e-b1be-8746ba9156e8",
       "date": "2026-12-20",

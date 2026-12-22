@@ -1,7 +1,7 @@
 {
   "zhiweiStaticBundle": true,
   "schemaVersion": 2,
-  "checkedThrough": "2026-12-20 22:27 BJT",
+  "checkedThrough": "2026-12-22 10:17 BJT",
   "catalog": {
     "journals": [
       {
@@ -142,6 +142,360 @@
     ]
   },
   "digests": [
+    {
+      "doi": "10.1038/s41467-026-80420-z",
+      "journalId": "ncomms",
+      "journal": "Nature Communications",
+      "track": "general",
+      "titleZh": "全球森林生长恢复力同步性的气候与分类群驱动机制",
+      "title": "Climate and taxonomic drivers of global forest growth resilience synchrony",
+      "authors": [
+        "Jitang Li",
+        "Antonio Gazol",
+        "Josep Peñuelas",
+        "Xiaoping Wang",
+        "Yuyang Xie",
+        "Jan Tumajer",
+        "Zhenhong Hu",
+        "J. Julio Camarero"
+      ],
+      "date": "2026-12-21",
+      "datePrecision": "day",
+      "mergeNote": "",
+      "url": "https://doi.org/10.1038/s41467-026-80420-z",
+      "sources": [
+        "https://doi.org/10.1038/s41467-026-80420-z"
+      ],
+      "abstract": "Abstract Forest growth components, especially growth resilience and its synchrony, are important predictors of future forest productivity and carbon storage potential under climate warming, as they reflect how trees cope with and recover from climate stressors. However, the global spatiotemporal dynamics and main drivers of resilience synchrony remain unclear. To address this question, we analyze 2,233 global tree-ring records and evaluate potential drivers, including functional and hydraulic traits, stand features (age and density), growth variability, climate synchrony, and taxonomic and geographic factors. Resilience synchrony is 28.6% higher in arid than humid regions (0.464 ± 0.007 vs. 0.361 ± 0.004) and 55.1% higher among angiosperms than gymnosperms (weighted means of 0.028 and 0.018, respectively, p < 0.05). Since the 1950s, resilience synchrony increased in arid regions, particularly across North America and Asia (0.002 yr −1 ). Growth and climate variability contribute greatly to resilience synchrony. Higher resilience synchrony in xeric angiosperm forests may reflect synchronized responses to climate extremes, such as hotter droughts driven by elevated evaporative demand, whereas changes in gymnosperm resilience synchrony depend more on precipitation. Under future warming and aridification, increasing resilience synchrony may enhance spatially coherent growth responses to climate stress, with potential implications for forest productivity and carbon uptake.",
+      "relationTag": "前沿速览",
+      "relationRationale": "全球生态碳汇前沿，基于 2,233 条全球树轮记录揭示干旱区与被子植物森林生长恢复力同步性显著偏高且 1950 年代以来呈上升趋势。",
+      "tags": [
+        "森林生长恢复力",
+        "空间同步性",
+        "树轮记录",
+        "气候干旱胁迫"
+      ],
+      "summary": "森林生长恢复力及其空间同步性关乎气候变暖下的区域碳汇稳定性。研究团队分析全球 2,233 条树轮记录并评估水力性状、林分特征与气候同步性等驱动因子，发现干旱区恢复力同步性较湿润区高 28.6%、被子植物较裸子植物高 55.1%，且 1950 年代以来北美与亚洲干旱区呈每年 0.002 的增强趋势，表明暖干化正加剧森林对热旱极值的空间连贯脆弱响应。",
+      "problem": "全球尺度森林生长恢复力空间同步性的长期时空演化格局及其受气候与物种水力性状调控的主导驱动机制尚不明晰。",
+      "method": "整合全球 2,233 条树轮样本序列，综合评估功能与水力性状、林龄密度、生长变率、气候同步性及分类地理因子的贡献。",
+      "finding": "干旱区同步性较湿润区高 28.6%（0.464 vs 0.361），被子植物高出裸子植物 55.1%，1950s 后北美和亚洲干旱区同步性以 0.002 yr⁻¹ 上升。",
+      "prospect": "【推断】有助于提升陆地碳循环模型对大规模热旱事件诱发森林碳汇同步衰退风险的预警分辨率。",
+      "evidenceLimit": "基于 Nature Communications 出版商公开摘要核验；南半球热带雨林无明显年轮区域的代表性仍受 tree-ring 数据源约束。",
+      "evidenceSource": "基于出版商公开摘要",
+      "controlTech": null,
+      "relevance": "none",
+      "isAnchor": false,
+      "curated": true
+    },
+    {
+      "doi": "10.1038/s41467-026-80615-4",
+      "journalId": "ncomms",
+      "journal": "Nature Communications",
+      "track": "general",
+      "titleZh": "粒径一致化观测揭示全球大气微塑料排放量远低于既往估值",
+      "title": "Reduced global atmospheric microplastic emissions from size-harmonized observations",
+      "authors": [
+        "Ian Hough",
+        "Hélène Angot",
+        "Ruth Price",
+        "Nela Dobiasova",
+        "Théo Segur",
+        "Erfan Jahangir",
+        "Lucas Bastien",
+        "Yanxu Zhang",
+        "Didier Voisin",
+        "Jeroen E. Sonke"
+      ],
+      "date": "2026-12-21",
+      "datePrecision": "day",
+      "mergeNote": "",
+      "url": "https://doi.org/10.1038/s41467-026-80615-4",
+      "sources": [
+        "https://doi.org/10.1038/s41467-026-80615-4"
+      ],
+      "abstract": "Abstract High-fidelity models are essential to constrain the role of the atmosphere in the global cycle of microplastics, including emissions, atmospheric transport, and deposition. Inconsistencies in the representation of microplastics’ particle size distribution has blocked progress in the ability to understand the atmospheric lifecycle of microplastics. Observations report microplastic number concentrations and deposition across varying size ranges, while models simulate discrete and often small size ranges. As a result, data comparisons generally fail to account for mismatches in particle size distributions. In this study, we address these challenges using a top-down framework by size-harmonizing observational and modeled data and integrating observed particle size distributions in microplastic emissions. Our results reveal global atmospheric microplastic emissions of 14.5 (7.4-30.9) Gg yr −1 over the 0.1-100 µm particle size range, a 22-fold reduction compared to previous global GEOS-Chem estimates due to physically consistent comparisons between observations and the model. Land emissions (10.5 [5.4-19.4] Gg yr −1 ) are higher than oceanic emissions (4.0 [2.0-11.5] Gg yr −1 ), but both are lower than prior top-down estimates. This work bridges the gap between top-down and bottom-up microplastic emissions estimates, converging on substantially lower microplastic emissions from both oceans and land.",
+      "relationTag": "前沿速览",
+      "relationRationale": "环境科学前沿研究，通过消除观测与大气传输模型间的粒径分布失配，将全球 0.1–100 µm 大气微塑料年排放修正降至 14.5 Gg yr⁻¹（降幅达 22 倍）。",
+      "tags": [
+        "微塑料循环",
+        "粒径分布一致化",
+        "自上而下反演",
+        "GEOS-Chem"
+      ],
+      "summary": "既往观测与大气传输模型在微塑料粒径分布区间上的不匹配长期扭曲了全球微塑料排放估值。研究团队构建了一致化观测与模拟粒径分布的自上而下反演框架，得出 0.1–100 µm 粒径范围全球大气微塑料排放为 14.5（7.4–30.9）Gg yr⁻¹，较此前 GEOS-Chem 估值大幅下降 22 倍（陆地 10.5 Gg yr⁻¹ 高于海洋 4.0 Gg yr⁻¹），使自上而下与自下而上清单实现收敛。",
+      "problem": "实测浓度与大气模式离散模拟间的微塑料粒径分布失配，导致全球大气微塑料排放反演存在严重高估偏差。",
+      "method": "建立基于观测粒径分布整合与模式-观测粒径区间一致化对齐的自上而下（top-down）大气排放反演框架。",
+      "finding": "0.1–100 µm 全球大气微塑料年排放为 14.5 Gg yr⁻¹（陆源 10.5、海源 4.0），较以往 GEOS-Chem 估值降低 22 倍并弥合两类估算方法鸿沟。",
+      "prospect": "【推断】为修正全球塑料污染治理清单与跨圈层微塑料传输沉降模型提供了更可靠的物理通量基准。",
+      "evidenceLimit": "基于 Nature Communications 出版商公开摘要核验；反演仍受限于极细粒径（<0.1 µm）野外观测稀疏性及采样站点空间覆盖度。",
+      "evidenceSource": "基于出版商公开摘要",
+      "controlTech": null,
+      "relevance": "none",
+      "isAnchor": false,
+      "curated": true
+    },
+    {
+      "doi": "10.1038/s41467-026-80888-9",
+      "journalId": "ncomms",
+      "journal": "Nature Communications",
+      "track": "general",
+      "titleZh": "提前一年尺度可技能预测前所未有的极端高温事件发生概率",
+      "title": "Predicting unprecedented hot temperature extreme occurrences up to a year in advance",
+      "authors": [
+        "P. De Luca",
+        "J. C. Acosta Navarro",
+        "E. M. Fischer",
+        "M. G. Donat"
+      ],
+      "date": "2026-12-21",
+      "datePrecision": "day",
+      "mergeNote": "",
+      "url": "https://doi.org/10.1038/s41467-026-80888-9",
+      "sources": [
+        "https://doi.org/10.1038/s41467-026-80888-9"
+      ],
+      "abstract": "Abstract Unprecedented hot temperature extremes (UTEx) severely stress human and natural systems by exceeding historical climate ranges and regionally even breaching potential adaptability limits, making reliable predictions crucial. Using initialised decadal hindcasts and historical forcing simulations from the Coupled Model Intercomparison Project Phase 6, we explore to what extent UTEx can be predicted on interannual time scales. We find that the occurrence of UTEx in the following year can be skilfully predicted in some predominantly tropical regions using initialised climate predictions, while historical climate simulations show little skill. This suggests that to predict the annual occurrences of UTEx, correctly capturing the phase of climate variability is key. UTEx in these regions occur predominantly during El Niño years, grounding the prediction of such extremes in tropical Pacific predictability. Our findings establish the feasibility of predicting annual occurrences of unprecedented climate extremes, providing a foundation for future early warning systems.",
+      "relationTag": "前沿速览",
+      "relationRationale": "地球气候系统可预报性前沿，依托 CMIP6 初始化年代际回报证实热带主导区域极端高温年际发生可依托热带太平洋 ENSO 相位提前一年技能预测。",
+      "tags": [
+        "极端高温",
+        "年际气候预测",
+        "厄尔尼诺相位",
+        "CMIP6"
+      ],
+      "summary": "突破历史气候极值的极端高温事件（UTEx）严重威胁生态与社会安全。作者利用 CMIP6 初始化年代际回报与历史强迫模拟对比评估年际尺度的 UTEx 可预报性，发现初始化预测在部分热带主导区域对次年 UTEx 具有显著预测技巧，而未初始化的历史模拟几乎无技巧。研究表明热带区域 UTEx 多发于厄尔尼诺年份，准确捕捉热带太平洋气候变率相位是构建年际极端高温预警系统的核心物理基础。",
+      "problem": "超出历史极值范围的前所未有极端高温事件能否在年际时间尺度上被有效提前预测及其物理可预报性来源。",
+      "method": "对比分析 CMIP6 初始化年代际回报（initialised decadal hindcasts）与非初始化历史强迫模拟对次年 UTEx 发生概率的预测技巧。",
+      "finding": "初始化气候预测在部分热带主导区域可提前一年有效预测 UTEx，主因在于准确捕捉了热带太平洋厄尔尼诺主导的气候变率相位。",
+      "prospect": "【推断】为热带及关联区域电网负荷尖峰预警、农业防灾与公共卫生应急资源跨年调度提供了气候科学支撑。",
+      "evidenceLimit": "基于 Nature Communications 出版商公开摘要核验；中高纬非热带区域年际预测技巧及跨气候模式集合离散度仍存局限。",
+      "evidenceSource": "基于出版商公开摘要",
+      "controlTech": null,
+      "relevance": "none",
+      "isAnchor": false,
+      "curated": true
+    },
+    {
+      "doi": "10.1038/s41467-026-79436-2",
+      "journalId": "ncomms",
+      "journal": "Nature Communications",
+      "track": "general",
+      "titleZh": "穿戴式机械外指体感反馈神经表征的形成与可塑性机制",
+      "title": "Developing a sensory representation of an artificial body part",
+      "authors": [
+        "Lucy Dowdall",
+        "Maria Molina-Sanchez",
+        "Giulia Dominijanni",
+        "Edmund da Silva",
+        "Viktorija Pavalkyte",
+        "Ema Jugovic",
+        "Matteo Bianchi",
+        "Fumiya Iida",
+        "Dani Clode",
+        "Tamar R. Makin"
+      ],
+      "date": "2026-12-21",
+      "datePrecision": "day",
+      "mergeNote": "",
+      "url": "https://doi.org/10.1038/s41467-026-79436-2",
+      "sources": [
+        "https://doi.org/10.1038/s41467-026-79436-2"
+      ],
+      "abstract": "Abstract Somatosensory feedback is crucial for motor control, yet artificial limbs are thought to lack such feedback. We investigated whether indirect feedback from a wearable motor augmentation device (a robotic extra digit) can inform the somatosensory system to support a distinct artificial limb representation. We first assessed whether participants can perceive somatosensory information through the device. Participants could discriminate haptic properties across spatial and temporal dimensions, demonstrating versatile, intuitive interpretation of indirect somatosensory signals. Using fMRI, we next studied the emergence of the extra digit’s neural representation. Representational similarity analysis revealed a distinct, topographically-organised representation of the robotic digit. Following seven days of training to use the device, this representation refined to become more similar to the biological fingers, converging with experiential somatosensory integration of the extra digit. By probing the boundaries of brain plasticity through adaptation to an artificial limb, we have demonstrated the malleability of our sensory body representation. Understanding this seamless integration across the brain and body is crucial for our future relationship with technology.",
+      "relationTag": "交叉启发",
+      "relationRationale": "证实穿戴式机器人外指的间接触觉反馈可在七天训练内诱导大脑皮层形成类似生物手指的拓扑体感表征，对人机共融闭环触觉反馈控制器设计具直接交叉启发。",
+      "tags": [
+        "人机协同",
+        "穿戴式机器人",
+        "体感反馈",
+        "神经可塑性"
+      ],
+      "summary": "针对人造假肢与穿戴增强装置长期缺乏原生体感反馈以支撑运动控制的难题，研究团队围绕穿戴式机械外指开展触觉辨别测试与 fMRI 表征相似性分析。实验显示受试者可通过装置直观分辨时空触觉特征，且大脑在经历七天使用训练后演化出独立、具拓扑组织结构并逐步趋近生物手指的机械外指神经表征，证实人脑体感身体图式对人工运动附件具高度可塑性。",
+      "problem": "穿戴式运动增强机械装置所提供的间接机械触觉反馈能否被大脑体感系统解析并形成类似生物肢体的独立神经表征。",
+      "method": "结合穿戴式机械外指空间-时间触觉辨别实验、七天纵向使用训练与功能磁共振成像（fMRI）表征相似性分析（RSA）。",
+      "finding": "受试者能直观解析装置传递的时空触觉信号；训练七天后机械外指在皮层形成独立拓扑神经表征并向生物手指表征特征收敛。",
+      "prospect": "【推断】为外骨骼与灵巧机械手设计低入侵性间接力/触觉反馈闭环律以降低操作者认知负荷提供了神经科学依据。",
+      "evidenceLimit": "基于 Nature Communications 出版商公开摘要核验；具体受试者样本量及长期脱敏后表征保持时长需参照正文实验细节。",
+      "evidenceSource": "基于出版商公开摘要",
+      "controlTech": null,
+      "relevance": "inspiration",
+      "isAnchor": false,
+      "curated": true
+    },
+    {
+      "doi": "10.1038/s41928-026-01741-x",
+      "journalId": "nelectronics",
+      "journal": "Nature Electronics",
+      "track": "general",
+      "titleZh": "突破概率可信人工智能“熵墙”的统一内存计算框架",
+      "title": "A unified memory framework to break the entropy wall in probabilistic trustworthy artificial intelligence",
+      "authors": [
+        "Xueji Zhao",
+        "Likai Pei",
+        "Jianbo Liu",
+        "Kai Ni",
+        "Ningyuan Cao"
+      ],
+      "date": "2026-12-21",
+      "datePrecision": "day",
+      "mergeNote": "通过联网核验公开预印本 arXiv:2603.25692 完成结构化解读",
+      "url": "https://doi.org/10.1038/s41928-026-01741-x",
+      "sources": [
+        "https://doi.org/10.1038/s41928-026-01741-x",
+        "https://arxiv.org/abs/2603.25692"
+      ],
+      "abstract": "Trustworthy artificial intelligence increasingly relies on probabilistic computation to achieve robustness, interpretability, security and privacy. In practical systems, such workloads interleave deterministic data access with repeated stochastic sampling across models, data paths and system functions, shifting performance bottlenecks from arithmetic units to memory systems that must deliver both data and randomness. Here we present a unified data-access perspective in which deterministic access is treated as a limiting case of stochastic sampling, enabling both modes to be analyzed within a common framework. This view reveals that increasing stochastic demand reduces effective data-access efficiency and can drive systems into entropy-limited operation. Based on this insight, we define memory-level evaluation criteria, including unified operation, distribution programmability, efficiency, robustness to hardware non-idealities and parallel compatibility. Using these criteria, we analyze limitations of conventional architectures and examine emerging probabilistic compute-in-memory approaches that integrate sampling with memory access, outlining pathways toward scalable hardware for trustworthy AI.",
+      "relationTag": "前沿速览",
+      "relationRationale": "集成电路与可信 AI 硬件前沿，揭示概率计算中随机采样与确定性访存交织引发的“熵墙”瓶颈，提出面向概率存内计算（p-CIM）的统一内存架构准则。",
+      "tags": [
+        "概率计算",
+        "可信 AI 硬件",
+        "熵墙",
+        "存内计算"
+      ],
+      "summary": "不确定性量化、安全隐私保护等可信 AI 负载高度依赖确定性数据访问与高频随机采样交替执行，使硬件瓶颈从算术单元迁移至需同时供给数据与随机性的内存系统。作者提出将确定性访存视为随机采样极限特例的统一数据访问视角，揭示随机需求攀升引发的“熵墙”限速机理，并定义五项内存级评价准则以系统评估融合采样的概率存内计算（p-CIM）硬件路径。",
+      "problem": "概率可信 AI 负载频繁交织确定性访存与随机采样，导致传统存算架构在随机熵供给上遭遇显著“熵墙”效率瓶颈。",
+      "method": "建立将确定性访存统一为随机采样特例的理论视角，提出统一操作、分布可编程性、能效、非理想鲁棒性与并行兼容性五项架构准则分析 p-CIM 路径。",
+      "finding": "阐明了随机采样需求增长压低有效数据访问效率并迫使系统进入熵受限状态的机制，给出面向可扩展可信 AI 硬件的概率存内计算设计准则。",
+      "prospect": "【推断】为边缘端不确定性感知推理芯片及嵌入式安全控制硬件协同设计随机采样-访存融合架构提供理论指针。",
+      "evidenceLimit": "基于 Nature Electronics 题录及公开预印本 arXiv:2603.25692 完整摘要核验；具体器件流片良率与工艺角漂移实测边界依完整实验章节而定。",
+      "evidenceSource": "基于 arXiv 公开预印本摘要 (arXiv:2603.25692)",
+      "controlTech": null,
+      "relevance": "none",
+      "isAnchor": false,
+      "curated": true
+    },
+    {
+      "doi": "10.1038/s42256-026-01361-2",
+      "journalId": "nmi",
+      "journal": "Nature Machine Intelligence",
+      "track": "general",
+      "titleZh": "可微自由能面：基于生成式深度学习直接观测稀有事件的变分方法",
+      "title": "Differentiable free-energy surface as a variational approach to directly observing rare events using generative deep learning models",
+      "authors": [
+        "Shuo-Hui Li",
+        "Chen Chen",
+        "Yao-Wen Zhang",
+        "Ding Pan"
+      ],
+      "date": "2026-12-21",
+      "datePrecision": "day",
+      "mergeNote": "通过联网核验公开预印本 arXiv:2604.09769 完成结构化解读",
+      "url": "https://doi.org/10.1038/s42256-026-01361-2",
+      "sources": [
+        "https://doi.org/10.1038/s42256-026-01361-2",
+        "https://arxiv.org/abs/2604.09769"
+      ],
+      "abstract": "Rare events are central to the evolution of complex many-body systems, characterized as key transitional configurations on the free energy surface (FES). Conventional methods require adequate sampling of rare event transitions to obtain the FES, which is computationally very demanding. Here we introduce the variational free energy surface (VaFES), a dataset-free framework that directly models FESs using tractable-density generative models. Rare events can then be immediately identified from the FES with their configurations generated directly via one-shot sampling of generative models. By extending a coarse-grained collective variable (CV) into its reversible equivalent, VaFES constructs a latent space of intermediate representation in which the CVs explicitly occupy a subset of dimensions. This latent-space construction preserves the physical interpretability and transparent controllability of the CVs by design, while accommodating arbitrary CV formulations. The reversibility makes the system energy exactly accessible, enabling variational optimization of the FES without pre-generated simulation data. A single optimization yields a continuous, differentiable FES together with one-shot generation of rare-event configurations. Our method can reproduce the exact analytical solution for the bistable dimer potential and identify a chignolin native folded state in close alignment with the experimental NMR structure. Our approach thus establishes a scalable, systematic framework for advancing the study of complex statistical systems.",
+      "relationTag": "前沿速览",
+      "relationRationale": "统计物理与生成式深度学习交叉前沿，提出无需预采样数据集的可微变分自由能面框架 VaFES 以单次优化实现稀有过渡构型直接采样。",
+      "tags": [
+        "自由能面",
+        "稀有事件",
+        "生成式深度学习",
+        "变分优化"
+      ],
+      "summary": "复杂多体系统稀有过渡事件的传统采样往往代价高昂。本文提出无数据集变分自由能面框架 VaFES，将粗粒化集合变量（CV）拓展为可逆等价表示并构建潜空间，使 CV 显式占据子维度从而精确获取系统能量以开展自由能面变分优化。单次优化即可同步获得连续可微自由能面及稀有事件构型的一步生成，在双稳二聚体解析解与 chignolin 天然折叠态（吻合 NMR 实验结构）上得到验证。",
+      "problem": "复杂多体系统稀有事件过渡态极难充分采样，导致自由能面（FES）构建高度依赖昂贵预仿真轨迹且缺乏直接生成能力。",
+      "method": "构造保留集合变量物理可解释性的可逆潜空间并结合密度可追踪生成模型，实现无需预生成仿真数据的自由能面变分直接优化（VaFES）。",
+      "finding": "单次变分优化即可输出可微自由能面与一步生成的稀有过渡构型，准确复现双稳二聚体解析解及与实验 NMR 结构一致的 chignolin 折叠态。",
+      "prospect": "【推断】有望加速分子构象转变、材料相变及复杂统计力学系统稀有失效事件的无数据高效探索。",
+      "evidenceLimit": "基于 Nature Machine Intelligence 题录及公开预印本 arXiv:2604.09769 完整摘要核验；在超高维生物大分子显式溶剂体系的扩展性尚待进一步测试。",
+      "evidenceSource": "基于 arXiv 公开预印本摘要 (arXiv:2604.09769)",
+      "controlTech": null,
+      "relevance": "none",
+      "isAnchor": false,
+      "curated": true
+    },
+    {
+      "doi": "10.1038/s42256-026-01342-5",
+      "journalId": "nmi",
+      "journal": "Nature Machine Intelligence",
+      "track": "general",
+      "titleZh": "流体智能：计算流体力学中 AI 基础模型的前瞻展望",
+      "title": "A forward look on AI foundation models in computational fluid dynamics",
+      "authors": [
+        "Neil Ashton",
+        "Johannes Brandstetter",
+        "Siddhartha Mishra"
+      ],
+      "date": "2026-12-21",
+      "datePrecision": "day",
+      "mergeNote": "通过联网核验公开预印本 arXiv:2511.20455 完成结构化解读",
+      "url": "https://doi.org/10.1038/s42256-026-01342-5",
+      "sources": [
+        "https://doi.org/10.1038/s42256-026-01342-5",
+        "https://arxiv.org/abs/2511.20455"
+      ],
+      "abstract": "Driven by the advancement of GPUs and AI, the field of Computational Fluid Dynamics (CFD) is undergoing significant transformations. This paper bridges the gap between the machine learning and CFD communities by deconstructing industrial-scale CFD simulations into their core components. Our main contribution is to propose the first scaling law that incorporates CFD inputs for both data generation and model training to outline the unique challenges of developing and deploying these next-generation AI models for complex fluid dynamics problems. Using our new scaling law, we establish quantitative estimates for the large-scale limit, distinguishing between regimes where the cost of data generation is the dominant factor in total compute versus where the cost of model training prevails. We conclude that the incorporation of high-fidelity transient data provides the optimum route to a foundation model. We constrain our theory with concrete numbers, providing the first public estimates on the computational cost and time to build a foundation model for CFD.",
+      "relationTag": "交叉启发",
+      "relationRationale": "首次建立耦合 CFD 仿真数据生成成本与模型训练成本的尺度律并指出高保真瞬态流体数据的关键价值，对非定常气动代理建模与颤振边界快速评估具交叉启发。",
+      "tags": [
+        "计算流体力学",
+        "AI 基础模型",
+        "尺度律",
+        "瞬态流体数据"
+      ],
+      "summary": "针对工业级计算流体力学（CFD）与机器学习基础模型衔接过程中的资源配比与数据瓶颈，作者将大规模 CFD 流程拆解为核心组件，首次提出同时纳入 CFD 数据生成与神经网络训练成本的联合尺度律。基于该尺度律对大尺度极限进行定量估算，论文区分了数据生成主导与模型训练主导两类算力体制，并论证引入高保真瞬态流场数据是构建通用 CFD 基础模型的最优路径。",
+      "problem": "如何量化评估工业尺度 CFD AI 基础模型在物理仿真数据生成与模型训练之间的算力分配规律与时间成本极限。",
+      "method": "解构工业级 CFD 仿真链路，推导融合 CFD 输入参数、数据生成代价与模型训练开销的联合尺度律（scaling law）并代入具体算力约束估算。",
+      "finding": "给出了构建工业级 CFD 基础模型的首次公开算力与时间定量估算，明确高保真瞬态流场数据较稳态数据对基础模型泛化具备更高性价比。",
+      "prospect": "【推断】为航空气动弹性非定常流场降阶代理模型的预训练数据规划与计算预算评估提供了量化标尺。",
+      "evidenceLimit": "基于 Nature Machine Intelligence 题录及公开预印本 arXiv:2511.20455 完整摘要核验；算力估测依赖既定求解器与硬件基线假设。",
+      "evidenceSource": "基于 arXiv 公开预印本摘要 (arXiv:2511.20455)",
+      "controlTech": null,
+      "relevance": "inspiration",
+      "isAnchor": false,
+      "curated": true
+    },
+    {
+      "doi": "10.1038/s42256-026-01337-2",
+      "journalId": "nmi",
+      "journal": "Nature Machine Intelligence",
+      "track": "general",
+      "titleZh": "面向实时量子纠错的自协同并行神经网络解码",
+      "title": "Learning parallel decoding for real-time quantum error correction",
+      "authors": [
+        "Kai Zhang",
+        "Zhengzhong Yi",
+        "Shaojun Guo",
+        "Linghang Kong",
+        "Situ Wang",
+        "Xiaoyu Zhan",
+        "Tan He",
+        "Weiping Lin",
+        "Tao Jiang",
+        "Dongxin Gao"
+      ],
+      "date": "2026-12-21",
+      "datePrecision": "day",
+      "mergeNote": "通过联网核验公开预印本 arXiv:2601.09921 完成结构化解读",
+      "url": "https://doi.org/10.1038/s42256-026-01337-2",
+      "sources": [
+        "https://doi.org/10.1038/s42256-026-01337-2",
+        "https://arxiv.org/abs/2601.09921"
+      ],
+      "abstract": "Fast, reliable decoders are pivotal components for enabling fault-tolerant quantum computation (FTQC). Neural network decoders like AlphaQubit have demonstrated potential, achieving higher accuracy than traditional human-designed decoding algorithms. However, existing implementations of neural network decoders lack the parallelism required to decode the syndrome stream generated by a superconducting logical qubit in real time. Moreover, integrating AlphaQubit with sliding window-based parallel decoding schemes presents non-trivial challenges: AlphaQubit is trained solely to output a single bit corresponding to the global logical correction for an entire memory experiment, rather than local physical corrections that can be easily integrated. We address this issue by training a recurrent, transformer-based neural network specifically tailored for parallel window decoding. While it still outputs a single bit, we derive training labels from a consistent set of local corrections and train on various types of decoding windows simultaneously. This approach enables the network to self-coordinate across neighboring windows, facilitating high-accuracy parallel decoding of arbitrarily long memory experiments. As a result, we overcome the throughput bottleneck that previously precluded the use of AlphaQubit-type decoders in FTQC. Our work presents the first scalable, neural-network-based parallel decoding framework that simultaneously achieves SOTA accuracy and the stringent throughput required for real-time quantum error correction. Using an end-to-end experimental workflow, we benchmark our decoder on the Zuchongzhi 3.2 superconducting quantum processor on surface codes with distances up to 7, demonstrating its superior accuracy. Moreover, we demonstrate that, using our approach, a single TPU v6e is capable of decoding surface codes with distances up to 25 within 1us per decoding round.",
+      "relationTag": "交叉启发",
+      "relationRationale": "通过局部一致性标签与多窗口联合训练实现滑动窗口神经网络解码器的无中心自协同并行推理，突破微秒级实时反馈瓶颈，对高维实时状态估计/并行滚动时域控制架构具交叉启发。",
+      "tags": [
+        "量子纠错",
+        "并行滑动窗口解码",
+        "Transformer 解码器",
+        "微秒级实时控制"
+      ],
+      "summary": "高精度神经网络量子纠错解码器因串行推理及与滑动窗口并行方案接口不匹配，长期难以满足超导量子比特微秒级实时吞吐需求。研究团队提出面向并行滑动窗口的循环 Transformer 解码网络，利用一致性局部修正衍生标签对多种窗口并发训练，使相邻窗口无需显式局部拼接即可实现自协同，在祖冲之 3.2 号上取得领先精度并在单颗 TPU v6e 上实现码距至 25 表面码每轮 1 微秒内解码。",
+      "problem": "AlphaQubit 类序列神经网络解码器虽精度领先但缺乏并行度，且全局单比特输出难以直接融入实时量子纠错并行滑动窗口流程。",
+      "method": "构建循环 Transformer 并行窗口解码架构，从一致局部物理修正中提取监督标签并对多类型解码窗口同步训练，实现相邻窗口自协同并行推理。",
+      "finding": "在祖冲之 3.2 号超导量子处理器码距至 7 的表面码端到端基准中实现最优精度，且在单颗 TPU v6e 上可于 1 µs/轮内完成码距至 25 的实时解码。",
+      "prospect": "【推断】其跨滑动窗口自协同并行训练思路可启发长时域滑动窗口状态估计器与分布式实时反馈滤波器的并行加速设计。",
+      "evidenceLimit": "基于 Nature Machine Intelligence 题录及公开预印本 arXiv:2601.09921 完整摘要核验；跨不同量子硬件噪声模型与更大码距的泛化待续验。",
+      "evidenceSource": "基于 arXiv 公开预印本摘要 (arXiv:2601.09921)",
+      "controlTech": null,
+      "relevance": "inspiration",
+      "isAnchor": false,
+      "curated": true
+    },
     {
       "doi": "10.1038/s41598-026-85005-w",
       "journalId": "srep",
@@ -593,6 +947,101 @@
         "verification": "变分不等式算子理论收敛速率证明",
         "readingTip": "重点关注算子外推项如何在分布式邻域跟踪误差存在时维持几何收敛率"
       },
+      "relevance": "bridge",
+      "isAnchor": false,
+      "curated": true
+    },
+    {
+      "doi": "10.1038/s42256-026-01357-y",
+      "journalId": "nmi",
+      "journal": "Nature Machine Intelligence",
+      "track": "general",
+      "titleZh": "通过整体协同设计实现柔顺且高效的软体机器人",
+      "title": "Soft yet effective robots via holistic co-design",
+      "authors": [
+        "Maximilian Stölzle",
+        "Niccolò Pagliarani",
+        "Francesco Stella",
+        "Josie Hughes",
+        "Cecilia Laschi",
+        "Daniela Rus",
+        "Matteo Cianchetti",
+        "Cosimo Della Santina",
+        "Gioele Zardini"
+      ],
+      "date": "2026-12-16",
+      "datePrecision": "day",
+      "mergeNote": "通过联网核验公开预印本 arXiv:2505.03761 完成结构化解读",
+      "url": "https://doi.org/10.1038/s42256-026-01357-y",
+      "sources": [
+        "https://doi.org/10.1038/s42256-026-01357-y",
+        "https://arxiv.org/abs/2505.03761"
+      ],
+      "abstract": "Soft robots promise inherent safety via their material compliance for seamless interactions with humans or delicate environments. Despite progress, the field struggles to balance task-specific performance with broader factors like durability and manufacturability--a difficulty that we find is compounded by traditional sequential design processes with their lack of feedback loops. In this perspective, we review emerging co-design approaches that simultaneously optimize the soft robot's body and brain, enabling the discovery of unconventional designs highly tailored to the given tasks. Their adoption is limited by narrow objectives, gaps between simulated and real performance, and computational cost. To address these challenges, we propose a holistic co-design framework that incorporates a broader range of design values, integrates real-world prototyping to refine evaluations, and boosts efficiency through surrogate metrics and model-based control strategies. Finally, we outline research priorities in design priors and metrics, AI-assisted evaluation, and balancing computational refinement with physical testing and safety with performance.",
+      "relationTag": "方法借鉴",
+      "relationRationale": "提出将本体形态与基于模型的控制策略同步优化的软体机器人整体协同设计框架，强调闭环实机反馈修正仿实差距，对控制-结构一体化综合（如气动弹性/柔性体协同优化）具直接思路借鉴。",
+      "tags": [
+        "软体机器人",
+        "本体-控制协同设计",
+        "基于模型控制",
+        "仿实迁移"
+      ],
+      "summary": "传统顺序式“先本体后控制”设计缺乏反馈闭环，使软体机器人难以在任务性能与耐久性、可制造性之间取得平衡。这篇展望论文系统评述了同时优化机器人本体与控制策略的协同设计方法，针对单一仿真目标、仿实性能差距与高算力开销三大瓶颈，提出了融合多元工程指标、实机原型迭代评估及基于代理指标与模型控制加速的整体协同设计框架。",
+      "problem": "传统无反馈顺序设计与单一仿真指标协同设计均难以兼顾软体机器人的多维工程可行性、真实物理表现及计算成本。",
+      "method": "系统梳理软体机器人“身体-大脑”协同优化范式，提出集成宽谱设计价值、实机原型回环校核与基于模型控制/代理评价加速的整体协同框架。",
+      "finding": "阐明了制约软体机器人协同设计落地的关键瓶颈，并凝练出设计先验与评价指标、AI 辅助评估及仿真精修与物理测试平衡三大未来优先方向。",
+      "prospect": "【推断】其本体构型与模型控制器联合闭环优化范式可直接迁移至自适应柔性翼面或气动伺服弹性结构-控制一体化设计。",
+      "evidenceLimit": "基于 Nature Machine Intelligence 题录及公开预印本 arXiv:2505.03761 完整摘要核验；本文属综述展望（Perspective），具体算法收益需依特定协同平台实例评估。",
+      "evidenceSource": "基于 arXiv 公开预印本摘要 (arXiv:2505.03761)",
+      "controlTech": null,
+      "relevance": "bridge",
+      "isAnchor": false,
+      "curated": true
+    },
+    {
+      "doi": "10.1038/s42256-026-01348-z",
+      "journalId": "nmi",
+      "journal": "Nature Machine Intelligence",
+      "track": "general",
+      "titleZh": "AeroACE：基于时序力门控编码与专家字典网络的强湍流无人机飞行控制",
+      "title": "AeroACE achieves UAV control with temporal force-gated encoding and an expert dictionary network",
+      "authors": [
+        "Jundong Zhou",
+        "Jiachen Yuan",
+        "Wenxiang Shi",
+        "Zhaoyu Zeng",
+        "Chenqi Yan",
+        "Junhan He",
+        "Chengming Liu",
+        "Qinying Gu",
+        "Guang-Zhong Yang",
+        "Xinbing Wang"
+      ],
+      "date": "2026-12-16",
+      "datePrecision": "day",
+      "mergeNote": "通过联网检索作者公开项目主页及研究简报完成核验",
+      "url": "https://doi.org/10.1038/s42256-026-01348-z",
+      "sources": [
+        "https://doi.org/10.1038/s42256-026-01348-z",
+        "https://www.nature.com/articles/s42256-026-01348-z"
+      ],
+      "abstract": "AeroACE addresses quadrotor unmanned aerial vehicle (UAV) flight control under complex, rapidly varying, and turbulent wind disturbances by combining temporal force-gated encoding (a Factorized/Force-Gated Recurrent Unit, FGRU) to process historical state-control sequences and isolate external aerodynamic forces with an expert dictionary network that retrieves and weights stored environment embeddings in real time. Evaluations across simulations and real-world UAV flights report over 40% reduction in average trajectory tracking error under turbulent wind compared to traditional and baseline learning-based controllers.",
+      "relationTag": "方法借鉴",
+      "relationRationale": "面向强湍流变风场下的四旋翼无人机轨迹跟踪控制，结合时序力门控编码与专家字典在线环境嵌入检索实现气动扰动快速自适应，对飞行器鲁棒抗扰控制具直接架构借鉴价值（属数据驱动自适应而非 H∞ L2 增益综合）。",
+      "tags": [
+        "无人机控制",
+        "时序力门控编码",
+        "专家字典网络",
+        "强湍流抗扰"
+      ],
+      "summary": "针对复杂剧变强湍流风场下四旋翼无人机动力学易受未建模气动外力冲击的飞行控制难题，研究团队提出 AeroACE 学习控制框架。该方法通过力门控循环编码单元（FGRU）对历史状态-控制序列进行时序编码以解耦外部气动力特征，并联合专家字典网络实时匹配与加权环境气动嵌入，在仿真与真实飞行中显著削减了湍流风场轨迹跟踪误差（据公开报道降幅超 40%）。",
+      "problem": "传统控制器与常规学习策略在剧烈时变湍流风场中难以及时感知并补偿非平稳气动外力，导致无人机轨迹跟踪精度急剧退化。",
+      "method": "设计时序力门控循环编码（FGRU）提取状态-控制时序中的外力响应特征，并利用可检索的专家字典网络动态组合预训练环境嵌入参数。",
+      "finding": "在多工况湍流风场仿真及真机飞行测试中，相比传统与基线学习控制方法显著降低了平均轨迹跟踪误差（公开报道降幅超过 40%）。",
+      "prospect": "【推断】可与名义鲁棒内环（如 H∞/SMC 姿态控制）结合，用于强阵风环境下多旋翼与轻质飞行器的在线气动外力前馈补偿。",
+      "evidenceLimit": "基于 Nature Machine Intelligence 题录与作者公开项目主页及学术报道核验；完整出版商全文消融实验细节与理论稳定边界以期刊正式全文为准。",
+      "evidenceSource": "基于作者公开项目主页与题录元数据",
+      "controlTech": null,
       "relevance": "bridge",
       "isAnchor": false,
       "curated": true
@@ -2021,6 +2470,193 @@
         "verification": "仿真比较与实验室测试。",
         "readingTip": "先分清仿真量化指标与硬件实际检查项。"
       },
+      "isAnchor": false,
+      "curated": true
+    },
+    {
+      "doi": "10.1109/tac.2026.3719246",
+      "journalId": "tac",
+      "journal": "IEEE TAC",
+      "track": "control",
+      "titleZh": "有限带宽下的 Koopman 算子：量化对非线性系统数据驱动线性预测与控制的影响",
+      "title": "Koopman Meets Limited Bandwidth: Effect of Quantization on Data-Driven Linear Prediction and Control of Nonlinear Systems",
+      "authors": [
+        "Shahab Ataei",
+        "Dipankar Maity",
+        "Debdipta Goswami"
+      ],
+      "date": "2026-12-01",
+      "datePrecision": "day",
+      "mergeNote": "通过联网核验公开预印本 arXiv:2501.07714 完成积压补证",
+      "url": "https://doi.org/10.1109/tac.2026.3719246",
+      "sources": [
+        "https://doi.org/10.1109/tac.2026.3719246",
+        "https://arxiv.org/abs/2501.07714"
+      ],
+      "abstract": "Koopman-based lifted linear identification have been widely used for data-driven prediction and model predictive control (MPC) of nonlinear systems. It has found applications in flow-control, soft robotics, and unmanned aerial vehicles (UAV). For autonomous systems, this system identification method works by embedding the nonlinear system in a higher-dimensional linear space and computing a finite-dimensional approximation of the corresponding Koopman operator with the Extended Dynamic Mode Decomposition (EDMD) algorithm. EDMD is a data-driven algorithm that estimates an approximate linear system by lifting the state data-snapshots via nonlinear dictionary functions. For control systems, EDMD is further modified to utilize both state and control data-snapshots to estimate a lifted linear predictor with control input. This article investigates how the estimation process is affected when the data is quantized. Specifically, we examine the fundamental connection between estimates of the linear predictor matrices obtained from unquantized data and those from quantized data via modified EDMD. Furthermore, using the law of large numbers, we demonstrate that, under a large data regime, the quantized estimate can be considered a regularized version of the unquantized estimate. We also explore the relationship between the two estimates in the finite data regime. We further analyze the effect of nonlinear lifting functions on this regularization due to quantization. The theory is validated through repeated numerical experiments conducted on several control systems. The effect of quantization on the MPC performance is also demonstrated.",
+      "relationTag": "方法借鉴",
+      "relationRationale": "揭示数据量化在修正 EDMD Koopman 辨识中充当隐式正则化项的理论机理，并分析有限样本与 MPC 闭环效应，对带宽受限网络化数据驱动鲁棒控制具直接方法启发。",
+      "tags": [
+        "Koopman 算子",
+        "数据量化",
+        "修正 EDMD",
+        "数据驱动 MPC"
+      ],
+      "summary": "针对有限通信带宽导致状态与控制快照必须经受量化采集的非线性系统数据驱动控制场景，本文系统剖析了数据量化对基于修正扩展动态模态分解（EDMD）的 Koopman 提升线性预测器及模型预测控制（MPC）的影响。作者借助大数定律证明在大样本极限下量化估计等价于无量化估计的正则化版本，进而刻画有限样本界与非线性提升函数对量化正则化效应的调制规律，并通过多类非线性控制与 MPC 仿真实验加以验证。",
+      "problem": "在通信带宽受限而引入状态-输入快照量化的条件下，修正 EDMD 所辨识 Koopman 线性预测矩阵的统计偏差及对下游 MPC 控制精度的影响机理尚不明确。",
+      "method": "对比分析无量化与量化快照驱动下的修正 EDMD 最小二乘估计矩阵，利用大数定律与有限样本渐近分析刻画非线性字典提升下的量化等效正则化效应。",
+      "finding": "发现大样本下量化 EDMD 估计表现为一个隐式正则化的无量化估计，揭示非线性提升函数对正则化强度的影响，并量化了其对非线性 MPC 闭环跟踪的影响。",
+      "prospect": "【推断】可指导带宽受限无人机或流体软体机器人集群在有限比特采样下联合设计量化步长与数据驱动线性预测控制器。",
+      "evidenceLimit": "基于 IEEE TAC 正式 DOI 题录及公开预印本 arXiv:2501.07714 完整摘要核验；分析聚焦统计渐近正则化性质与数值 MPC 验证，未涉及最坏情况对抗量化误差界。",
+      "evidenceSource": "基于 arXiv 公开预印本摘要 (arXiv:2501.07714)",
+      "controlTech": {
+        "contribution": "建立量化快照与无量化快照修正 EDMD Koopman 线性预测矩阵之间的理论关系，揭示量化等效隐式正则化机理",
+        "assumptions": "非线性离散数据快照经受量化传输，采用有限维非线性字典函数提升构造带控 EDMD 线性预测模型",
+        "guarantee": "大数定律渐近等价正则化刻画与有限样本关系分析（非 H∞ 增益界）",
+        "verification": "大样本/有限样本理论推导及多组非线性控制系统重复数值辨识与 MPC 闭环实验",
+        "readingTip": "重点关注非线性提升基函数与量化步长共同诱导的等效正则化矩阵结构及其对闭环 MPC 权衡的影响"
+      },
+      "relevance": "bridge",
+      "isAnchor": false,
+      "curated": true
+    },
+    {
+      "doi": "10.1109/tac.2026.3719554",
+      "journalId": "tac",
+      "journal": "IEEE TAC",
+      "track": "control",
+      "titleZh": "基于倒数阻力机制的鲁棒控制障碍函数增强设计",
+      "title": "Enhancing Robustness of Control Barrier Function: A Reciprocal Resistance-Based Approach",
+      "authors": [
+        "Xinming Wang",
+        "Zongyi Guo",
+        "Jianguo Guo"
+      ],
+      "date": "2026-12-01",
+      "datePrecision": "day",
+      "mergeNote": "通过联网核验公开预印本 arXiv:2507.18888 完成积压补证",
+      "url": "https://doi.org/10.1109/tac.2026.3719554",
+      "sources": [
+        "https://doi.org/10.1109/tac.2026.3719554",
+        "https://arxiv.org/abs/2507.18888"
+      ],
+      "abstract": "In this note, a new reciprocal resistance-based control barrier function (RRCBF) is developed to enhance the robustness of control barrier functions for disturbed affine nonlinear systems, without requiring explicit knowledge of disturbance bounds. By integrating a reciprocal resistance-like term into the conventional zeroing barrier function framework, we formally establish the concept of the reciprocal resistance-based barrier function (RRBF), rigorously proving the forward invariance of its associated safe set and its robustness against bounded disturbances. The RRBF inherently generates a buffer zone near the boundary of the safe set, effectively dominating the influence of uncertainties and external disturbances. This foundational concept is extended to formulate RRCBFs, including their high-order variants. To alleviate conservatism in the presence of complex, time-varying disturbances, we further introduce a disturbance observer-based RRCBF (DO-RRCBF), which exploits disturbance estimates to enhance safety guarantees and recover nominal control performance. The effectiveness of the proposed framework is validated through two simulation studies: a second-order linear system illustrating forward invariance in the phase plane, and an adaptive cruise control scenario demonstrating robustness in systems with high relative degree.",
+      "relationTag": "方法借鉴",
+      "relationRationale": "提出无需已知扰动界限的倒数阻力型 CBF（RRCBF）与扰动观测器复合方案（DO-RRCBF）提升未知有界扰动下安全集前向不变性，对扰动抑制安全控制具直接借鉴，但不等价于 H∞ L2 增益综合。",
+      "tags": [
+        "控制障碍函数",
+        "倒数阻力机制",
+        "扰动观测器",
+        "安全集不变性"
+      ],
+      "summary": "针对受未知有界扰动与不确定性影响的仿射非线性系统，本文提出倒数阻力型控制障碍函数（RRBF/RRCBF）及其高阶扩展，在无需显式已知扰动上界的前提下，通过向零障碍函数引入倒数阻力项在安全集边界附近内生构筑安全缓冲带以主导扰动影响。为进一步消减时变扰动下的保守性，作者结合扰动观测器提出 DO-RRCBF，并在二阶线性相平面与高相对阶自适应巡航控制（ACC）仿真中验证了强鲁棒安全与标称性能恢复效果。",
+      "problem": "传统鲁棒 CBF 往往依赖已知的精确扰动上界且易在边界附近引入过度保守性，难以兼顾未知有界扰动下的严格安全性与标称性能。",
+      "method": "在传统 ZBF 中嵌入倒数阻力项构造 RRBF 与高阶 RRCBF 形成边界动态缓冲，并进一步融合扰动观测器构造 DO-RRCBF 补偿时变扰动。",
+      "finding": "严格证明了有界扰动下安全集前向不变性（无需已知扰动界），DO-RRCBF 有效降低保守性并在二阶系统与高相对阶 ACC 仿真中成功维持安全边界。",
+      "prospect": "【推断】可用于飞行器包线保护与无人车避障等扰动界难以精确标定场景的在线鲁棒安全滤波器设计。",
+      "evidenceLimit": "基于 IEEE TAC 正式 DOI 题录及公开预印本 arXiv:2507.18888 完整摘要核验；安全保证为有界扰动下前向不变性，非全局 H∞ 能量增益。",
+      "evidenceSource": "基于 arXiv 公开预印本摘要 (arXiv:2507.18888)",
+      "controlTech": {
+        "contribution": "提出无需已知扰动上界的倒数阻力型 CBF（RRCBF）与高阶扩展，并结合扰动观测器提出 DO-RRCBF",
+        "assumptions": "受有界未知外部扰动与模型不确定性影响的仿射非线性系统",
+        "guarantee": "有界扰动下安全集合严格前向不变性与鲁棒安全缓冲（非 H∞ L2 增益界）",
+        "verification": "前向不变性理论证明，以及二阶线性系统相平面与高相对阶自适应巡航控制（ACC）数值仿真",
+        "readingTip": "重点研读倒数阻力项如何在边界处压制未知有界扰动项，以及观测器误差对 DO-RRCBF 缓冲厚度的修正作用"
+      },
+      "relevance": "bridge",
+      "isAnchor": false,
+      "curated": true
+    },
+    {
+      "doi": "10.1109/tac.2026.3716907",
+      "journalId": "tac",
+      "journal": "IEEE TAC",
+      "track": "control",
+      "titleZh": "统一互补约束与控制障碍函数的安全全身机器人控制",
+      "title": "Unifying Complementarity Constraints and Control Barrier Functions for Safe Whole-Body Robot Control",
+      "authors": [
+        "Rafael I. Cabral Muchacho",
+        "Riddhiman Laha",
+        "Florian T. Pokorny"
+      ],
+      "date": "2026-12-01",
+      "datePrecision": "day",
+      "mergeNote": "通过联网核验公开预印本 arXiv:2504.17647 完成积压补证",
+      "url": "https://doi.org/10.1109/tac.2026.3716907",
+      "sources": [
+        "https://doi.org/10.1109/tac.2026.3716907",
+        "https://arxiv.org/abs/2504.17647"
+      ],
+      "abstract": "Safety-critical whole-body robot control demands reactive methods that ensure collision avoidance in real-time. Complementarity constraints and control barrier functions (CBF) have emerged as core tools for ensuring such safety constraints, and each represents a well-developed field. Despite addressing similar problems, their connection remains largely unexplored. This paper bridges this gap by formally proving the equivalence between these two methodologies for sampled-data, first-order systems, considering both single and multiple constraint scenarios. By demonstrating this equivalence, we provide a unified perspective on these techniques. This unification has theoretical and practical implications, facilitating the cross-application of robustness guarantees and algorithmic improvements between complementarity and CBF frameworks. We discuss these synergistic benefits and motivate future work in the comparison of the methods in more general cases.",
+      "relationTag": "方法借鉴",
+      "relationRationale": "在采样一阶系统下首次形式化证明互补约束与控制障碍函数（CBF）的理论等价性，打通两类安全关键控制体系的鲁棒性保证互借通道，非 H∞ 鲁棒综合。",
+      "tags": [
+        "控制障碍函数",
+        "互补约束",
+        "安全关键控制",
+        "全身避碰"
+      ],
+      "summary": "互补约束与控制障碍函数（CBF）均是安全关键全身机器人实时避碰控制的核心工具，但两类框架长期各自独立演化。本文针对采样数据一阶系统，在单约束与多约束场景下首次严格证明了互补约束方法与 CBF 框架之间的理论等价性，建立起统一数学桥梁，使两类方法在鲁棒性保证与求解算法上的改进得以直接互迁移与融合。",
+      "problem": "安全关键全身机器人实时控制中互补约束方法与 CBF 框架各自孤立发展，缺乏统一的等价理论基础以互通鲁棒性与算法优势。",
+      "method": "针对采样数据一阶动力学系统，在单安全约束及多安全约束耦合情形下对互补约束规划与 CBF 约束构造形式化等价映射证明。",
+      "finding": "严格确立了采样一阶系统下互补约束与 CBF 的数学等价性，为将多体接触互补求解与 CBF 鲁棒安全保障互相迁移提供统一理论接口。",
+      "prospect": "【推断】有助于将互补动力学成熟的高维非光滑求解器与鲁棒 CBF 安全保证引入复杂多接触/障碍约束运动控制综合。",
+      "evidenceLimit": "基于 IEEE TAC 正式 DOI 题录及公开预印本 arXiv:2504.17647 完整摘要核验；等价性证明限定于采样数据一阶系统，高阶动力学推广仍待后续研究。",
+      "evidenceSource": "基于 arXiv 公开预印本摘要 (arXiv:2504.17647)",
+      "controlTech": {
+        "contribution": "在单约束与多约束场景下证明采样数据一阶系统中互补约束与控制障碍函数的理论等价性",
+        "assumptions": "采样数据一阶机器人动力学模型及可表达为安全集合/互补条件的多重避碰约束",
+        "guarantee": "采样一阶设定下等价安全约束保持与两类框架间鲁棒性保证理论互迁移（非 H∞ 诱导范数界）",
+        "verification": "单约束与多约束条件等价性形式化理论证明及协同机理对比分析",
+        "readingTip": "重点关注多约束采样设定下两类框架对偶乘子与安全边界激活条件的映射关系"
+      },
+      "relevance": "bridge",
+      "isAnchor": false,
+      "curated": true
+    },
+    {
+      "doi": "10.1109/tac.2026.3713078",
+      "journalId": "tac",
+      "journal": "IEEE TAC",
+      "track": "control",
+      "titleZh": "大规模双曲系统的微-宏观反步边界控制",
+      "title": "Micro-Macro Backstepping Control of Large-Scale Hyperbolic Systems",
+      "authors": [
+        "Jukka-Pekka Humaloja",
+        "Nikolaos Bekiaris-Liberis"
+      ],
+      "date": "2026-12-01",
+      "datePrecision": "day",
+      "mergeNote": "通过联网核验公开预印本 arXiv:2510.12456 完成积压补证",
+      "url": "https://doi.org/10.1109/tac.2026.3713078",
+      "sources": [
+        "https://doi.org/10.1109/tac.2026.3713078",
+        "https://arxiv.org/abs/2510.12456"
+      ],
+      "abstract": "We introduce a control design and analysis framework for micro-macro, boundary control of large-scale, $n+m$ hyperbolic PDE systems. Specifically, we develop feedback laws for stabilization of hyperbolic systems at the micro level (i.e., of the large-scale system) that employ a) measurements obtained from the $n+m$ system (i.e., at micro level) and kernels constructed based on an $\\infty+\\infty$ continuum system counterpart (i.e., at macro level), or b) kernels and measurements both stemming from a continuum counterpart, or c) averaged-continuum kernels/measurements. We also address (d)) stabilization of the continuum (macro) system, employing continuum kernels and measurements. Towards addressing d) we derive in a constructive manner an $\\infty+\\infty$ continuum approximation of $n+m$ hyperbolic systems and establish that its solutions approximate, for large $n$ and $m$, the solutions of the $n+m$ system. We then construct a feedback law for stabilization of the $\\infty+\\infty$ system via introduction of a continuum-PDE backstepping transformation. We establish well-posedness of the resulting 4-D kernel equations and prove closed-loop stability via construction of a novel Lyapunov functional. Furthermore, under control configuration a) we establish that the closed-loop system is exponentially stable provided that $n$ and $m$ are large, by proving that the exact, stabilizing $n+m$ control kernels can be accurately approximated by the continuum kernels. While under control configurations b) and c), we establish closed-loop stability capitalizing on the established solutions' and kernels' approximation properties via employment of infinite-dimensional ISS arguments. We provide two numerical simulation examples to illustrate the effectiveness and potential limitations of our design approach.",
+      "relationTag": "方法借鉴",
+      "relationRationale": "利用 ∞+∞ 连续体核近似解决大规模 n+m 双曲 PDE 边界反步控制维数灾难并建立无穷维 ISS 稳定证明，对分布式柔性结构/气动弹性 PDE 降阶边界控制具方法借鉴价值，属镇定与 ISS 而非 H∞ 增益综合。",
+      "tags": [
+        "双曲 PDE",
+        "微-宏观反步控制",
+        "连续体近似",
+        "无穷维 ISS"
+      ],
+      "summary": "针对大规模 n+m 耦合双曲偏微分方程（PDE）系统反步控制核计算不可行及部分场景仅可测宏观平均量的问题，本文提出了微-宏观反步边界控制与分析框架。作者构造了系统的 ∞+∞ 连续体近似及 4-D 反步核方程，证明其适定性与连续体闭环稳定性，并确立微观量测+连续体核配置下的大系统指数稳定性以及纯宏观/平均宏观量测下的无穷维 ISS 闭环稳定。",
+      "problem": "如何克服大规模 n+m 双曲 PDE 精确反步控制核求解高维不可扩展性，并在仅具备宏观或平均量测时确保闭环指数/ISS 稳定。",
+      "method": "构造 n+m 双曲系统的 ∞+∞ 连续体 PDE 近似，引入连续体反步变换与 4-D 核方程，结合新型 Lyapunov 泛函与无穷维 ISS 论证完成微观-宏观稳定映射。",
+      "finding": "证明微观量测配连续体核在 n, m 充分大时可保证原系统指数稳定，而全宏观或平均连续体反馈配置下通过解与核逼近误差的 ISS 性质维持闭环稳定。",
+      "prospect": "【推断】可为大尺度柔性机翼分布参数气动弹性、多车道交通流及大型管网系统的低复杂度边界镇定提供可拓展控制核设计路线。",
+      "evidenceLimit": "基于 IEEE TAC 正式 DOI 题录及公开预印本 arXiv:2510.12456 完整摘要核验；保证为指数稳定与无穷维 ISS，未涉及最坏情况 H∞ 外部扰动衰减。",
+      "evidenceSource": "基于 arXiv 公开预印本摘要 (arXiv:2510.12456)",
+      "controlTech": {
+        "contribution": "建立大规模 n+m 双曲 PDE 的微-宏观连续体反步边界控制框架，证明 4-D 核适定性与多类量测配置稳定性",
+        "assumptions": "大规模 n+m 双曲 PDE 系统，按配置分别采用微观或宏观/平均宏观量测，且系统尺度 n, m 充分大",
+        "guarantee": "配置 (a) 下指数稳定；配置 (b)-(c) 下基于无穷维 ISS 论证实现闭环稳定（非 H∞ 增益界）",
+        "verification": "连续体解与核逼近误差定理证明、新型 Lyapunov 泛函分析及两组数值仿真算例",
+        "readingTip": "重点对照第 3–4 节 4-D 连续体核方程适定性证明及宏/微观闭环误差的 ISS 桥接论证"
+      },
+      "relevance": "bridge",
       "isAnchor": false,
       "curated": true
     },
@@ -15419,6 +16055,51 @@
   ],
   "pendingPapers": [
     {
+      "doi": "10.1016/j.automatica.2026.113440",
+      "journalId": "automatica",
+      "journal": "Automatica",
+      "track": "control",
+      "title": "Projection-free distributed online optimization with long-term constraints in dynamic environments",
+      "authors": [
+        "Na Zhang",
+        "Deming Yuan",
+        "Daniel W.C. Ho",
+        "Wei Xing Zheng",
+        "Baoyong Zhang"
+      ],
+      "date": "2026-12-21",
+      "datePrecision": "day",
+      "url": "https://doi.org/10.1016/j.automatica.2026.113440",
+      "sources": [
+        "https://doi.org/10.1016/j.automatica.2026.113440"
+      ],
+      "abstract": "",
+      "fetchedAt": "2026-12-22T10:17:23+08:00"
+    },
+    {
+      "doi": "10.1016/j.automatica.2026.113435",
+      "journalId": "automatica",
+      "journal": "Automatica",
+      "track": "control",
+      "title": "Heterogeneous multi-player nonzero-sum stochastic differential games with unknown system matrix",
+      "authors": [
+        "Guilu Li",
+        "Muyang Wu",
+        "Jianan Wang",
+        "Chang-E Ren",
+        "Wen Liu",
+        "Zhengtao Ding"
+      ],
+      "date": "2026-12-21",
+      "datePrecision": "day",
+      "url": "https://doi.org/10.1016/j.automatica.2026.113435",
+      "sources": [
+        "https://doi.org/10.1016/j.automatica.2026.113435"
+      ],
+      "abstract": "",
+      "fetchedAt": "2026-12-22T10:17:23+08:00"
+    },
+    {
       "doi": "10.1016/j.automatica.2026.113410",
       "journalId": "automatica",
       "journal": "Automatica",
@@ -15883,24 +16564,6 @@
       "fetchedAt": "2026-12-07T19:00:40.098Z"
     },
     {
-      "doi": "10.1109/tac.2026.3713078",
-      "journalId": "tac",
-      "journal": "IEEE TAC",
-      "track": "control",
-      "title": "Micro-Macro Backstepping Control of Large-Scale Hyperbolic Systems",
-      "authors": [
-        "Jukka-Pekka Humaloja",
-        "Nikolaos Bekiaris-Liberis"
-      ],
-      "date": "2026-12-01",
-      "url": "https://doi.org/10.1109/tac.2026.3713078",
-      "abstract": "",
-      "sources": [
-        "https://doi.org/10.1109/tac.2026.3713078"
-      ],
-      "fetchedAt": "2026-12-07T19:00:40.098Z"
-    },
-    {
       "doi": "10.1109/tac.2026.3713080",
       "journalId": "tac",
       "journal": "IEEE TAC",
@@ -16162,63 +16825,6 @@
       "fetchedAt": "2026-12-07T19:00:40.098Z"
     },
     {
-      "doi": "10.1109/tac.2026.3716907",
-      "journalId": "tac",
-      "journal": "IEEE TAC",
-      "track": "control",
-      "title": "Unifying Complementarity Constraints and Control Barrier Functions for Safe Whole-Body Robot Control",
-      "authors": [
-        "Rafael I. Cabral Muchacho",
-        "Riddhiman Laha",
-        "Florian T. Pokorny"
-      ],
-      "date": "2026-12-01",
-      "url": "https://doi.org/10.1109/tac.2026.3716907",
-      "abstract": "",
-      "sources": [
-        "https://doi.org/10.1109/tac.2026.3716907"
-      ],
-      "fetchedAt": "2026-12-07T19:00:40.098Z"
-    },
-    {
-      "doi": "10.1109/tac.2026.3719554",
-      "journalId": "tac",
-      "journal": "IEEE TAC",
-      "track": "control",
-      "title": "Enhancing Robustness of Control Barrier Function: A Reciprocal Resistance-Based Approach",
-      "authors": [
-        "Xinming Wang",
-        "Zongyi Guo",
-        "Jianguo Guo"
-      ],
-      "date": "2026-12-01",
-      "url": "https://doi.org/10.1109/tac.2026.3719554",
-      "abstract": "",
-      "sources": [
-        "https://doi.org/10.1109/tac.2026.3719554"
-      ],
-      "fetchedAt": "2026-12-07T19:00:40.098Z"
-    },
-    {
-      "doi": "10.1109/tac.2026.3719246",
-      "journalId": "tac",
-      "journal": "IEEE TAC",
-      "track": "control",
-      "title": "Koopman Meets Limited Bandwidth: Effect of Quantization on Data-Driven Linear Prediction and Control of Nonlinear Systems",
-      "authors": [
-        "Shahab Ataei",
-        "Dipankar Maity",
-        "Debdipta Goswami"
-      ],
-      "date": "2026-12-01",
-      "url": "https://doi.org/10.1109/tac.2026.3719246",
-      "abstract": "",
-      "sources": [
-        "https://doi.org/10.1109/tac.2026.3719246"
-      ],
-      "fetchedAt": "2026-12-07T19:00:40.098Z"
-    },
-    {
       "doi": "10.1109/tac.2026.3719442",
       "journalId": "tac",
       "journal": "IEEE TAC",
@@ -16443,21 +17049,6 @@
       "fetchedAt": "2026-12-07T19:00:40.098Z"
     },
     {
-      "doi": "10.1109/tac.2026.3755436",
-      "journalId": "tac",
-      "journal": "IEEE TAC",
-      "track": "control",
-      "title": "IEEE Control Systems Society Information",
-      "authors": [],
-      "date": "2026-12-01",
-      "url": "https://doi.org/10.1109/tac.2026.3755436",
-      "abstract": "",
-      "sources": [
-        "https://doi.org/10.1109/tac.2026.3755436"
-      ],
-      "fetchedAt": "2026-12-07T19:00:40.098Z"
-    },
-    {
       "doi": "10.1109/tac.2026.3700519",
       "journalId": "tac",
       "journal": "IEEE TAC",
@@ -16510,21 +17101,6 @@
       "abstract": "",
       "sources": [
         "https://doi.org/10.1109/tac.2026.3705990"
-      ],
-      "fetchedAt": "2026-11-08T01:02:26.911Z"
-    },
-    {
-      "doi": "10.1109/tac.2026.3741966",
-      "journalId": "tac",
-      "journal": "IEEE TAC",
-      "track": "control",
-      "title": "IEEE Control Systems Society Information",
-      "authors": [],
-      "date": "2026-11-01",
-      "url": "https://doi.org/10.1109/tac.2026.3741966",
-      "abstract": "",
-      "sources": [
-        "https://doi.org/10.1109/tac.2026.3741966"
       ],
       "fetchedAt": "2026-11-08T01:02:26.911Z"
     },
@@ -17400,38 +17976,27 @@
     "10.1016/j.cell.2026.11.019": "2026-12-01",
     "10.1016/j.cell.2026.11.021": "2026-12-01",
     "10.1016/j.joule.2026.102750": "2026-12-01",
-    "10.1038/s41467-026-79015-5": "2026-11-30",
-    "10.1038/s41467-026-79591-6": "2026-11-30",
-    "10.1038/s41467-026-80203-6": "2026-11-30",
-    "10.1038/s41467-026-79954-z": "2026-11-30",
-    "10.1038/s41467-026-79239-5": "2026-11-30",
-    "10.1038/s41467-026-79439-z": "2026-11-30",
-    "10.1038/s41467-026-79749-2": "2026-11-30",
-    "10.1038/s41467-026-79530-5": "2026-11-30",
-    "10.1038/s41467-026-79850-6": "2026-11-30",
-    "10.1038/s41467-026-80303-3": "2026-11-30",
-    "10.1038/s41467-026-79784-z": "2026-11-30",
-    "10.1038/s41467-026-79918-3": "2026-11-30",
-    "10.1038/s41467-026-79141-0": "2026-11-30",
-    "10.1038/s41467-026-79697-x": "2026-11-30",
-    "10.1038/s41467-026-79538-x": "2026-11-30",
-    "10.1038/s41467-026-79753-6": "2026-11-30",
-    "10.1038/s41467-026-79511-8": "2026-11-30",
-    "10.1038/s41467-026-78570-1": "2026-11-30",
-    "10.1038/s41467-026-79218-w": "2026-11-30",
-    "10.1038/s41467-026-79953-0": "2026-11-30",
-    "10.1038/s41467-026-79903-w": "2026-11-30",
-    "10.1038/s41467-026-80349-3": "2026-11-30",
-    "10.1038/s41467-026-78367-2": "2026-11-30",
-    "10.1038/s41467-026-79410-y": "2026-11-30",
-    "10.1038/s41467-026-79516-3": "2026-11-30",
-    "10.1038/s41467-026-79592-5": "2026-11-30",
-    "10.1038/s41567-026-03541-8": "2026-11-30",
-    "10.1038/s41467-026-79847-1": "2026-11-29",
-    "10.1038/s41467-026-79385-w": "2026-11-29",
-    "10.1038/s41467-026-79778-x": "2026-11-29",
-    "10.1038/s41467-026-79074-8": "2026-11-29",
-    "10.1038/s41598-026-81576-w": "2026-11-29",
-    "10.1038/s41598-026-81876-1": "2026-11-29"
+    "10.1109/tac.2026.3741966": "2026-12-22",
+    "10.1109/tac.2026.3755436": "2026-12-22",
+    "10.1126/science.aem9341": "2026-12-17",
+    "10.1126/science.aep1013": "2026-12-17",
+    "10.1126/science.aep0514": "2026-12-17",
+    "10.1126/science.aep0960": "2026-12-17",
+    "10.1038/s41467-026-81372-0": "2026-12-22",
+    "10.1038/s41467-026-81371-1": "2026-12-22",
+    "10.1038/s41467-026-80195-3": "2026-12-21",
+    "10.1038/s41467-026-80482-z": "2026-12-21",
+    "10.1038/s42256-026-01371-0": "2026-12-16",
+    "10.1038/s41563-026-02843-9": "2026-12-21",
+    "10.1038/s41563-026-02791-4": "2026-12-21",
+    "10.1038/s41563-026-02814-0": "2026-12-21",
+    "10.1038/s41598-026-84224-5": "2026-12-22",
+    "10.1038/s41598-026-84682-x": "2026-12-22",
+    "10.1038/s41598-026-60390-4": "2026-12-22",
+    "10.1038/s41598-026-83864-x": "2026-12-22",
+    "10.1038/s41598-026-83582-4": "2026-12-22",
+    "10.1038/s41598-026-85289-y": "2026-12-22",
+    "10.1038/s41928-026-01769-z": "2026-12-21",
+    "10.1038/s41928-026-01763-5": "2026-12-21"
   }
 }
