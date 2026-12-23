@@ -1285,6 +1285,7 @@
       } else {
         // 知微顶刊雷达侧栏
         const all = getBaseZhiweiPapers().filter(p => !hiddenSet.has('zw:' + p.doi.toLowerCase()));
+        const starredPool = all.filter(p => starSet.has('zw:' + (p.doi || '').toLowerCase()));
         const pendingPool = state.zhiweiPendingPapers || [];
         const diaries = getBaseZhiweiDiary();
 
@@ -1292,6 +1293,7 @@
           { id: 'all', label: '全部精选论文', count: all.filter(p => p.track !== 'scirep' && p.journal !== 'Scientific Reports').length },
           { id: 'control', label: '控制前沿 (TAC & Auto)', count: all.filter(p => p.track === 'control').length },
           { id: 'general', label: '综合前沿 (CNS 及子刊)', count: all.filter(p => p.track === 'general').length },
+          { id: 'starred', label: '星标收藏', count: starredPool.length },
           ...(pendingPool.length ? [{ id: 'pending', label: '待解读题录队列', count: pendingPool.length }] : []),
           { id: 'diary', label: '站内运行日记', count: diaries.length },
           { id: 'anchors', label: '历史重点核验', count: MANDATORY_ANCHORS.length }
@@ -1308,6 +1310,8 @@
           viewPool = all.filter(p => p.track === 'control');
         } else if (state.zhiweiView === 'general') {
           viewPool = all.filter(p => p.track === 'general' && !isSciRepPaper(p));
+        } else if (state.zhiweiView === 'starred') {
+          viewPool = starredPool;
         } else if (state.zhiweiView === 'pending') {
           viewPool = pendingPool;
         } else if (state.zhiweiView === 'anchors') {
@@ -1349,8 +1353,8 @@
           { id: '前沿速览', label: '前沿速览' }
         ];
 
-        const isPaperView = ['all', 'control', 'general', 'pending'].includes(state.zhiweiView);
-        const isDigestView = ['all', 'control', 'general', 'anchors'].includes(state.zhiweiView);
+        const isPaperView = ['all', 'control', 'general', 'starred', 'pending'].includes(state.zhiweiView);
+        const isDigestView = ['all', 'control', 'general', 'starred', 'anchors'].includes(state.zhiweiView);
 
         container.innerHTML = `
           <div>
@@ -1441,13 +1445,13 @@
       // 点击第二层「刊物来源」时，重置第三层「雷达关联度」，使第三层数字严格等于当前视图+当前刊物下的分布
       state.zhiweiJournal = (j !== 'all' && state.zhiweiJournal === j) ? 'all' : j;
       state.zhiweiRelation = 'all';
-      if (!['all', 'control', 'general', 'pending'].includes(state.zhiweiView)) state.zhiweiView = 'all';
+      if (!['all', 'control', 'general', 'starred', 'pending'].includes(state.zhiweiView)) state.zhiweiView = 'all';
       closeMobileSidebar();
       renderApp();
     }
     function setZhiweiRelation(r) {
       state.zhiweiRelation = (r !== 'all' && state.zhiweiRelation === r) ? 'all' : r;
-      if (!['all', 'control', 'general'].includes(state.zhiweiView)) state.zhiweiView = 'all';
+      if (!['all', 'control', 'general', 'starred'].includes(state.zhiweiView)) state.zhiweiView = 'all';
       closeMobileSidebar();
       renderApp();
     }
@@ -1697,12 +1701,16 @@
       } else if (state.zhiweiView === 'general') {
         viewTitle = '综合前沿 · Nature / Science / Cell';
         viewSubtitle = '聚焦科学问题、方法突破、跨学科启发及证据局限';
+      } else if (state.zhiweiView === 'starred') {
+        viewTitle = '星标收藏 · 知微精选';
+        viewSubtitle = '已添加星标收藏的知微顶刊论文（支持按左侧刊物来源与关联度二次筛选）';
       }
 
       const q = state.searchQuery.trim().toLowerCase();
       const matchFilter = (p) => {
         if (state.zhiweiView === 'control' && p.track !== 'control') return false;
         if (state.zhiweiView === 'general' && (p.track !== 'general' || p.journal === 'Scientific Reports')) return false;
+        if (state.zhiweiView === 'starred' && !starSet.has('zw:' + (p.doi || '').toLowerCase())) return false;
 
         if (state.zhiweiJournal !== 'all') {
           const j = p.journal || '';
@@ -1732,7 +1740,7 @@
         return true;
       };
 
-      const explicitlyFilteringSciRep = state.zhiweiJournal === 'Scientific Reports';
+      const explicitlyFilteringSciRep = state.zhiweiJournal === 'Scientific Reports' || state.zhiweiView === 'starred';
       const matchedAll = all.filter(matchFilter).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 
       const mainList = explicitlyFilteringSciRep
@@ -1778,10 +1786,12 @@
       let html = '';
       if (!mainList.length) {
         html += renderEmptyState(
-          '当前叠加筛选条件下暂无主列表顶刊解读',
+          state.zhiweiView === 'starred' && !hasActiveSubFilters ? '暂未收藏知微顶刊论文' : '当前叠加筛选条件下暂无主列表顶刊解读',
           hasActiveSubFilters
             ? `当前同时限定了「${state.zhiweiJournal !== 'all' ? state.zhiweiJournal : '全部期刊'}」与「${state.zhiweiRelation !== 'all' ? state.zhiweiRelation : '全部关联度'}」，两者交集为 0 篇。`
-            : '可切换左侧刊物来源或关联度过滤器，或打开底部折叠补充栏。'
+            : (state.zhiweiView === 'starred'
+                ? '点击任意论文卡片右下角或精读抽屉顶部的星标 ★，即可在此处集中回看。'
+                : '可切换左侧刊物来源或关联度过滤器，或打开底部折叠补充栏。')
         );
         if (hasActiveSubFilters) {
           html += `<div class="mt-3 flex justify-center"><button onclick="resetZhiweiFilters()" class="px-4 py-2 rounded-xl accent-bg-soft accent-text text-xs font-semibold hover:opacity-85 transition">一键重置筛选条件</button></div>`;
