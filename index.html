@@ -177,15 +177,16 @@
 
       <!-- 右侧：GitHub Actions 静默同步胶囊 + 数据迁移与源 + 主题切换 -->
       <div class="flex items-center gap-2 shrink-0">
-        <!-- GitHub Actions 同步状态指示器 -->
-        <div class="hidden 2xl:flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100/70 dark:bg-slate-900/80 border hairline-border text-[11px] text-slate-500 dark:text-slate-400" title="由 GitHub Actions 每 3 天北京时间 03:00 增量更新 ./data/*.json">
+        <!-- 本地实时库 / GitHub Pages 同步状态与双向互切胶囊 -->
+        <div class="hidden sm:flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100/70 dark:bg-slate-900/80 border hairline-border text-[11px] text-slate-500 dark:text-slate-400" title="支持本地实时库与 GitHub Pages 云端版双向一键切换">
           <span class="relative flex h-2 w-2">
             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
             <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
           </span>
           <span id="sync-source-label" class="font-medium text-slate-700 dark:text-slate-300">GitHub Actions</span>
-          <span class="opacity-40">·</span>
-          <span id="checked-through-display" class="font-mono">最近核查 2026-12-13 03:04 BJT</span>
+          <span class="hidden 2xl:inline opacity-40">·</span>
+          <span id="checked-through-display" class="hidden 2xl:inline font-mono">最近核查 2026-12-13 03:04 BJT</span>
+          <a id="env-switch-link" href="https://kiluli0124.github.io/academic-radar/?from=local" class="hidden items-center gap-0.5 pl-2 ml-0.5 border-l hairline-border accent-text hover:underline font-semibold" title="在本地实时工作台与 GitHub Pages 云端版之间一键切换">云端版 ↗</a>
         </div>
 
         <!-- 数据迁移 & GitHub 源按钮 -->
@@ -983,46 +984,55 @@
       }
     }
 
-    // 部署在 GitHub Pages 或本地预览时，自动静默拉取 ./data/hinf_data.json、zhiwei_data.json、zhiwei_diary.json、radar_user_state.json
+    // 部署在 GitHub Pages 或本地桌面启动器时，优先静默拉取当前目录 ./data/*.json；若本地缺失则自动兜底拉取 GitHub Pages 云端数据
     async function tryFetchGithubStaticData() {
       let loadedAny = false;
       const stats = { hinfRecent: 0, hinfArchive: 0, hinfTopics: 0, stateIds: 0, zhiweiPapers: 0, zhiweiPending: 0, zhiweiDiaries: 0 };
+      const isLocalHost = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
+      const bases = isLocalHost ? ['.', 'https://kiluli0124.github.io/academic-radar'] : ['.'];
 
-      try {
-        const resHinf = await fetch('./data/hinf_data.json', { cache: 'no-cache' });
-        if (resHinf.ok) {
-          const jsonHinf = await resHinf.json();
-          ingestPayload(jsonHinf, 'auto', 'hinf_data.json', stats);
-          loadedAny = true;
-        }
-      } catch (_) { /* 本地预览无 ./data 目录时静默回退 */ }
+      for (const base of bases) {
+        try {
+          const resHinf = await fetch(`${base}/data/hinf_data.json`, { cache: 'no-cache' });
+          if (resHinf.ok) {
+            const jsonHinf = await resHinf.json();
+            ingestPayload(jsonHinf, 'auto', 'hinf_data.json', stats);
+            loadedAny = true;
+          }
+        } catch (_) { /* 静默回退 */ }
 
-      try {
-        const resZw = await fetch('./data/zhiwei_data.json', { cache: 'no-cache' });
-        if (resZw.ok) {
-          const jsonZw = await resZw.json();
-          ingestPayload(jsonZw, 'auto', 'zhiwei_data.json', stats);
-          loadedAny = true;
-        }
-      } catch (_) { /* 静默回退 */ }
+        try {
+          const resZw = await fetch(`${base}/data/zhiwei_data.json`, { cache: 'no-cache' });
+          if (resZw.ok) {
+            const jsonZw = await resZw.json();
+            ingestPayload(jsonZw, 'auto', 'zhiwei_data.json', stats);
+            loadedAny = true;
+          }
+        } catch (_) { /* 静默回退 */ }
 
-      try {
-        const resDiary = await fetch('./data/zhiwei_diary.json', { cache: 'no-cache' });
-        if (resDiary.ok) {
-          const jsonDiary = await resDiary.json();
-          ingestPayload(jsonDiary, 'zhiwei_diary', 'zhiwei_diary.json', stats);
-          loadedAny = true;
-        }
-      } catch (_) { /* 静默回退 */ }
+        try {
+          const resDiary = await fetch(`${base}/data/zhiwei_diary.json`, { cache: 'no-cache' });
+          if (resDiary.ok) {
+            const jsonDiary = await resDiary.json();
+            ingestPayload(jsonDiary, 'zhiwei_diary', 'zhiwei_diary.json', stats);
+            loadedAny = true;
+          }
+        } catch (_) { /* 静默回退 */ }
 
-      try {
-        const resSt = await fetch('./data/radar_user_state.json', { cache: 'no-cache' });
-        if (resSt.ok) {
-          const jsonSt = await resSt.json();
-          mergeUserFlags(jsonSt, stats);
-          loadedAny = true;
+        try {
+          const resSt = await fetch(`${base}/data/radar_user_state.json`, { cache: 'no-cache' });
+          if (resSt.ok) {
+            const jsonSt = await resSt.json();
+            mergeUserFlags(jsonSt, stats);
+            loadedAny = true;
+          }
+        } catch (_) { /* 静默回退 */ }
+
+        if (loadedAny) {
+          state.dataOrigin = base === '.' ? (isLocalHost ? 'local' : 'cloud') : 'cloud-fallback';
+          break;
         }
-      } catch (_) { /* 静默回退 */ }
+      }
 
       if (loadedAny) {
         state.remoteLoaded = true;
@@ -1151,10 +1161,45 @@
         cntHinf.className = 'font-mono text-[11px] px-1.5 py-0.2 rounded-md bg-slate-300/50 dark:bg-slate-700/60 text-slate-600 dark:text-slate-400';
       }
 
-      // 2. 更新顶栏同步核查时间
+      // 2. 更新顶栏同步核查时间与本地/云端双模入口
       const ct = state.site === 'hinf' ? state.hinfCheckedThrough : state.zhiweiCheckedThrough;
       document.getElementById('checked-through-display').textContent = `最近核查 ${ct}`;
-      document.getElementById('sync-source-label').textContent = state.remoteLoaded ? 'GitHub Pages 已同步' : 'GitHub Actions';
+      const isLocalHost = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
+      // 记录本机具备桌面工作台环境，使云端页面同样展示「← 返回本地库」双向互切入口
+      try {
+        const params = new URLSearchParams(location.search);
+        if (params.get('from') === 'local') {
+          localStorage.setItem('dual_radar_has_local_app', '1');
+        }
+      } catch (_) {}
+      let hasLocalApp = false;
+      try { hasLocalApp = localStorage.getItem('dual_radar_has_local_app') === '1'; } catch (_) {}
+
+      const srcLabel = document.getElementById('sync-source-label');
+      if (isLocalHost) {
+        srcLabel.textContent = state.dataOrigin === 'cloud-fallback' ? '云端兜底已加载' : '本地实时库';
+      } else {
+        srcLabel.textContent = state.remoteLoaded ? 'GitHub Pages 已同步' : 'GitHub Actions';
+      }
+      const envSwitch = document.getElementById('env-switch-link');
+      if (envSwitch) {
+        if (isLocalHost) {
+          envSwitch.href = 'https://kiluli0124.github.io/academic-radar/?from=local';
+          envSwitch.textContent = '云端版 ↗';
+          envSwitch.title = '切换至 GitHub Pages 线上云端版（查看线上已推送版本）';
+          envSwitch.classList.remove('hidden');
+          envSwitch.classList.add('inline-flex');
+        } else if (hasLocalApp) {
+          envSwitch.href = 'http://127.0.0.1:8765/';
+          envSwitch.textContent = '← 返回本地库';
+          envSwitch.title = '一键返回本机 127.0.0.1:8765 实时工作台';
+          envSwitch.classList.remove('hidden');
+          envSwitch.classList.add('inline-flex');
+        } else {
+          envSwitch.classList.add('hidden');
+          envSwitch.classList.remove('inline-flex');
+        }
+      }
       document.getElementById('demo-switch-btn').textContent = state.showDemo ? '显示中' : '已隐藏';
 
       // 3. 渲染左侧导航轨与主阅读流
